@@ -36,7 +36,7 @@ def eon_map(near_cz, canon_operator, log=print, max_stale=300, pause=0.25):
     for bbox in BBOXES:
         body = json.dumps({"boundingBox": bbox, "powerType": "", "chargingPower": "", "connectorType": "",
                            "country": "", "search": "", "stationOperator": "", "operatorName": ""}).encode()
-        raw = _get("https://www.eon-drive.cz/api/search", data=body)
+        raw = _get("https://www.eon-drive.cz/api/map/search", data=body)
         for chunk in raw.split("\n"):
             chunk = chunk.strip()
             if chunk:
@@ -61,7 +61,7 @@ def eon_map(near_cz, canon_operator, log=print, max_stale=300, pause=0.25):
                 continue
             refreshed += 1
         try:
-            d = json.loads(_get(f"https://www.eon-drive.cz/api/stations/{p['id']}", timeout=30))
+            d = json.loads(_get(f"https://www.eon-drive.cz/api/map/stations/{p['id']}", timeout=30))
             d["_fetched"] = today.isoformat()
             cache[key] = d
             fetched += 1
