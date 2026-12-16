@@ -26,6 +26,7 @@ Oblíbené značky (výchozí MOL, ORLEN) mají v okně přednost. Oblíbená ko
 
 ### R6 — Karty a tarify
 Cena podle nejlevnější z vybraných karet (E.ON, ČEZ, PRE, MOL, ORLEN, Shell, IONITY… včetně denních a nočních pásem a roamingu). Volba „jen stanice, kde zaplatím vybranou kartou“. Karty se vybírají v ☰.
+Ceny se aktualizují jednou měsíčně, v pondělí spolu se stanicemi (D33). Změna ceny se nejdřív ukáže uživateli a přepíše se, až ji potvrdí. Lidl (D32): bez aplikace DC 11,00 a AC 8,50 Kč/kWh, s Lidl Plus DC 10,00 Kč/kWh. Ověření: tests/data-lidl-price.test.mjs.
 
 ### R7 — Auto a jízda
 Min. výkon (≥ 100 kW), spotřeba (ručně, nebo naměřená v autě), časy jízdy (tempo ×0,93 jako Google), stanice bez známého výkonu, limit nabití v autě. Když vyjíždíš pod limitem a zastávka nabíjí nad něj, appka připomene limit zvednout.
@@ -225,6 +226,9 @@ Volby, které padly mezi variantami. Mění se jen zadáním uživatele.
 - **D29 (16. 11. 2026, uživatel):** z dalších appek nic dalšího („Z dalších appek nic dalšího nechci“): ne M1 hlášení „funguje“ z Open Charge Map, M2 nosič kol nebo přívěs, M3 nabíječky poblíž cíle. Srovnání je v docs/srovnani-abrp-wattbox.md. (bez funkce v appce)
 - **D30 (18. 11. 2026, uživatel vybral B):** chybějící cenu zastávky appka odhadne podle ceny stejné sítě v ČR a označí „~“ (R52). Nevybráno: A („od“), C (celek neukázat). Rozhodl jsem k tomu sám: když síť nemá cenu ani v ČR, odhad podle nejdražší zastávky s cenou na téže cestě; když ani tu, „od“ a jméno zastávky jako u A.
 - **D31 (19. 11. 2026, uživatel vybral A; podnět relace „Mercedes nabíjení – maximální rychlost“, tam slovy: „A (doporučuje): ukáže dvě doby vedle sebe, s předehřátou a se studenou baterií.“):** sběr ukládá limit kW ke každému bodu křivky i za jízdy, k jen z teplé baterie, kalkulačka ukáže dvě doby (předehřátá a studená podle naměřeného limitu) a poznámku o předehřevu (R29). Nevybráno: B přepínač, C výpočet beze změny. Rozhodl jsem k tomu sám: nad a pod naměřeným rozsahem % bere studená doba nejbližší naměřený limit; studená doba je označená „až“ jako horní odhad, protože limit auto hlásilo za jízdy a při nabíjení doma a při rychlonabíjení se baterie zahřívá.
+- **D32 (16. 12. 2026, uživatel vybral A „Přepsat na novou cenu“):** Lidl bez aplikace DC 11,90 → 11,00 a AC 8,90 → 8,50 Kč/kWh, Lidl Plus beze změny (R6). Ověřeno 16. 12. 2026 na lidl.cz a na platební stránce stojanů v Ostravě a Olomouci. Ta ukazuje 9,09 a 7,02 Kč, což jsou ceny bez DPH. Nevybráno: B nechat starou cenu.
+- **D33 (16. 12. 2026, uživatel):** ceny kontrolovat „1x mesicne - v pondeli nebo nedeli proste kdyz se aktualizuje zbytek“. Změny se nejdřív ukážou uživateli. Nevybráno: každé ráno e-maily WattBoxu, skript každou noc. Rozhodl jsem k tomu sám: je to první pondělí v měsíci. (bez funkce v appce: kontrolu dělá naplánovaná úloha, R6)
+- **D34 (16. 12. 2026, uživatel vybral A „Opravit a hned stáhnout“):** poškozený `calibration.json` z 26. 11. 2026 opravit a hned stáhnout stanice (R35). Nevybráno: B pojistka proti uložení poškozeného souboru a zpráva o spadlém stahování, C nechat. (bez funkce v appce)
 
 ## Otevřené rozpory
 

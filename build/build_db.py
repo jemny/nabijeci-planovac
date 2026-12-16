@@ -430,7 +430,7 @@ def card_price(op, dc_kw, has_dc):
             return 14.0, 14.0, "Chargee", "UFC (hranice pásma neověřena)"
         return 9.0, 9.0, "Chargee", "DC (hranice pásma neověřena)"
     if op == "Lidl":
-        return (11.9, 11.9, "Lidl", "DC") if has_dc else (8.9, 8.9, "Lidl", "AC")
+        return (11.0, 11.0, "Lidl", "DC") if has_dc else (8.5, 8.5, "Lidl", "AC")
     return None, None, None, "bez vlastní karty – MB.CHARGE roaming nebo ad hoc"
 
 

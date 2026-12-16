@@ -1139,8 +1139,8 @@
     "Lidl": [
      {
       "max": 9999,
-      "day": 11.9,
-      "night": 11.9,
+      "day": 11,
+      "night": 11,
       "label": "DC"
      }
     ]
@@ -1186,5 +1186,5 @@
    "note": "roaming téměř všude, cenu ukáže aplikace Mercedes"
   }
  ],
- "source": "WattBox srovnání karet (11. 11. 2026), E.ON ceník od 1. 4. 2026, PRE roaming od 1. 7. 2026, shell.cz; poplatky za minuty: E.ON ceník od 18. 6. 2026, ČEZ ceník od 1. 11. 2026, PRE POINT ceník od 1. 12. 2025 a PRE roaming od 1. 7. 2026 (ověřeno 16. 11. 2026)"
+ "source": "WattBox srovnání karet (11. 11. 2026), Lidl ověřený u Lidlu 16. 12. 2026, E.ON ceník od 1. 4. 2026, PRE roaming od 1. 7. 2026, shell.cz; poplatky za minuty: E.ON ceník od 18. 6. 2026, ČEZ ceník od 1. 11. 2026, PRE POINT ceník od 1. 12. 2025 a PRE roaming od 1. 7. 2026 (ověřeno 16. 11. 2026)"
 }

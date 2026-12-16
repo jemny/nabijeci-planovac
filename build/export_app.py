@@ -69,7 +69,7 @@ PRE_ROAM = {"E.ON": _fee(DC_UFC(18, 21), (60, 3), (45, 4)), "ČEZ": _fee(DC_UFC(
             "Chargee": _fee(DC_UFC(25, 27), (90, 2), (60, 2))}
 
 # Charging cards / tariffs available in CZ (WattBox srovnání, aktualizováno 11. 11. 2026; E.ON ceník od 1. 4. 2026;
-# PRE roaming ceník od 1. 7. 2026; Shell shell.cz). "own" = networks where the price applies,
+# PRE roaming ceník od 1. 7. 2026; Shell shell.cz; Lidl checked at lidl.cz and the stands' payment page 16. 12. 2026). "own" = networks where the price applies,
 # "anywhere" = roams on (almost) every station: price known (tiers) or unknown (None).
 CARDS = [
     {"id": "cez-basic", "group": "ČEZ", "name": "ČEZ Basic", "fee": 0, "own": {"ČEZ": _fee(DC_UFC(12.9, 15.9), *CEZ_FEES)}},
@@ -99,7 +99,7 @@ CARDS = [
     {"id": "chargee", "group": "Chargee", "name": "Chargee (registrace)", "fee": 0,
      "own": {"Chargee": DC_UFC(9, 14), "Teplárny Brno": DC_UFC(9, 14)}},
     {"id": "lidl-plus", "group": "Lidl", "name": "Lidl Plus", "fee": 0, "own": {"Lidl": FLAT(10, "DC")}},
-    {"id": "lidl-noapp", "group": "Lidl", "name": "Lidl bez aplikace", "fee": 0, "own": {"Lidl": FLAT(11.9, "DC")}},
+    {"id": "lidl-noapp", "group": "Lidl", "name": "Lidl bez aplikace", "fee": 0, "own": {"Lidl": FLAT(11, "DC")}},
     {"id": "elli-premium", "group": "Škoda Powerpass / Elli", "name": "Powerpass Charge Premium", "fee": 429,
      "own": {"IONITY": FLAT(12.5)}, "anywhere": FLAT(16, "DC kdekoli")},
     {"id": "elli-basic", "group": "Škoda Powerpass / Elli", "name": "Powerpass Charge Basic", "fee": 0, "anywhere": None},
@@ -132,9 +132,9 @@ PRICES = {  # legacy single-card table (CLI / query.py); the app uses CARDS
         "IONITY": {"card": "IONITY Go", "tiers": [{"max": 9999, "day": 19.95, "night": 19.95, "label": "jedna cena"}]},
         "Tesla": {"card": "Tesla nečlen", "tiers": [
             {"max": 9999, "day": 20.3, "night": 10.3, "label": "špička / mimo špičku (orientačně)"}]},
-        "Lidl": {"card": "Lidl", "tiers": [{"max": 9999, "day": 11.9, "night": 11.9, "label": "DC"}]},
+        "Lidl": {"card": "Lidl", "tiers": [{"max": 9999, "day": 11.0, "night": 11.0, "label": "DC"}]},
     },
-    "source": "ceníky ověřené 2026-11-14 (E.ON od 1. 4. 2026, ČEZ dle Autohledu, ostatní WattBox, Shell shell.cz); "
+    "source": "ceníky ověřené 2026-11-14 (E.ON od 1. 4. 2026, ČEZ dle Autohledu, ostatní WattBox, Shell shell.cz), Lidl ověřený u Lidlu 2026-12-16; "
               "poplatky za minuty: E.ON ceník od 18. 6. 2026, ČEZ ceník od 1. 11. 2026, PRE POINT ceník od 1. 12. 2025 a PRE roaming od 1. 7. 2026 (ověřeno 2026-11-16)",
 }
 
@@ -182,7 +182,7 @@ def main():
         json.dump(PRICES, f, ensure_ascii=False, indent=1)
     with open(os.path.join(APP_DATA, "cards.json"), "w", encoding="utf-8") as f:
         json.dump({"night_hours": [20, 8], "default": DEFAULT_CARDS, "cards": CARDS,
-                   "source": "WattBox srovnání karet (11. 11. 2026), E.ON ceník od 1. 4. 2026, PRE roaming od 1. 7. 2026, shell.cz; "
+                   "source": "WattBox srovnání karet (11. 11. 2026), Lidl ověřený u Lidlu 16. 12. 2026, E.ON ceník od 1. 4. 2026, PRE roaming od 1. 7. 2026, shell.cz; "
                              "poplatky za minuty: E.ON ceník od 18. 6. 2026, ČEZ ceník od 1. 11. 2026, PRE POINT ceník od 1. 12. 2025 a PRE roaming od 1. 7. 2026 (ověřeno 16. 11. 2026)"},
                   f, ensure_ascii=False, indent=1)
 
