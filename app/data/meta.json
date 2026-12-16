@@ -1,5 +1,5 @@
 {
- "exported": "2026-12-16T20:58",
+ "exported": "2026-12-16T22:05",
  "osm_base": "2026-12-16T20:18:30Z",
  "osm_countries": {
   "CZ": {
@@ -24,12 +24,14 @@
   }
  },
  "ocm_export_date": "2026-04-22",
- "dc_stations": 8283,
- "fast_150": 6500,
+ "dc_stations": 8816,
+ "fast_150": 6732,
  "importers": {
   "eon_map": {
-   "ok": false,
-   "error": "HTTP Error 404: Not Found"
+   "ok": true,
+   "rows": 1493,
+   "updated": 1103,
+   "added": 390
   },
   "tesla": {
    "ok": true,
