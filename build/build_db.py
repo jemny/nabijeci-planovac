@@ -55,11 +55,13 @@ _COOLDOWN = {}             # server -> time.monotonic() until which it is skippe
 STALE_GAP_DAYS = 2         # an answer whose map is this much older than the newest one in this run is not used
 _NEWEST_BASE = None        # newest timestamp_osm_base seen in this run (17. 11. 2026 a mirror had 31. 5. 2026)
 # big countries are downloaded in tiles of their bounding box (D26: Germany as a whole was refused on 16. 11. 2026)
-TILES = {"DE": ((47.27, 5.86, 55.06, 15.05), 3, 3)}  # (south, west, north, east), rows, columns
+# France: the European part with Corsica; every tile must contain land with a station (an empty answer counts as an error)
+TILES = {"DE": ((47.27, 5.86, 55.06, 15.05), 3, 3),  # (south, west, north, east), rows, columns
+         "FR": ((41.3, -5.2, 51.1, 9.6), 3, 4)}
 OVERPASS_DEADLINE = None     # time.monotonic() when the budget is up, set in main()
 OSM_SOURCES = {}             # file name -> {"fresh": bool, "date": "YYYY-MM-DD"} (R35, D24)
 UA = "elektroauta-chargers-db/0.1 (personal, non-commercial)"
-COUNTRIES = ["CZ", "SK", "PL", "AT", "DE"]  # neighbours for trips abroad (OSM + OCM; E.ON map only CZ/SK)
+COUNTRIES = ["CZ", "SK", "PL", "AT", "DE", "HU", "SI", "NL", "FR"]  # trips abroad (OSM + OCM; E.ON map only CZ/SK; D35)
 
 
 def q_amenity(cc, amenity, bbox=None):

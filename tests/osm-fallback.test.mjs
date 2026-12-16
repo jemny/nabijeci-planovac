@@ -129,7 +129,7 @@ print("RESULT " + json.dumps(build_db.osm_countries(src, ["CZ", "DE"])))
 test('[R35] meta.json: u každého státu je datum dat OSM a jestli jsou čerstvá', () => {
   const meta = JSON.parse(readFileSync(path.join(ROOT, 'app', 'data', 'meta.json'), 'utf8'));
   assert.ok(meta.osm_countries, 'meta.json nemá osm_countries');
-  assert.deepEqual(Object.keys(meta.osm_countries).sort(), ['AT', 'CZ', 'DE', 'PL', 'SK']);
+  assert.deepEqual(Object.keys(meta.osm_countries).sort(), ['AT', 'CZ', 'DE', 'FR', 'HU', 'NL', 'PL', 'SI', 'SK']);
   for (const [cc, v] of Object.entries(meta.osm_countries)) {
     assert.match(v.date, /^\d{4}-\d{2}-\d{2}$/, cc);
     assert.equal(typeof v.fresh, 'boolean', cc);

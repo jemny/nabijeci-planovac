@@ -13,7 +13,7 @@
   const MAX_TARGET = 90;         // don't plan charging above this in one stop
   const SOFT_MIN = 10;           // also show stops up to 10 min outside the window (marked)
   const FAV_DETOUR_KM = 3;       // a favourite pump this far off the route is still offered (never picked) next to a stop
-  const APP_VERSION = '2026-11-18a';
+  const APP_VERSION = '2026-12-16a';
   const PREFS_KEY = 'np.prefs.v1';
   const DEFAULT_FAVS = ['MOL', 'ORLEN'];
   const GENERIC_BRANDS = new Set(['pumpa', 'Pumpa', 'Innogy', 'CNG zemní plyn']);
@@ -195,7 +195,10 @@
       if (only ? !only.has(card.id) : !selCards.has(card.id)) continue;
       let tiers, how = 'vlastní síť';
       if (abroad) {  // CZ price lists don't apply abroad: known roaming prices, otherwise "price in the app"
-        if (card.abroad && card.abroad[op]) { tiers = card.abroad[op]; how = 'roaming v zahraničí'; }
+        // R53: the network's own price in this country (its card or app), CZK by the ČNB rate from the data
+        const intl = card.intl && card.intl[st.cc] && card.intl[st.cc][op];
+        if (intl) { tiers = intl; how = 'ceník v zahraničí'; }
+        else if (card.abroad && card.abroad[op]) { tiers = card.abroad[op]; how = 'roaming v zahraničí'; }
         else if ((card.own && card.own[op]) || 'anywhere' in card) {
           opts.push({ czk: null, card: card.name, label: 'cena v zahraničí podle aplikace', how: 'zahraničí' }); continue;
         } else continue;
@@ -214,6 +217,8 @@
     return { ...opts[0], night, others: opts.slice(1) };
   }
 
+  const CC_IN = { SK: 'na Slovensku', PL: 'v Polsku', AT: 'v Rakousku', DE: 'v Německu', HU: 'v Maďarsku', SI: 've Slovinsku', NL: 'v Nizozemsku', FR: 've Francii' };
+  const CC_NAMES = { SK: 'Slovensko', PL: 'Polsko', AT: 'Rakousko', DE: 'Německo', HU: 'Maďarsko', SI: 'Slovinsko', NL: 'Nizozemsko', FR: 'Francie' };
   function renderCards() {
     const box = $('cards'); box.textContent = '';
     const groups = {};
@@ -223,7 +228,7 @@
         list.map((c) => {
           const id = `card-${c.id}`;
           const fee = c.fee ? `${fmt(c.fee)} Kč/měs` : 'bez paušálu';
-          const net = c.own ? Object.keys(c.own).join(', ') : '';
+          const net = [c.own ? Object.keys(c.own).join(', ') : '', ...Object.entries(c.intl || {}).map(([cc, n]) => `${CC_NAMES[cc] || cc}: ${Object.keys(n).join(', ')}`)].filter(Boolean).join(' · ');
           const extra = [fee, c.roam ? `+ roaming ${Object.keys(c.roam).length} sítí` : null, 'anywhere' in c ? 'roaming téměř všude' : null,
             c.note].filter(Boolean).join(' · ');
           return el('label', { class: 'check inline card-opt', for: id },
@@ -1079,12 +1084,20 @@
     for (const st of real) {
       st.est = null;
       if (st.done || !(st.kwh > 0) || st.cost != null) continue;
-      const cz = st.c.s.cc && st.c.s.cc !== 'CZ' ? price({ ...st.c.s, cc: 'CZ' }, st.at) : null;
-      const unit = cz && cz.czk != null ? cz.czk : maxUnit;
+      const abroad = st.c.s.cc && st.c.s.cc !== 'CZ';
+      // D36: the network's own price list in that country first (R53), also when its card is not selected
+      const list = abroad ? price(st.c.s, st.at, new Set(CARDS.cards.filter((c) => c.intl && !c.own).map((c) => c.id))) : null;
+      const cz = abroad && !list ? price({ ...st.c.s, cc: 'CZ' }, st.at) : null;
+      const unit = list ? list.czk : cz && cz.czk != null ? cz.czk : maxUnit;
       if (unit == null) continue;
-      st.est = { unit, basis: cz && cz.czk != null ? 'cz' : 'trip' };
+      st.est = { unit, basis: list ? 'list' : cz && cz.czk != null ? 'cz' : 'trip' };
+      if (list) {
+        const c = CARDS.cards.find((x) => x.name === list.card);
+        st.est.how = `podle ceníku ${st.c.s.op} ${CC_IN[st.c.s.cc] || st.c.s.cc}${c.fee ? ` s paušálem ${fmt(c.fee)} Kč/měs` : ''}`;
+      }
       st.cost = st.kwh * unit; totalCzk += st.cost; priceEstimated = true;
-      st.why.push(st.est.basis === 'cz' ? `Cenu tady neznám, odhadem ${fmt(unit, 2)} Kč/kWh jako ${st.c.s.op || 'stejná síť'} v ČR.`
+      st.why.push(st.est.basis === 'list' ? `Odhadem ${fmt(unit, 2)} Kč/kWh ${st.est.how} (${list.label}). Kartu ${list.card} nemáš zapnutou (☰ → karty).`
+        : st.est.basis === 'cz' ? `Cenu tady neznám, odhadem ${fmt(unit, 2)} Kč/kWh jako ${st.c.s.op || 'stejná síť'} v ČR.`
         : `Cenu tady neznám, odhadem ${fmt(unit, 2)} Kč/kWh jako nejdražší zastávka cesty.`);
     }
     priceUnknown = real.some((x) => x.kwh > 0 && x.cost == null);
@@ -1317,7 +1330,7 @@
     return `Celá cesta ${r.unknown.length ? 'od ' : r.estimated ? '~' : ''}${fmt(r.ev)} Kč` +
       (r.homeCzk >= 0.5 ? `, z toho ${fmt(r.homeCzk)} Kč elektřina z domu` : '') +
       plan.stops.filter((x) => !x.empty && x.est).map((x) => `; ${stopName(x.c.s)} odhadem ${fmt(x.est.unit, 2)} Kč/kWh ` +
-        (x.est.basis === 'cz' ? `jako ${x.c.s.op || 'stejná síť'} v ČR` : 'jako nejdražší zastávka cesty')).join('') +
+        (x.est.how ? x.est.how : x.est.basis === 'cz' ? `jako ${x.c.s.op || 'stejná síť'} v ČR` : 'jako nejdražší zastávka cesty')).join('') +
       (r.unknown.length ? `, bez ceny: ${r.unknown.join(', ')}` : '') + '. ';   // R47: the breakdown is in the comparison
   }
   const tlRow = (time, kind, content) => el('li', { class: `tl ${kind}` }, el('span', { class: 'tl-time', text: time || '' }), content);

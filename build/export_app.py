@@ -14,8 +14,11 @@ import json
 import os
 import re
 import sqlite3
+import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import foreign  # noqa: E402
 APP_DATA = os.path.join(os.path.dirname(HERE), "app", "data")
 DEFAULT_CAL = os.path.join(os.path.dirname(os.path.dirname(HERE)), ".claude", "skills", "ev-trip-cost",
                            "data", "calibration.json")
@@ -169,7 +172,8 @@ def main():
         if (r["cc"] or "CZ") not in ("CZ", "SK") and not (r["dc_kw"] and r["dc_kw"] >= 100):
             continue  # abroad (PL/AT/DE): only fast DC with known power, keeps stations.json small
         place = ", ".join(x for x in (r["address"], r["city"]) if x) or None
-        rows.append([round(r["lat"], 5), round(r["lon"], 5), r["operator"], r["name"],
+        op = foreign.network(r["cc"], r["operator"], r["name"]) or r["operator"]  # one name per network abroad (R53)
+        rows.append([round(r["lat"], 5), round(r["lon"], 5), op, r["name"],
                      round(r["dc_kw"]) if r["dc_kw"] else None, int(r["ccs_count"] or 0) or None,
                      fuel_brand(r["fuel_brand"]), int(r["fuel_dist_m"]) if r["fuel_dist_m"] is not None else None,
                      r["usable_cla"], place, r["source"], r["cc"] or "CZ",
@@ -180,10 +184,12 @@ def main():
 
     with open(os.path.join(APP_DATA, "prices.json"), "w", encoding="utf-8") as f:
         json.dump(PRICES, f, ensure_ascii=False, indent=1)
+    fx = foreign.fx_rates()
     with open(os.path.join(APP_DATA, "cards.json"), "w", encoding="utf-8") as f:
-        json.dump({"night_hours": [20, 8], "default": DEFAULT_CARDS, "cards": CARDS,
+        json.dump({"night_hours": [20, 8], "default": DEFAULT_CARDS, "fx": fx,
+                   "cards": foreign.with_extra(CARDS, fx) + foreign.cards(fx),
                    "source": "WattBox srovnání karet (11. 11. 2026), Lidl ověřený u Lidlu 16. 12. 2026, E.ON ceník od 1. 4. 2026, PRE roaming od 1. 7. 2026, shell.cz; "
-                             "poplatky za minuty: E.ON ceník od 18. 6. 2026, ČEZ ceník od 1. 11. 2026, PRE POINT ceník od 1. 12. 2025 a PRE roaming od 1. 7. 2026 (ověřeno 16. 11. 2026)"},
+                             "poplatky za minuty: E.ON ceník od 18. 6. 2026, ČEZ ceník od 1. 11. 2026, PRE POINT ceník od 1. 12. 2025 a PRE roaming od 1. 7. 2026 (ověřeno 16. 11. 2026); cizina: " + foreign.CHECKED},
                   f, ensure_ascii=False, indent=1)
 
     cal = {"k_median": 0.72, "bands": [], "updated": None}

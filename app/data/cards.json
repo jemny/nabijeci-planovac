@@ -16,6 +16,12 @@
   "ionity-go",
   "shell-adhoc"
  ],
+ "fx": {
+  "date": "2026-12-16",
+  "EUR": 24.52,
+  "HUF": 0.06671,
+  "PLN": 5.485
+ },
  "cards": [
   {
    "id": "cez-basic",
@@ -1044,6 +1050,18 @@
       "label": "jedna cena"
      }
     ]
+   },
+   "intl": {
+    "PL": {
+     "IONITY": [
+      {
+       "max": 9999,
+       "day": 10.2,
+       "night": 10.2,
+       "label": "1,86 zł/kWh kurzem ČNB z 16. 12."
+      }
+     ]
+    }
    }
   },
   {
@@ -1184,7 +1202,657 @@
    "fee": 0,
    "anywhere": null,
    "note": "roaming téměř všude, cenu ukáže aplikace Mercedes"
+  },
+  {
+   "id": "x-ejoin",
+   "group": "V cizině",
+   "name": "ejoin GO",
+   "fee": 0,
+   "intl": {
+    "SK": {
+     "ejoin": [
+      {
+       "max": 9999,
+       "day": 9.32,
+       "night": 9.32,
+       "label": "0,38 €/kWh kurzem ČNB z 16. 12."
+      }
+     ]
+    }
+   },
+   "note": "registrace zdarma"
+  },
+  {
+   "id": "x-greenway",
+   "group": "V cizině",
+   "name": "GreenWay Energia Standard",
+   "fee": 0,
+   "intl": {
+    "SK": {
+     "GreenWay": [
+      {
+       "max": 25,
+       "day": 9.56,
+       "night": 9.56,
+       "label": "0,39 €/kWh kurzem ČNB z 16. 12."
+      },
+      {
+       "max": 100,
+       "day": 14.47,
+       "night": 14.47,
+       "label": "0,59 €/kWh kurzem ČNB z 16. 12."
+      },
+      {
+       "max": 9999,
+       "day": 16.92,
+       "night": 16.92,
+       "label": "0,69 €/kWh kurzem ČNB z 16. 12."
+      }
+     ]
+    },
+    "PL": {
+     "GreenWay": [
+      {
+       "max": 9999,
+       "day": 16.4,
+       "night": 16.4,
+       "label": "2,99 zł/kWh kurzem ČNB z 16. 12."
+      }
+     ]
+    }
+   },
+   "note": "registrace v aplikaci zdarma, poplatek za stání po 60 (PL) a 90 min (SK)"
+  },
+  {
+   "id": "x-omv",
+   "group": "V cizině",
+   "name": "OMV eMotion",
+   "fee": 0,
+   "intl": {
+    "SK": {
+     "OMV": [
+      {
+       "max": 50,
+       "day": 10.79,
+       "night": 10.79,
+       "label": "0,44 €/kWh kurzem ČNB z 16. 12."
+      },
+      {
+       "max": 9999,
+       "day": 14.47,
+       "night": 14.47,
+       "label": "0,59 €/kWh kurzem ČNB z 16. 12., u obchodů 0,49 €"
+      }
+     ]
+    },
+    "HU": {
+     "OMV": [
+      {
+       "max": 9999,
+       "day": 18.61,
+       "night": 18.61,
+       "label": "279 Ft/kWh kurzem ČNB z 16. 12."
+      }
+     ]
+    }
+   },
+   "note": "aplikace OMV, SK eMotion Standard, HU eMotion Premium"
+  },
+  {
+   "id": "x-mol",
+   "group": "V cizině",
+   "name": "MOL Plugee v cizině",
+   "fee": 0,
+   "intl": {
+    "SK": {
+     "Slovnaft": [
+      {
+       "max": 9999,
+       "day": 13.24,
+       "night": 13.24,
+       "label": "0,54 €/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "MOL": [
+      {
+       "max": 9999,
+       "day": 13.24,
+       "night": 13.24,
+       "label": "0,54 €/kWh kurzem ČNB z 16. 12."
+      }
+     ]
+    },
+    "HU": {
+     "MOL": [
+      {
+       "max": 99,
+       "day": 17.94,
+       "night": 17.94,
+       "label": "269 Ft/kWh kurzem ČNB z 16. 12."
+      },
+      {
+       "max": 9999,
+       "day": 19.28,
+       "night": 19.28,
+       "label": "289 Ft/kWh kurzem ČNB z 16. 12."
+      }
+     ]
+    }
+   },
+   "note": "cena pro účet MOL Plugee v té zemi, jestli platí i s českým účtem, nevíme"
+  },
+  {
+   "id": "x-zse",
+   "group": "V cizině",
+   "name": "ZSE Drive ECO",
+   "fee": 0,
+   "intl": {
+    "SK": {
+     "ZSE Drive": [
+      {
+       "max": 99,
+       "day": 12.01,
+       "night": 12.01,
+       "label": "0,49 €/kWh kurzem ČNB z 16. 12."
+      },
+      {
+       "max": 9999,
+       "day": 14.47,
+       "night": 14.47,
+       "label": "0,59 €/kWh kurzem ČNB z 16. 12., ZSE DriveX 0,69 €"
+      }
+     ]
+    }
+   },
+   "note": "karta ZSE (do Česka 12 €), parkovné 3 € za hodinu po 60 až 90 min"
+  },
+  {
+   "id": "x-orlen-pl",
+   "group": "V cizině",
+   "name": "ORLEN Charge Polsko",
+   "fee": 0,
+   "intl": {
+    "PL": {
+     "ORLEN": [
+      {
+       "max": 9999,
+       "day": 14.75,
+       "night": 14.75,
+       "label": "2,69 zł/kWh kurzem ČNB z 16. 12."
+      }
+     ]
+    }
+   },
+   "note": "aplikace ORLEN VITAY, poplatek za stání po 60 min"
+  },
+  {
+   "id": "x-aral",
+   "group": "V cizině",
+   "name": "Aral pulse Klassik",
+   "fee": 0,
+   "intl": {
+    "DE": {
+     "Aral pulse": [
+      {
+       "max": 50,
+       "day": 12.75,
+       "night": 12.75,
+       "label": "0,52 €/kWh kurzem ČNB z 16. 12."
+      },
+      {
+       "max": 9999,
+       "day": 15.2,
+       "night": 15.2,
+       "label": "0,62 €/kWh kurzem ČNB z 16. 12."
+      }
+     ]
+    }
+   },
+   "note": "registrace v aplikaci zdarma"
+  },
+  {
+   "id": "x-enbw",
+   "group": "V cizině",
+   "name": "EnBW Ladetarif S",
+   "fee": 0,
+   "intl": {
+    "DE": {
+     "EnBW": [
+      {
+       "max": 9999,
+       "day": 13.24,
+       "night": 13.24,
+       "label": "0,54 €/kWh kurzem ČNB z 16. 12."
+      }
+     ]
+    }
+   },
+   "note": "aplikace EnBW mobility+, poplatek za stání po 4 h"
+  },
+  {
+   "id": "x-ewe",
+   "group": "V cizině",
+   "name": "EWE Go",
+   "fee": 0,
+   "intl": {
+    "DE": {
+     "EWE Go": [
+      {
+       "max": 9999,
+       "day": 12.75,
+       "night": 12.75,
+       "label": "0,52 €/kWh kurzem ČNB z 16. 12."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "x-mer",
+   "group": "V cizině",
+   "name": "Mer App",
+   "fee": 0,
+   "intl": {
+    "DE": {
+     "Mer": [
+      {
+       "max": 75,
+       "day": 13.98,
+       "night": 13.98,
+       "label": "0,57 €/kWh kurzem ČNB z 16. 12."
+      },
+      {
+       "max": 9999,
+       "day": 16.92,
+       "night": 16.92,
+       "label": "0,69 €/kWh kurzem ČNB z 16. 12."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "x-vattenfall",
+   "group": "V cizině",
+   "name": "Vattenfall InCharge Key",
+   "fee": 0,
+   "intl": {
+    "DE": {
+     "Vattenfall": [
+      {
+       "max": 9999,
+       "day": 12.01,
+       "night": 12.01,
+       "label": "0,49 €/kWh kurzem ČNB z 16. 12., nejvyšší cena, jinde může být nižší"
+      }
+     ]
+    }
+   },
+   "note": "karta zdarma"
+  },
+  {
+   "id": "x-fastned",
+   "group": "V cizině",
+   "name": "Aplikace Fastned",
+   "fee": 0,
+   "intl": {
+    "DE": {
+     "Fastned": [
+      {
+       "max": 9999,
+       "day": 16.92,
+       "night": 16.92,
+       "label": "0,69 €/kWh kurzem ČNB z 16. 12."
+      }
+     ]
+    },
+    "NL": {
+     "Fastned": [
+      {
+       "max": 9999,
+       "day": 16.92,
+       "night": 16.92,
+       "label": "0,69 €/kWh kurzem ČNB z 16. 12."
+      }
+     ]
+    },
+    "FR": {
+     "Fastned": [
+      {
+       "max": 9999,
+       "day": 13.49,
+       "night": 13.49,
+       "label": "0,55 €/kWh kurzem ČNB z 16. 12."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "x-electra",
+   "group": "V cizině",
+   "name": "Aplikace Electra",
+   "fee": 0,
+   "intl": {
+    "FR": {
+     "Electra": [
+      {
+       "max": 9999,
+       "day": 15.69,
+       "night": 15.69,
+       "label": "0,64 €/kWh kurzem ČNB z 16. 12., nejvyšší cena, jinde může být nižší"
+      }
+     ]
+    },
+    "NL": {
+     "Electra": [
+      {
+       "max": 9999,
+       "day": 15.69,
+       "night": 15.69,
+       "label": "0,64 €/kWh kurzem ČNB z 16. 12., nejvyšší cena, jinde může být nižší"
+      }
+     ]
+    },
+    "DE": {
+     "Electra": [
+      {
+       "max": 9999,
+       "day": 13.24,
+       "night": 13.24,
+       "label": "0,54 €/kWh kurzem ČNB z 16. 12."
+      }
+     ]
+    },
+    "AT": {
+     "Electra": [
+      {
+       "max": 9999,
+       "day": 13.24,
+       "night": 13.24,
+       "label": "0,54 €/kWh kurzem ČNB z 16. 12."
+      }
+     ]
+    }
+   },
+   "note": "francouzské dálniční stanice můžou být dražší"
+  },
+  {
+   "id": "x-total",
+   "group": "V cizině",
+   "name": "TotalEnergies Charge+ ZEN",
+   "fee": 96,
+   "intl": {
+    "FR": {
+     "TotalEnergies": [
+      {
+       "max": 9999,
+       "day": 13.49,
+       "night": 13.49,
+       "label": "0,55 €/kWh kurzem ČNB z 16. 12."
+      }
+     ]
+    }
+   },
+   "note": "od 50 kW, poplatek za stání po 45 min"
+  },
+  {
+   "id": "x-energieag",
+   "group": "V cizině",
+   "name": "Energie Mobil (Energie AG)",
+   "fee": 0,
+   "intl": {
+    "AT": {
+     "Energie AG": [
+      {
+       "max": 9999,
+       "day": 15.94,
+       "night": 15.94,
+       "label": "0,65 €/kWh kurzem ČNB z 16. 12."
+      }
+     ]
+    }
+   },
+   "note": "karta 19,90 €, poplatek za stání po 60 min"
+  },
+  {
+   "id": "x-evn",
+   "group": "V cizině",
+   "name": "EVN #Drive Easy",
+   "fee": 0,
+   "intl": {
+    "AT": {
+     "EVN": [
+      {
+       "max": 9999,
+       "day": 13.24,
+       "night": 13.24,
+       "label": "0,54 €/kWh kurzem ČNB z 16. 12."
+      }
+     ]
+    }
+   },
+   "note": "aktivace karty 10 €"
+  },
+  {
+   "id": "x-kelag",
+   "group": "V cizině",
+   "name": "KELAG eMax",
+   "fee": 490,
+   "intl": {
+    "AT": {
+     "KELAG": [
+      {
+       "max": 9999,
+       "day": 12.26,
+       "night": 12.26,
+       "label": "0,50 €/kWh kurzem ČNB z 16. 12."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "x-linz",
+   "group": "V cizině",
+   "name": "LINZ AG StromMOBIL Easy Power",
+   "fee": 0,
+   "intl": {
+    "AT": {
+     "Linz AG": [
+      {
+       "max": 200,
+       "day": 15.69,
+       "night": 15.69,
+       "label": "0,64 €/kWh kurzem ČNB z 16. 12."
+      },
+      {
+       "max": 9999,
+       "day": 21.82,
+       "night": 21.82,
+       "label": "0,89 €/kWh kurzem ČNB z 16. 12."
+      }
+     ]
+    }
+   },
+   "note": "karta 20 €, poplatek za stání po 90 min"
+  },
+  {
+   "id": "x-oeamtc",
+   "group": "V cizině",
+   "name": "ÖAMTC ePower",
+   "fee": 0,
+   "intl": {
+    "AT": {
+     "ÖAMTC": [
+      {
+       "max": 149,
+       "day": 13.24,
+       "night": 13.24,
+       "label": "0,54 €/kWh kurzem ČNB z 16. 12."
+      },
+      {
+       "max": 9999,
+       "day": 15.69,
+       "night": 15.69,
+       "label": "0,64 €/kWh kurzem ČNB z 16. 12."
+      }
+     ]
+    }
+   },
+   "note": "poplatek za stání po 120 min"
+  },
+  {
+   "id": "x-salzburg",
+   "group": "V cizině",
+   "name": "Salzburg AG Stromladen Easy",
+   "fee": 0,
+   "intl": {
+    "AT": {
+     "Salzburg AG": [
+      {
+       "max": 9999,
+       "day": 14.22,
+       "night": 14.22,
+       "label": "0,58 €/kWh kurzem ČNB z 16. 12."
+      }
+     ]
+    }
+   },
+   "note": "poplatek za stání po 1 až 2 h"
+  },
+  {
+   "id": "x-smatrics",
+   "group": "V cizině",
+   "name": "SMATRICS Charge Simple",
+   "fee": 0,
+   "intl": {
+    "AT": {
+     "SMATRICS": [
+      {
+       "max": 9999,
+       "day": 15.94,
+       "night": 15.94,
+       "label": "0,65 €/kWh kurzem ČNB z 16. 12."
+      }
+     ]
+    }
+   },
+   "note": "aktivace 19,90 €, poplatek za stání po 60 min"
+  },
+  {
+   "id": "x-wien",
+   "group": "V cizině",
+   "name": "Wien Energie Tanke kWh GO",
+   "fee": 0,
+   "intl": {
+    "AT": {
+     "Wien Energie": [
+      {
+       "max": 9999,
+       "day": 10.54,
+       "night": 10.54,
+       "label": "0,43 €/kWh kurzem ČNB z 16. 12."
+      }
+     ]
+    }
+   },
+   "note": "karta 9,90 €, poplatek za stání po 3 h"
+  },
+  {
+   "id": "x-gremo",
+   "group": "V cizině",
+   "name": "Gremo na elektriko",
+   "fee": 0,
+   "intl": {
+    "SI": {
+     "Gremo na elektriko": [
+      {
+       "max": 9999,
+       "day": 11.03,
+       "night": 11.03,
+       "label": "0,45 €/kWh kurzem ČNB z 16. 12., + za zahájení 1 €, v ceně není"
+      }
+     ]
+    }
+   },
+   "note": "za zahájení nabíjení navíc 1 €"
+  },
+  {
+   "id": "x-megatel",
+   "group": "V cizině",
+   "name": "MegaTel Mega Mobility",
+   "fee": 0,
+   "intl": {
+    "SI": {
+     "MegaTel": [
+      {
+       "max": 50,
+       "day": 12.01,
+       "night": 12.01,
+       "label": "0,49 €/kWh kurzem ČNB z 16. 12., + za zahájení 1 €, v ceně není"
+      },
+      {
+       "max": 9999,
+       "day": 14.47,
+       "night": 14.47,
+       "label": "0,59 €/kWh kurzem ČNB z 16. 12., + za zahájení 1 €, v ceně není"
+      }
+     ]
+    }
+   },
+   "note": "za zahájení nabíjení navíc 1 €"
+  },
+  {
+   "id": "x-moon",
+   "group": "V cizině",
+   "name": "MOONcharge",
+   "fee": 0,
+   "intl": {
+    "SI": {
+     "MOON": [
+      {
+       "max": 50,
+       "day": 11.03,
+       "night": 11.03,
+       "label": "0,45 €/kWh kurzem ČNB z 16. 12., + za zahájení 1 €, v ceně není"
+      },
+      {
+       "max": 9999,
+       "day": 15.94,
+       "night": 15.94,
+       "label": "0,65 €/kWh kurzem ČNB z 16. 12., + za zahájení 1 €, v ceně není"
+      }
+     ]
+    }
+   },
+   "note": "za zahájení nabíjení navíc 1 €"
+  },
+  {
+   "id": "x-petrol",
+   "group": "V cizině",
+   "name": "Petrol OneCharge",
+   "fee": 0,
+   "intl": {
+    "SI": {
+     "Petrol": [
+      {
+       "max": 50,
+       "day": 11.52,
+       "night": 11.52,
+       "label": "0,47 €/kWh kurzem ČNB z 16. 12."
+      },
+      {
+       "max": 9999,
+       "day": 16.18,
+       "night": 16.18,
+       "label": "0,66 €/kWh kurzem ČNB z 16. 12."
+      }
+     ]
+    }
+   },
+   "note": "poplatek za stání po 40 min"
   }
  ],
- "source": "WattBox srovnání karet (11. 11. 2026), Lidl ověřený u Lidlu 16. 12. 2026, E.ON ceník od 1. 4. 2026, PRE roaming od 1. 7. 2026, shell.cz; poplatky za minuty: E.ON ceník od 18. 6. 2026, ČEZ ceník od 1. 11. 2026, PRE POINT ceník od 1. 12. 2025 a PRE roaming od 1. 7. 2026 (ověřeno 16. 11. 2026)"
+ "source": "WattBox srovnání karet (11. 11. 2026), Lidl ověřený u Lidlu 16. 12. 2026, E.ON ceník od 1. 4. 2026, PRE roaming od 1. 7. 2026, shell.cz; poplatky za minuty: E.ON ceník od 18. 6. 2026, ČEZ ceník od 1. 11. 2026, PRE POINT ceník od 1. 12. 2025 a PRE roaming od 1. 7. 2026 (ověřeno 16. 11. 2026); cizina: WattBox, Karty v cizině (ceníky ověřené 27. 10. až 15. 12. 2026, opsáno 16. 12. 2026)"
 }

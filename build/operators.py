@@ -19,7 +19,8 @@ UA = "Mozilla/5.0 (compatible; nabijeci-planovac/0.1; personal trip planner, wee
 BBOXES = [{"latMax": 51.06, "latMin": 48.55, "longMax": 18.87, "longMin": 12.09},   # Czechia
           {"latMax": 49.62, "latMin": 47.73, "longMax": 22.57, "longMin": 16.83}]   # Slovakia
 COUNTRIES = {"CZ", "SK"}  # E.ON map details: only CZ/SK (DE/AT/PL would be thousands of requests)
-TESLA_CC = {"Czech Republic": "CZ", "Czechia": "CZ", "Slovakia": "SK", "Poland": "PL", "Austria": "AT", "Germany": "DE"}
+TESLA_CC = {"Czech Republic": "CZ", "Czechia": "CZ", "Slovakia": "SK", "Poland": "PL", "Austria": "AT", "Germany": "DE",
+            "Hungary": "HU", "Slovenia": "SI", "Netherlands": "NL", "France": "FR"}
 HERE = os.path.dirname(os.path.abspath(__file__))
 CACHE = os.path.join(HERE, "cache")
 
@@ -122,5 +123,5 @@ def tesla(log=print):
             "opening_hours": None, "evse_ref": None, "fee": None, "check_date": s.get("dateModified", "")[:10] or None,
             "source": "supercharge.info", "cc": TESLA_CC[country],
         })
-    log(f"tesla: {len(out)} open sites CZ/SK/PL/AT/DE")
+    log(f"tesla: {len(out)} open sites in {len(set(TESLA_CC.values()))} countries")
     return out
