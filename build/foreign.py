@@ -78,6 +78,11 @@ CARDS = [
 ]
 # a Czech card that has a known price abroad itself: IONITY Power with the Czech subscription pays 1,86 zł in Poland
 EXTRA = {"ionity-power": {"PL": {"IONITY": [(ANY, 1.86)]}}}
+# the day WattBox checked the network's price list (shown on its page, read 16. 12. 2026); the oldest one for a card with more countries
+CHECKED_ON = {"x-ejoin": "2026-11-15", "x-enbw": "2026-12-15", "x-omv": "2026-10-29", "x-mol": "2026-10-29", "x-zse": "2026-11-12",
+              "x-gremo": "2026-10-28", "x-megatel": "2026-10-28", "x-moon": "2026-10-28", "x-petrol": "2026-10-28",
+              "x-electra": "2026-11-02"}
+CHECKED_DEFAULT = "2026-10-27"
 CHECKED = "WattBox, Karty v cizině (ceníky ověřené 27. 10. až 15. 12. 2026, opsáno 16. 12. 2026)"
 
 
@@ -153,7 +158,8 @@ def cards(fx):
     out = []
     for c in CARDS:
         row = {"id": c["id"], "group": "V cizině", "name": c["name"],
-               "fee": round(c["fee_orig"] * fx["EUR"]) if c.get("fee_orig") else 0, "intl": _intl(c["intl"], fx)}
+               "fee": round(c["fee_orig"] * fx["EUR"]) if c.get("fee_orig") else 0,
+               "checked": CHECKED_ON.get(c["id"], CHECKED_DEFAULT), "intl": _intl(c["intl"], fx)}
         if c.get("note"):
             row["note"] = c["note"]
         out.append(row)

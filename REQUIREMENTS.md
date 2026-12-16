@@ -27,6 +27,7 @@ Oblíbené značky (výchozí MOL, ORLEN) mají v okně přednost. Oblíbená ko
 ### R6 — Karty a tarify
 Cena podle nejlevnější z vybraných karet (E.ON, ČEZ, PRE, MOL, ORLEN, Shell, IONITY… včetně denních a nočních pásem a roamingu). Volba „jen stanice, kde zaplatím vybranou kartou“. Karty se vybírají v ☰.
 Ceny se aktualizují jednou měsíčně, v pondělí spolu se stanicemi (D33). Změna ceny se nejdřív ukáže uživateli a přepíše se, až ji potvrdí. Lidl (D32): bez aplikace DC 11,00 a AC 8,50 Kč/kWh, s Lidl Plus DC 10,00 Kč/kWh. Ověření: tests/data-lidl-price.test.mjs.
+Každá karta s cenou má v `cards.json` pole `checked`, datum, kdy byla cena naposledy ověřená (uživatel 16. 12. 2026: „U každé informace si zaznamenávej, z jakého roku je“). Ověření: tests/foreign-prices.test.mjs.
 
 ### R7 — Auto a jízda
 Min. výkon (≥ 100 kW), spotřeba (ručně, nebo naměřená v autě), časy jízdy (tempo ×0,93 jako Google), stanice bez známého výkonu, limit nabití v autě. Když vyjíždíš pod limitem a zastávka nabíjí nad něj, appka připomene limit zvednout.

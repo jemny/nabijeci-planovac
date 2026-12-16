@@ -109,6 +109,12 @@ CARDS = [
     {"id": "mbcharge", "group": "Mercedes", "name": "MB.CHARGE Public", "fee": 0, "anywhere": None,
      "note": "roaming téměř všude, cenu ukáže aplikace Mercedes"},
 ]
+# the day each price was last checked: WattBox comparison of 11. 11. 2026, others at the operator
+PRICE_CHECKED = {"eon": "2026-11-14", "eon-adhoc": "2026-11-14", "shell-adhoc": "2026-11-14",
+                 "lidl-plus": "2026-12-16", "lidl-noapp": "2026-12-16"}
+for _c in CARDS:
+    _c["checked"] = PRICE_CHECKED.get(_c["id"], "2026-11-11")
+
 # what the user has today (memory user-charging-cards) – the app's default selection
 DEFAULT_CARDS = ["cez-basic", "eon", "chargee", "lidl-noapp", "mbcharge", "orlen", "pre-start", "mol", "tesla-non",
                  "ionity-go", "shell-adhoc"]

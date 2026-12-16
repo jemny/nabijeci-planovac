@@ -72,7 +72,7 @@ test('[R53] provozovatel se pozná i s jiným zápisem jména, podobné jméno n
 });
 
 test('[R53] slovenské stanice ZSE, které mapa E.ON vede jako E.ON, se poznají podle jména; stejně Aral pod BP', () => {
-  const op = (cc, name, station) => py(`print(json.dumps(foreign.network(${JSON.stringify(cc)}, ${JSON.stringify(name)}, ${JSON.stringify(station)})))`);
+  const op = (cc, name, station) => py(`print(json.dumps(foreign.network(${JSON.stringify(cc)}, ${JSON.stringify(name)}, ${JSON.stringify(station || '')})))`);
   assert.equal(op('SK', 'E.ON', 'ZSE BA Kaufland'), 'ZSE Drive');
   assert.equal(op('SK', 'E.ON', 'Hotel'), null);
   assert.equal(op('DE', 'BP Europa SE', 'Aral pulse'), 'Aral pulse');
@@ -151,5 +151,15 @@ test('[R53] stanice nových zemí jsou v datech a sítě s cenou se na ně napoj
   for (const c of ['HU', 'SI', 'NL', 'FR']) assert.ok(s.rows.some((r) => r[cc] === c), `žádná stanice ${c}`);
   for (const [c, net] of [['DE', 'EnBW'], ['DE', 'Aral pulse'], ['FR', 'TotalEnergies'], ['FR', 'Electra'], ['NL', 'Fastned'], ['HU', 'MOL'], ['SI', 'Petrol'], ['AT', 'SMATRICS']]) {
     assert.ok(s.rows.some((r) => r[cc] === c && r[op] === net), `${c}: žádná stanice sítě ${net}`);
+  }
+});
+
+// uživatel 16. 12. 2026: „U každé informace si zaznamenávej, z jakého roku je … abychom nepoužívali něco, co je třeba 5 let staré“
+test('[R6][R53] každá karta s cenou má datum, kdy byla cena ověřená', () => {
+  for (const c of cards.cards) {
+    const priced = c.own || c.intl || c.anywhere;
+    if (!priced) continue;
+    assert.match(c.checked || '', /^20\d\d-\d\d-\d\d$/, `${c.id} nemá datum ověření ceny`);
+    assert.ok(c.checked <= cards.fx.date || c.checked <= new Date().toISOString().slice(0, 10), `${c.id}: datum v budoucnu`);
   }
 });

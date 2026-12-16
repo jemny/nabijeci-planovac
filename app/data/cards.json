@@ -47,7 +47,8 @@
       "czk_min": 2
      }
     ]
-   }
+   },
+   "checked": "2026-11-11"
   },
   {
    "id": "cez-standard",
@@ -73,7 +74,8 @@
       "czk_min": 2
      }
     ]
-   }
+   },
+   "checked": "2026-11-11"
   },
   {
    "id": "cez-premium",
@@ -99,7 +101,8 @@
       "czk_min": 2
      }
     ]
-   }
+   },
+   "checked": "2026-11-11"
   },
   {
    "id": "cez-adhoc",
@@ -121,7 +124,8 @@
       "label": "UFC od 150 kW"
      }
     ]
-   }
+   },
+   "checked": "2026-11-11"
   },
   {
    "id": "eon",
@@ -156,7 +160,8 @@
       "czk_min": 2
      }
     ]
-   }
+   },
+   "checked": "2026-11-14"
   },
   {
    "id": "eon-adhoc",
@@ -191,7 +196,8 @@
       "czk_min": 2
      }
     ]
-   }
+   },
+   "checked": "2026-11-14"
   },
   {
    "id": "pre-start",
@@ -365,7 +371,8 @@
       "czk_min": 2
      }
     ]
-   }
+   },
+   "checked": "2026-11-11"
   },
   {
    "id": "pre-silver",
@@ -540,7 +547,8 @@
       "czk_min": 2
      }
     ]
-   }
+   },
+   "checked": "2026-11-11"
   },
   {
    "id": "pre-gold",
@@ -714,7 +722,8 @@
       "czk_min": 2
      }
     ]
-   }
+   },
+   "checked": "2026-11-11"
   },
   {
    "id": "pre-platinum",
@@ -888,7 +897,8 @@
       "czk_min": 2
      }
     ]
-   }
+   },
+   "checked": "2026-11-11"
   },
   {
    "id": "pre-adhoc",
@@ -910,7 +920,8 @@
       "label": "UFC od 150 kW"
      }
     ]
-   }
+   },
+   "checked": "2026-11-11"
   },
   {
    "id": "mol",
@@ -932,7 +943,8 @@
       "label": "UFC od 150 kW"
      }
     ]
-   }
+   },
+   "checked": "2026-11-11"
   },
   {
    "id": "mol-adhoc",
@@ -954,7 +966,8 @@
       "label": "UFC od 150 kW"
      }
     ]
-   }
+   },
+   "checked": "2026-11-11"
   },
   {
    "id": "orlen",
@@ -970,7 +983,8 @@
       "label": "jedna cena"
      }
     ]
-   }
+   },
+   "checked": "2026-11-11"
   },
   {
    "id": "shell-adhoc",
@@ -986,7 +1000,8 @@
       "label": "ad hoc"
      }
     ]
-   }
+   },
+   "checked": "2026-11-14"
   },
   {
    "id": "ionity-direct",
@@ -1002,7 +1017,8 @@
       "label": "jedna cena"
      }
     ]
-   }
+   },
+   "checked": "2026-11-11"
   },
   {
    "id": "ionity-go",
@@ -1018,7 +1034,8 @@
       "label": "jedna cena"
      }
     ]
-   }
+   },
+   "checked": "2026-11-11"
   },
   {
    "id": "ionity-motion",
@@ -1034,7 +1051,8 @@
       "label": "jedna cena"
      }
     ]
-   }
+   },
+   "checked": "2026-11-11"
   },
   {
    "id": "ionity-power",
@@ -1051,6 +1069,7 @@
      }
     ]
    },
+   "checked": "2026-11-11",
    "intl": {
     "PL": {
      "IONITY": [
@@ -1078,7 +1097,8 @@
       "label": "špička 18,60–23,60 / mimo 8,80–18,80, podle stanice"
      }
     ]
-   }
+   },
+   "checked": "2026-11-11"
   },
   {
    "id": "tesla-member",
@@ -1094,7 +1114,8 @@
       "label": "špička 13,10–14,90 / mimo 6,30–13,40, podle stanice"
      }
     ]
-   }
+   },
+   "checked": "2026-11-11"
   },
   {
    "id": "chargee",
@@ -1130,7 +1151,8 @@
       "label": "UFC od 150 kW"
      }
     ]
-   }
+   },
+   "checked": "2026-11-11"
   },
   {
    "id": "lidl-plus",
@@ -1146,7 +1168,8 @@
       "label": "DC"
      }
     ]
-   }
+   },
+   "checked": "2026-12-16"
   },
   {
    "id": "lidl-noapp",
@@ -1162,7 +1185,8 @@
       "label": "DC"
      }
     ]
-   }
+   },
+   "checked": "2026-12-16"
   },
   {
    "id": "elli-premium",
@@ -1186,14 +1210,16 @@
      "night": 16,
      "label": "DC kdekoli"
     }
-   ]
+   ],
+   "checked": "2026-11-11"
   },
   {
    "id": "elli-basic",
    "group": "Škoda Powerpass / Elli",
    "name": "Powerpass Charge Basic",
    "fee": 0,
-   "anywhere": null
+   "anywhere": null,
+   "checked": "2026-11-11"
   },
   {
    "id": "mbcharge",
@@ -1201,13 +1227,15 @@
    "name": "MB.CHARGE Public",
    "fee": 0,
    "anywhere": null,
-   "note": "roaming téměř všude, cenu ukáže aplikace Mercedes"
+   "note": "roaming téměř všude, cenu ukáže aplikace Mercedes",
+   "checked": "2026-11-11"
   },
   {
    "id": "x-ejoin",
    "group": "V cizině",
    "name": "ejoin GO",
    "fee": 0,
+   "checked": "2026-11-15",
    "intl": {
     "SK": {
      "ejoin": [
@@ -1227,6 +1255,7 @@
    "group": "V cizině",
    "name": "GreenWay Energia Standard",
    "fee": 0,
+   "checked": "2026-10-27",
    "intl": {
     "SK": {
      "GreenWay": [
@@ -1268,6 +1297,7 @@
    "group": "V cizině",
    "name": "OMV eMotion",
    "fee": 0,
+   "checked": "2026-10-29",
    "intl": {
     "SK": {
      "OMV": [
@@ -1303,6 +1333,7 @@
    "group": "V cizině",
    "name": "MOL Plugee v cizině",
    "fee": 0,
+   "checked": "2026-10-29",
    "intl": {
     "SK": {
      "Slovnaft": [
@@ -1346,6 +1377,7 @@
    "group": "V cizině",
    "name": "ZSE Drive ECO",
    "fee": 0,
+   "checked": "2026-11-12",
    "intl": {
     "SK": {
      "ZSE Drive": [
@@ -1371,6 +1403,7 @@
    "group": "V cizině",
    "name": "ORLEN Charge Polsko",
    "fee": 0,
+   "checked": "2026-10-27",
    "intl": {
     "PL": {
      "ORLEN": [
@@ -1390,6 +1423,7 @@
    "group": "V cizině",
    "name": "Aral pulse Klassik",
    "fee": 0,
+   "checked": "2026-10-27",
    "intl": {
     "DE": {
      "Aral pulse": [
@@ -1415,6 +1449,7 @@
    "group": "V cizině",
    "name": "EnBW Ladetarif S",
    "fee": 0,
+   "checked": "2026-12-15",
    "intl": {
     "DE": {
      "EnBW": [
@@ -1434,6 +1469,7 @@
    "group": "V cizině",
    "name": "EWE Go",
    "fee": 0,
+   "checked": "2026-10-27",
    "intl": {
     "DE": {
      "EWE Go": [
@@ -1452,6 +1488,7 @@
    "group": "V cizině",
    "name": "Mer App",
    "fee": 0,
+   "checked": "2026-10-27",
    "intl": {
     "DE": {
      "Mer": [
@@ -1476,6 +1513,7 @@
    "group": "V cizině",
    "name": "Vattenfall InCharge Key",
    "fee": 0,
+   "checked": "2026-10-27",
    "intl": {
     "DE": {
      "Vattenfall": [
@@ -1495,6 +1533,7 @@
    "group": "V cizině",
    "name": "Aplikace Fastned",
    "fee": 0,
+   "checked": "2026-10-27",
    "intl": {
     "DE": {
      "Fastned": [
@@ -1533,6 +1572,7 @@
    "group": "V cizině",
    "name": "Aplikace Electra",
    "fee": 0,
+   "checked": "2026-11-02",
    "intl": {
     "FR": {
      "Electra": [
@@ -1582,6 +1622,7 @@
    "group": "V cizině",
    "name": "TotalEnergies Charge+ ZEN",
    "fee": 96,
+   "checked": "2026-10-27",
    "intl": {
     "FR": {
      "TotalEnergies": [
@@ -1601,6 +1642,7 @@
    "group": "V cizině",
    "name": "Energie Mobil (Energie AG)",
    "fee": 0,
+   "checked": "2026-10-27",
    "intl": {
     "AT": {
      "Energie AG": [
@@ -1620,6 +1662,7 @@
    "group": "V cizině",
    "name": "EVN #Drive Easy",
    "fee": 0,
+   "checked": "2026-10-27",
    "intl": {
     "AT": {
      "EVN": [
@@ -1639,6 +1682,7 @@
    "group": "V cizině",
    "name": "KELAG eMax",
    "fee": 490,
+   "checked": "2026-10-27",
    "intl": {
     "AT": {
      "KELAG": [
@@ -1657,6 +1701,7 @@
    "group": "V cizině",
    "name": "LINZ AG StromMOBIL Easy Power",
    "fee": 0,
+   "checked": "2026-10-27",
    "intl": {
     "AT": {
      "Linz AG": [
@@ -1682,6 +1727,7 @@
    "group": "V cizině",
    "name": "ÖAMTC ePower",
    "fee": 0,
+   "checked": "2026-10-27",
    "intl": {
     "AT": {
      "ÖAMTC": [
@@ -1707,6 +1753,7 @@
    "group": "V cizině",
    "name": "Salzburg AG Stromladen Easy",
    "fee": 0,
+   "checked": "2026-10-27",
    "intl": {
     "AT": {
      "Salzburg AG": [
@@ -1726,6 +1773,7 @@
    "group": "V cizině",
    "name": "SMATRICS Charge Simple",
    "fee": 0,
+   "checked": "2026-10-27",
    "intl": {
     "AT": {
      "SMATRICS": [
@@ -1745,6 +1793,7 @@
    "group": "V cizině",
    "name": "Wien Energie Tanke kWh GO",
    "fee": 0,
+   "checked": "2026-10-27",
    "intl": {
     "AT": {
      "Wien Energie": [
@@ -1764,6 +1813,7 @@
    "group": "V cizině",
    "name": "Gremo na elektriko",
    "fee": 0,
+   "checked": "2026-10-28",
    "intl": {
     "SI": {
      "Gremo na elektriko": [
@@ -1783,6 +1833,7 @@
    "group": "V cizině",
    "name": "MegaTel Mega Mobility",
    "fee": 0,
+   "checked": "2026-10-28",
    "intl": {
     "SI": {
      "MegaTel": [
@@ -1808,6 +1859,7 @@
    "group": "V cizině",
    "name": "MOONcharge",
    "fee": 0,
+   "checked": "2026-10-28",
    "intl": {
     "SI": {
      "MOON": [
@@ -1833,6 +1885,7 @@
    "group": "V cizině",
    "name": "Petrol OneCharge",
    "fee": 0,
+   "checked": "2026-10-28",
    "intl": {
     "SI": {
      "Petrol": [
