@@ -1,6 +1,6 @@
 {
- "exported": "2026-12-16T22:27",
- "osm_base": "2026-12-16T20:30:36Z",
+ "exported": "2026-12-16T23:10",
+ "osm_base": "2026-12-16T21:35:39Z",
  "osm_countries": {
   "CZ": {
    "date": "2026-12-16",
@@ -40,8 +40,8 @@
   }
  },
  "ocm_export_date": "2026-04-22",
- "dc_stations": 13811,
- "fast_150": 10927,
+ "dc_stations": 13810,
+ "fast_150": 10926,
  "importers": {
   "eon_map": {
    "ok": true,
