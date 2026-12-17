@@ -1,73 +1,73 @@
 {
- "exported": "2026-12-17T00:57",
- "osm_base": "2026-12-16T23:10:49Z",
+ "exported": "2026-12-17T08:46",
+ "osm_base": "2026-12-17T06:48:19Z",
  "osm_countries": {
   "CZ": {
-   "date": "2026-12-16",
+   "date": "2026-12-17",
    "fresh": true
   },
   "SK": {
-   "date": "2026-12-16",
+   "date": "2026-12-17",
    "fresh": true
   },
   "PL": {
-   "date": "2026-12-16",
+   "date": "2026-12-17",
    "fresh": true
   },
   "AT": {
-   "date": "2026-12-16",
+   "date": "2026-12-17",
    "fresh": true
   },
   "DE": {
-   "date": "2026-12-16",
+   "date": "2026-12-17",
    "fresh": true
   },
   "HU": {
-   "date": "2026-12-16",
+   "date": "2026-12-17",
    "fresh": true
   },
   "SI": {
-   "date": "2026-12-16",
+   "date": "2026-12-17",
    "fresh": true
   },
   "NL": {
-   "date": "2026-12-16",
+   "date": "2026-12-17",
    "fresh": true
   },
   "FR": {
-   "date": "2026-12-16",
+   "date": "2026-12-17",
    "fresh": true
   },
   "IT": {
-   "date": "2026-12-16",
+   "date": "2026-12-17",
    "fresh": true
   },
   "HR": {
-   "date": "2026-12-16",
+   "date": "2026-12-17",
    "fresh": true
   }
  },
  "ocm_export_date": "2026-04-22",
- "dc_stations": 29374,
- "fast_150": 23365,
+ "dc_stations": 29379,
+ "fast_150": 23370,
  "importers": {
   "bnetza": {
    "ok": true,
    "rows": 10327,
-   "updated": 3531,
-   "added": 6796
+   "updated": 3532,
+   "added": 6795
   },
   "irve": {
    "ok": true,
-   "rows": 7635,
+   "rows": 7638,
    "updated": 3402,
-   "added": 4233
+   "added": 4236
   },
   "eipa": {
    "ok": true,
-   "rows": 1655,
+   "rows": 1657,
    "updated": 251,
-   "added": 1404
+   "added": 1406
   },
   "eon_map": {
    "ok": true,
