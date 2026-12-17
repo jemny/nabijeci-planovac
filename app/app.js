@@ -13,7 +13,7 @@
   const MAX_TARGET = 90;         // don't plan charging above this in one stop
   const SOFT_MIN = 10;           // also show stops up to 10 min outside the window (marked)
   const FAV_DETOUR_KM = 3;       // a favourite pump this far off the route is still offered (never picked) next to a stop
-  const APP_VERSION = '2026-12-17b';
+  const APP_VERSION = '2026-12-17c';
   const PREFS_KEY = 'np.prefs.v1';
   const DEFAULT_FAVS = ['MOL', 'ORLEN'];
   const GENERIC_BRANDS = new Set(['pumpa', 'Pumpa', 'Innogy', 'CNG zemní plyn']);
@@ -1228,11 +1228,11 @@
           return n ? `Na ${n} ${n === 1 ? 'zastávce' : 'zastávkách'} nabíjíš nad limit v autě ${fmt(effLimit(o))} %, před nabíjením ho zvedni. ` : ''; })() +
         (plan.consReal ? `Podle zapsaných nabíjení jezdíš za ~${fmt(plan.consReal, 1)} kWh/100 km (plán ${fmt(o.cons, 1)}), zbytek plánu je podle toho přepočítaný. ` : '') +
         (CAL.cons_recent && !prefs.consCustom && Math.abs(o.cons - CAL.cons_recent.kwh_100km) < 0.05
-          ? `Spotřebu ${fmt(o.cons, 1)} kWh/100 km beru naměřenou v autě (posledních ${CAL.cons_recent.days || 30} dní), změníš v ☰. ` : '') +
+          ? `Naměřená spotřeba ${fmt(o.cons, 1)}. ` : '') +
         (() => { const n = (lastRun.excluded || {}).hidden || 0;
           return n ? `${n} ${n === 1 ? 'skrytou stanici' : n < 5 ? 'skryté stanice' : 'skrytých stanic'} u trasy appka nenabízí (☰ → Skryté stanice). ` : ''; })() +
         (() => { const n = (lastRun.excluded || {}).wrongSide || 0;
-          return n ? `${n} ${n === 1 ? 'odpočívadlo' : n < 5 ? 'odpočívadla' : 'odpočívadel'} v protisměru appka na cestě tam vynechala. ` : ''; })() +
+          return n ? `Bez ${n} ${n === 1 ? 'odpočívadla' : 'odpočívadel'} v protisměru. ` : ''; })() +
         ((lastRun.excluded || {}).tesla ? 'Tesly u trasy jsem vynechal, mají jen 500 V. ' : '') +
         (plan.retLate ? `Zpátky v ${clock(o.retDepart)} nestihneš, do cíle dojedeš až v ${clock(plan.arriveDest)}. Počítám s odjezdem ${clock(plan.retDepart)}. ` : '') +
         (() => {   // R48: only the countries this trip goes through (stations by the route, stops)

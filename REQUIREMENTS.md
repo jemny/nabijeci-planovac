@@ -30,7 +30,7 @@ Ceny se aktualizují jednou měsíčně, v pondělí spolu se stanicemi (D33). Z
 Každá karta s cenou má v `cards.json` pole `checked`, datum, kdy byla cena naposledy ověřená (uživatel 16. 12. 2026: „U každé informace si zaznamenávej, z jakého roku je“). Ověření: tests/foreign-prices.test.mjs.
 
 ### R7 — Auto a jízda
-Min. výkon (≥ 100 kW), spotřeba (ručně, nebo naměřená v autě), časy jízdy (tempo ×0,93 jako Google), stanice bez známého výkonu, limit nabití v autě. Když vyjíždíš pod limitem a zastávka nabíjí nad něj, appka připomene limit zvednout.
+Min. výkon (≥ 100 kW), spotřeba (ručně, nebo průměr všech jízd auta za posledních 30 dní, D42), časy jízdy (tempo ×0,93 jako Google), stanice bez známého výkonu, limit nabití v autě. Když vyjíždíš pod limitem a zastávka nabíjí nad něj, appka připomene limit zvednout.
 
 ### R8 — Tuhle nechci
 Stanice (i její dvojče do 150 m) se skryje natrvalo. Seznam skrytých je v ☰ s tlačítkem Vrátit.
@@ -259,6 +259,7 @@ Volby, které padly mezi variantami. Mění se jen zadáním uživatele.
 - **D39 (16. 12. 2026, uživatel vybral A „Nevybírat Teslu pod 500 kW“):** R55. Nevybráno: B nechat jen upozornění.
 - **D40 (16. 12. 2026, uživatel vybral A „Itálie, Chorvatsko a úřední registry“):** R57. Nevybráno: B jen přidat Itálii a Chorvatsko, C nechat. Kvůli tomu se změnily testy, které vyjmenovávají státy: `[R35] meta.json: u každého státu je datum dat OSM` čeká 11 států místo 9 `[R53] Francie se stahuje po kusech…` také 11 a `[R53] ceny v cizině má 8 zemí` jich čeká 10. Rozhodl jsem k tomu sám: body jedné sítě do 100 m jsou jedna stanice; detaily z polského registru se ukládají a obnovují po 28 dnech jako u mapy E.ON.
 - **D41 (17. 12. 2026, uživatel vybral A „Zapsat“: „my to chceme úplně všude“):** ceny karty IONITY Go, kterou má, podle země pro všech 10 zemí v cizině (R56). Kvůli tomu test `[R53] ceny v cizině má 10 zemí…` vynechává IONITY Go z karet, které nesmí být vybrané samy od sebe, a testy R52 pro síť bez ceny vynechávají i její zahraniční ceník.
+- **D42 (17. 12. 2026, uživatel: „vzali průměrnou spotřebu za posledních 30 dnů a tu bychom tam nastavovali“):** výchozí spotřeba v plánovači je průměr všech jízd za 30 dní z Home Assistantu, obnovuje se každou noc (R7). Nahrazuje jeho volbu B z 22. 11. 2026, že se naměřená spotřeba použije až od 300 km rychlých jízd. Těch bylo za 30 dní jen 170 km, takže appka pořád ukazovala 23,8. Rozhodl jsem k tomu sám: počítá se aspoň ze 100 km; když je dat málo, zůstane poslední naměřená hodnota.
 
 ## Otevřené rozpory
 
