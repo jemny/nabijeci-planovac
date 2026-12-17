@@ -1228,7 +1228,7 @@
           return n ? `Na ${n} ${n === 1 ? 'zastávce' : 'zastávkách'} nabíjíš nad limit v autě ${fmt(effLimit(o))} %, před nabíjením ho zvedni. ` : ''; })() +
         (plan.consReal ? `Podle zapsaných nabíjení jezdíš za ~${fmt(plan.consReal, 1)} kWh/100 km (plán ${fmt(o.cons, 1)}), zbytek plánu je podle toho přepočítaný. ` : '') +
         (CAL.cons_recent && !prefs.consCustom && Math.abs(o.cons - CAL.cons_recent.kwh_100km) < 0.05
-          ? `Naměřená spotřeba ${fmt(o.cons, 1)}. ` : '') +
+          ? `Spotřeba ${fmt(o.cons, 1)} (naměřená). ` : '') +
         (() => { const n = (lastRun.excluded || {}).hidden || 0;
           return n ? `${n} ${n === 1 ? 'skrytou stanici' : n < 5 ? 'skryté stanice' : 'skrytých stanic'} u trasy appka nenabízí (☰ → Skryté stanice). ` : ''; })() +
         (() => { const n = (lastRun.excluded || {}).wrongSide || 0;
