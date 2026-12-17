@@ -108,11 +108,14 @@ PLANS = [
 ]
 PLANS_CHECKED = "2026-12-16"
 # IONITY with the Czech subscription pays the price of the country where it charges (ionity.eu/cz/predplatne, monthly plans, read 16. 12. 2026; it shows the same Czech prices as export_app.py)
+# Go = without a fee, the card the user has (D41, read 17. 12. 2026)
+IONITY_GO = {"PL": 3.11, "DE": 0.68, "AT": 0.66, "SI": 0.69, "HR": 0.70, "IT": 0.80, "FR": 0.52, "SK": 0.67, "HU": 265, "NL": 0.72}
 IONITY_POWER = {"PL": 1.86, "DE": 0.41, "AT": 0.39, "SI": 0.41, "HR": 0.42, "IT": 0.48, "FR": 0.31, "SK": 0.40, "HU": 159, "NL": 0.43}
 IONITY_MOTION = {"PL": 2.33, "DE": 0.51, "AT": 0.49, "SI": 0.52, "HR": 0.53, "IT": 0.60, "FR": 0.39, "SK": 0.50, "HU": 199, "NL": 0.54}
-EXTRA = {"ionity-power": {cc: {"IONITY": [(ANY, v)]} for cc, v in IONITY_POWER.items()},
+EXTRA = {"ionity-go": {cc: {"IONITY": [(ANY, v)]} for cc, v in IONITY_GO.items()},
+         "ionity-power": {cc: {"IONITY": [(ANY, v)]} for cc, v in IONITY_POWER.items()},
          "ionity-motion": {cc: {"IONITY": [(ANY, v)]} for cc, v in IONITY_MOTION.items()}}
-EXTRA_CHECKED = "2026-12-16"
+EXTRA_CHECKED = {"ionity-go": "2026-12-17", "ionity-power": "2026-12-16", "ionity-motion": "2026-12-16"}
 # the day WattBox checked the network's price list (shown on its page, read 16. 12. 2026); the oldest one for a card with more countries
 CHECKED_ON = {"x-ejoin": "2026-11-15", "x-enbw": "2026-12-15", "x-omv": "2026-10-29", "x-mol": "2026-10-29", "x-zse": "2026-11-12",
               "x-gremo": "2026-10-28", "x-megatel": "2026-10-28", "x-moon": "2026-10-28", "x-petrol": "2026-10-28",
@@ -206,7 +209,7 @@ def cards(fx):
 
 
 def with_extra(czech_cards, fx):
-    return [{**c, "intl": _intl(EXTRA[c["id"]], fx), "checked": EXTRA_CHECKED} if c["id"] in EXTRA else c for c in czech_cards]
+    return [{**c, "intl": _intl(EXTRA[c["id"]], fx), "checked": EXTRA_CHECKED[c["id"]]} if c["id"] in EXTRA else c for c in czech_cards]
 
 
 def mbcharge(tariff, fx, path=os.path.join(HERE, "mbcharge.json")):

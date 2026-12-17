@@ -19,7 +19,8 @@ const py = (code) => JSON.parse(execFileSync('python3', ['-c',
 test('[R53] ceny v cizině má 10 zemí a žádná z těch karet není vybraná sama od sebe', () => {
   const countries = new Set(intl.flatMap((c) => Object.keys(c.intl)));
   assert.deepEqual([...countries].sort(), ['AT', 'DE', 'FR', 'HR', 'HU', 'IT', 'NL', 'PL', 'SI', 'SK']);
-  for (const c of intl) assert.ok(!cards.default.includes(c.id), `${c.id} je vybraná ve výchozím stavu`);
+  for (const c of intl.filter((x) => x.id !== 'ionity-go')) assert.ok(!cards.default.includes(c.id),   // D41: IONITY Go uživatel má
+    `${c.id} je vybraná ve výchozím stavu`);
 });
 
 test('[R53] cena v korunách = cena v měně ceníku × kurz ČNB uložený v datech', () => {

@@ -1035,7 +1035,109 @@
      }
     ]
    },
-   "checked": "2026-11-11"
+   "checked": "2026-12-17",
+   "intl": {
+    "PL": {
+     "IONITY": [
+      {
+       "max": 9999,
+       "day": 17.06,
+       "night": 17.06,
+       "label": "3,11 zł/kWh kurzem ČNB z 16. 12."
+      }
+     ]
+    },
+    "DE": {
+     "IONITY": [
+      {
+       "max": 9999,
+       "day": 16.67,
+       "night": 16.67,
+       "label": "0,68 €/kWh kurzem ČNB z 16. 12."
+      }
+     ]
+    },
+    "AT": {
+     "IONITY": [
+      {
+       "max": 9999,
+       "day": 16.18,
+       "night": 16.18,
+       "label": "0,66 €/kWh kurzem ČNB z 16. 12."
+      }
+     ]
+    },
+    "SI": {
+     "IONITY": [
+      {
+       "max": 9999,
+       "day": 16.92,
+       "night": 16.92,
+       "label": "0,69 €/kWh kurzem ČNB z 16. 12."
+      }
+     ]
+    },
+    "HR": {
+     "IONITY": [
+      {
+       "max": 9999,
+       "day": 17.16,
+       "night": 17.16,
+       "label": "0,70 €/kWh kurzem ČNB z 16. 12."
+      }
+     ]
+    },
+    "IT": {
+     "IONITY": [
+      {
+       "max": 9999,
+       "day": 19.62,
+       "night": 19.62,
+       "label": "0,80 €/kWh kurzem ČNB z 16. 12."
+      }
+     ]
+    },
+    "FR": {
+     "IONITY": [
+      {
+       "max": 9999,
+       "day": 12.75,
+       "night": 12.75,
+       "label": "0,52 €/kWh kurzem ČNB z 16. 12."
+      }
+     ]
+    },
+    "SK": {
+     "IONITY": [
+      {
+       "max": 9999,
+       "day": 16.43,
+       "night": 16.43,
+       "label": "0,67 €/kWh kurzem ČNB z 16. 12."
+      }
+     ]
+    },
+    "HU": {
+     "IONITY": [
+      {
+       "max": 9999,
+       "day": 17.68,
+       "night": 17.68,
+       "label": "265 Ft/kWh kurzem ČNB z 16. 12."
+      }
+     ]
+    },
+    "NL": {
+     "IONITY": [
+      {
+       "max": 9999,
+       "day": 17.65,
+       "night": 17.65,
+       "label": "0,72 €/kWh kurzem ČNB z 16. 12."
+      }
+     ]
+    }
+   }
   },
   {
    "id": "ionity-motion",

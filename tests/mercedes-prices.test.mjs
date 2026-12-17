@@ -45,6 +45,17 @@ test('[R56] místní tarify a IONITY podle země', async () => {
   for (const c of cards.cards.filter((x) => x.plan)) assert.ok(!cards.default.includes(c.id) && c.checked, c.id);
 });
 
+test('[R56] IONITY Go (D41): cena podle země ve všech 10 zemích a levnější než Mercedes S', async () => {
+  const { api } = await loadApp(), { EUR, PLN, HUF } = cards.fx;
+  const go = { SK: 0.67 * EUR, PL: 3.11 * PLN, DE: 0.68 * EUR, AT: 0.66 * EUR, HU: 265 * HUF, SI: 0.69 * EUR, HR: 0.7 * EUR, IT: 0.8 * EUR, FR: 0.52 * EUR, NL: 0.72 * EUR };
+  assert.deepEqual(Object.keys(by('ionity-go').intl).sort(), Object.keys(go).sort());
+  for (const [cc, v] of Object.entries(go)) {
+    near(price(api, 'ionity-go', cc, 'IONITY').czk, v);
+    assert.equal(api.price({ op: 'IONITY', kw: 350, cc }, at).card, 'IONITY Go', `${cc}: s výchozími kartami platí Go`);
+  }
+  near(price(api, 'ionity-go', 'CZ', 'IONITY').czk, 19.95);
+});
+
 test('[R56][R52] odhad chybějící ceny nebere paušál místní sítě', async () => {
   const { api } = await loadApp();
   const ids = new Set(cards.cards.filter((c) => c.intl && !c.own && !c.plan).map((c) => c.id));

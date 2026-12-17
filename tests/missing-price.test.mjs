@@ -30,7 +30,7 @@ const noMercedesPrice = (next) => (w) => {
     const r = await realFetch(u, o);
     if (!String(u).startsWith('data/cards.json')) return r;
     const j = await r.json();
-    for (const c of j.cards) delete c.roam_cc;
+    for (const c of j.cards) { delete c.roam_cc; if (c.id === 'ionity-go') delete c.intl; }   // D41: IONITY Go too
     return { ok: true, status: 200, json: async () => j, text: async () => JSON.stringify(j) };
   };
   next(w);
