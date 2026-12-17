@@ -107,8 +107,12 @@ CARDS = [
      "own": {"IONITY": FLAT(12.5)}, "anywhere": FLAT(16, "DC kdekoli")},
     {"id": "elli-basic", "group": "Škoda Powerpass / Elli", "name": "Powerpass Charge Basic", "fee": 0, "anywhere": None},
     {"id": "mbcharge", "group": "Mercedes", "name": "MB.CHARGE Public", "fee": 0, "anywhere": None,
-     "note": "roaming téměř všude, cenu ukáže aplikace Mercedes"},
+     "note": "tarif S, jinde cenu ukáže aplikace Mercedes"},
+    {"id": "mbcharge-m", "group": "Mercedes", "name": "MB.CHARGE M", "fee": 150, "anywhere": None, "note": "jinde cenu ukáže aplikace Mercedes"},
+    {"id": "mbcharge-l", "group": "Mercedes", "name": "MB.CHARGE L", "fee": 250, "anywhere": None,
+     "note": "3 měsíce zdarma k první smlouvě s novým elektrickým Mercedesem, jinde cenu ukáže aplikace Mercedes"},
 ]
+MB_TARIFF = {"mbcharge": "S", "mbcharge-m": "M", "mbcharge-l": "L"}   # prices by country: build/mbcharge.json (R56)
 # the day each price was last checked: WattBox comparison of 11. 11. 2026, others at the operator
 PRICE_CHECKED = {"eon": "2026-11-14", "eon-adhoc": "2026-11-14", "shell-adhoc": "2026-11-14",
                  "lidl-plus": "2026-12-16", "lidl-noapp": "2026-12-16"}
@@ -191,11 +195,14 @@ def main():
     with open(os.path.join(APP_DATA, "prices.json"), "w", encoding="utf-8") as f:
         json.dump(PRICES, f, ensure_ascii=False, indent=1)
     fx = foreign.fx_rates()
+    for c in CARDS:
+        if c["id"] in MB_TARIFF:
+            c["roam_cc"], c["checked"] = foreign.mbcharge(MB_TARIFF[c["id"]], fx)
     with open(os.path.join(APP_DATA, "cards.json"), "w", encoding="utf-8") as f:
         json.dump({"night_hours": [20, 8], "default": DEFAULT_CARDS, "fx": fx,
                    "cards": foreign.with_extra(CARDS, fx) + foreign.cards(fx),
                    "source": "WattBox srovnání karet (11. 11. 2026), Lidl ověřený u Lidlu 16. 12. 2026, E.ON ceník od 1. 4. 2026, PRE roaming od 1. 7. 2026, shell.cz; "
-                             "poplatky za minuty: E.ON ceník od 18. 6. 2026, ČEZ ceník od 1. 11. 2026, PRE POINT ceník od 1. 12. 2025 a PRE roaming od 1. 7. 2026 (ověřeno 16. 11. 2026); cizina: " + foreign.CHECKED},
+                             "poplatky za minuty: E.ON ceník od 18. 6. 2026, ČEZ ceník od 1. 11. 2026, PRE POINT ceník od 1. 12. 2025 a PRE roaming od 1. 7. 2026 (ověřeno 16. 11. 2026); MB.CHARGE veřejná mapa a ceník Mercedesu; cizina: " + foreign.CHECKED + ", tarify místních sítí u nich 16. 12. 2026"},
                   f, ensure_ascii=False, indent=1)
 
     cal = {"k_median": 0.72, "bands": [], "updated": None}

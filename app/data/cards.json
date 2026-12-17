@@ -1052,7 +1052,109 @@
      }
     ]
    },
-   "checked": "2026-11-11"
+   "checked": "2026-12-16",
+   "intl": {
+    "PL": {
+     "IONITY": [
+      {
+       "max": 9999,
+       "day": 12.78,
+       "night": 12.78,
+       "label": "2,33 zł/kWh kurzem ČNB z 16. 12."
+      }
+     ]
+    },
+    "DE": {
+     "IONITY": [
+      {
+       "max": 9999,
+       "day": 12.51,
+       "night": 12.51,
+       "label": "0,51 €/kWh kurzem ČNB z 16. 12."
+      }
+     ]
+    },
+    "AT": {
+     "IONITY": [
+      {
+       "max": 9999,
+       "day": 12.01,
+       "night": 12.01,
+       "label": "0,49 €/kWh kurzem ČNB z 16. 12."
+      }
+     ]
+    },
+    "SI": {
+     "IONITY": [
+      {
+       "max": 9999,
+       "day": 12.75,
+       "night": 12.75,
+       "label": "0,52 €/kWh kurzem ČNB z 16. 12."
+      }
+     ]
+    },
+    "HR": {
+     "IONITY": [
+      {
+       "max": 9999,
+       "day": 13.0,
+       "night": 13.0,
+       "label": "0,53 €/kWh kurzem ČNB z 16. 12."
+      }
+     ]
+    },
+    "IT": {
+     "IONITY": [
+      {
+       "max": 9999,
+       "day": 14.71,
+       "night": 14.71,
+       "label": "0,60 €/kWh kurzem ČNB z 16. 12."
+      }
+     ]
+    },
+    "FR": {
+     "IONITY": [
+      {
+       "max": 9999,
+       "day": 9.56,
+       "night": 9.56,
+       "label": "0,39 €/kWh kurzem ČNB z 16. 12."
+      }
+     ]
+    },
+    "SK": {
+     "IONITY": [
+      {
+       "max": 9999,
+       "day": 12.26,
+       "night": 12.26,
+       "label": "0,50 €/kWh kurzem ČNB z 16. 12."
+      }
+     ]
+    },
+    "HU": {
+     "IONITY": [
+      {
+       "max": 9999,
+       "day": 13.28,
+       "night": 13.28,
+       "label": "199 Ft/kWh kurzem ČNB z 16. 12."
+      }
+     ]
+    },
+    "NL": {
+     "IONITY": [
+      {
+       "max": 9999,
+       "day": 13.24,
+       "night": 13.24,
+       "label": "0,54 €/kWh kurzem ČNB z 16. 12."
+      }
+     ]
+    }
+   }
   },
   {
    "id": "ionity-power",
@@ -1069,7 +1171,7 @@
      }
     ]
    },
-   "checked": "2026-11-11",
+   "checked": "2026-12-16",
    "intl": {
     "PL": {
      "IONITY": [
@@ -1078,6 +1180,96 @@
        "day": 10.2,
        "night": 10.2,
        "label": "1,86 zł/kWh kurzem ČNB z 16. 12."
+      }
+     ]
+    },
+    "DE": {
+     "IONITY": [
+      {
+       "max": 9999,
+       "day": 10.05,
+       "night": 10.05,
+       "label": "0,41 €/kWh kurzem ČNB z 16. 12."
+      }
+     ]
+    },
+    "AT": {
+     "IONITY": [
+      {
+       "max": 9999,
+       "day": 9.56,
+       "night": 9.56,
+       "label": "0,39 €/kWh kurzem ČNB z 16. 12."
+      }
+     ]
+    },
+    "SI": {
+     "IONITY": [
+      {
+       "max": 9999,
+       "day": 10.05,
+       "night": 10.05,
+       "label": "0,41 €/kWh kurzem ČNB z 16. 12."
+      }
+     ]
+    },
+    "HR": {
+     "IONITY": [
+      {
+       "max": 9999,
+       "day": 10.3,
+       "night": 10.3,
+       "label": "0,42 €/kWh kurzem ČNB z 16. 12."
+      }
+     ]
+    },
+    "IT": {
+     "IONITY": [
+      {
+       "max": 9999,
+       "day": 11.77,
+       "night": 11.77,
+       "label": "0,48 €/kWh kurzem ČNB z 16. 12."
+      }
+     ]
+    },
+    "FR": {
+     "IONITY": [
+      {
+       "max": 9999,
+       "day": 7.6,
+       "night": 7.6,
+       "label": "0,31 €/kWh kurzem ČNB z 16. 12."
+      }
+     ]
+    },
+    "SK": {
+     "IONITY": [
+      {
+       "max": 9999,
+       "day": 9.81,
+       "night": 9.81,
+       "label": "0,40 €/kWh kurzem ČNB z 16. 12."
+      }
+     ]
+    },
+    "HU": {
+     "IONITY": [
+      {
+       "max": 9999,
+       "day": 10.61,
+       "night": 10.61,
+       "label": "159 Ft/kWh kurzem ČNB z 16. 12."
+      }
+     ]
+    },
+    "NL": {
+     "IONITY": [
+      {
+       "max": 9999,
+       "day": 10.54,
+       "night": 10.54,
+       "label": "0,43 €/kWh kurzem ČNB z 16. 12."
       }
      ]
     }
@@ -1227,8 +1419,7384 @@
    "name": "MB.CHARGE Public",
    "fee": 0,
    "anywhere": null,
-   "note": "roaming téměř všude, cenu ukáže aplikace Mercedes",
-   "checked": "2026-11-11"
+   "note": "tarif S, jinde cenu ukáže aplikace Mercedes",
+   "checked": "2026-12-16",
+   "roam_cc": {
+    "CZ": {
+     "ČEZ": [
+      {
+       "max": 149,
+       "day": 17.49,
+       "night": 17.49,
+       "label": "17,49 Kč/kWh",
+       "free_min": 90,
+       "czk_min": 2.2
+      },
+      {
+       "max": 9999,
+       "day": 24.09,
+       "night": 24.09,
+       "label": "24,09 Kč/kWh",
+       "free_min": 45,
+       "czk_min": 2.2
+      }
+     ],
+     "E.ON": [
+      {
+       "max": 9999,
+       "day": 22.0,
+       "night": 22.0,
+       "label": "22,00 Kč/kWh",
+       "free_min": 45,
+       "czk_min": 2.2
+      }
+     ],
+     "Shell": [
+      {
+       "max": 9999,
+       "day": 16.5,
+       "night": 16.5,
+       "label": "16,50 Kč/kWh"
+      }
+     ],
+     "PRE": [
+      {
+       "max": 149,
+       "day": 17.3,
+       "night": 17.3,
+       "label": "17,30 Kč/kWh",
+       "free_min": 60,
+       "czk_min": 3.99
+      },
+      {
+       "max": 9999,
+       "day": 18.63,
+       "night": 18.63,
+       "label": "18,63 Kč/kWh",
+       "free_min": 30,
+       "czk_min": 5.99
+      }
+     ],
+     "IONITY": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 22.68,
+       "night": 22.68,
+       "label": "22,68 Kč/kWh, nejvyšší cena, jinde může být nižší",
+       "free_min": 60,
+       "czk_min": 2.77
+      }
+     ],
+     "Teplárny Brno": [
+      {
+       "max": 9999,
+       "day": 21.63,
+       "night": 21.63,
+       "label": "21,63 Kč/kWh",
+       "free_min": 90,
+       "czk_min": 2.0
+      }
+     ],
+     "ORLEN": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 12.1,
+       "night": 12.1,
+       "label": "12,10 Kč/kWh"
+      }
+     ],
+     "Chargee": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 21.63,
+       "night": 21.63,
+       "label": "21,63 Kč/kWh",
+       "free_min": 90,
+       "czk_min": 2.0
+      }
+     ],
+     "EURO CHARGE": [
+      {
+       "max": 9999,
+       "day": 12.98,
+       "night": 12.98,
+       "label": "12,98 Kč/kWh",
+       "free_min": 120,
+       "czk_min": 0.04
+      }
+     ],
+     "Sunaffairs s.r.o.": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 13.18,
+       "night": 13.18,
+       "label": "13,18 Kč/kWh"
+      }
+     ],
+     "MOL": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 18.31,
+       "night": 18.31,
+       "label": "18,31 Kč/kWh",
+       "free_min": 30,
+       "czk_min": 0.13
+      }
+     ],
+     "AgeVolt Slovakia s.r.o. CZ": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 17.77,
+       "night": 17.77,
+       "label": "17,77 Kč/kWh",
+       "free_min": 120,
+       "czk_min": 1.36
+      }
+     ],
+     "Green24 Holding, a.s.": [
+      {
+       "max": 149,
+       "day": 13.98,
+       "night": 13.98,
+       "label": "13,98 Kč/kWh"
+      },
+      {
+       "max": 9999,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      }
+     ],
+     "SmartFuelPass": [
+      {
+       "max": 149,
+       "day": 16.5,
+       "night": 16.5,
+       "label": "16,50 Kč/kWh"
+      },
+      {
+       "max": 9999,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      }
+     ]
+    },
+    "SK": {
+     "ZSE Drive": [
+      {
+       "max": 9999,
+       "day": 17.65,
+       "night": 17.65,
+       "label": "0,72 €/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "OMV": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 18.64,
+       "night": 18.64,
+       "label": "0,76 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 120,
+       "czk_min": 2.21
+      }
+     ],
+     "GreenWay": [
+      {
+       "max": 149,
+       "day": 14.47,
+       "night": 14.47,
+       "label": "0,59 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 60,
+       "czk_min": 2.45
+      },
+      {
+       "max": 9999,
+       "day": 16.92,
+       "night": 16.92,
+       "label": "0,69 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 60,
+       "czk_min": 2.45
+      }
+     ],
+     "ejoin": [
+      {
+       "max": 149,
+       "day": 14.71,
+       "night": 14.71,
+       "label": "0,60 €/kWh kurzem ČNB z 16. 12."
+      },
+      {
+       "max": 9999,
+       "day": 16.43,
+       "night": 16.43,
+       "label": "0,67 €/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "Shell": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 16.92,
+       "night": 16.92,
+       "label": "0,69 €/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "IONITY": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 17.16,
+       "night": 17.16,
+       "label": "0,70 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 60,
+       "czk_min": 2.7
+      }
+     ],
+     "SEAK s.r.o.": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 15.69,
+       "night": 15.69,
+       "label": "0,64 €/kWh kurzem ČNB z 16. 12., nejvyšší cena, jinde může být nižší"
+      }
+     ],
+     "Slovnaft": [
+      {
+       "max": 9999,
+       "day": 16.92,
+       "night": 16.92,
+       "label": "0,69 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 30,
+       "czk_min": 0.25
+      }
+     ],
+     "Smart Fuel Pass International A.S.": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 18.64,
+       "night": 18.64,
+       "label": "0,76 €/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "MARTEL Sminn": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 14.22,
+       "night": 14.22,
+       "label": "0,58 €/kWh kurzem ČNB z 16. 12."
+      }
+     ]
+    },
+    "PL": {
+     "GreenWay": [
+      {
+       "max": 9999,
+       "day": 17.39,
+       "night": 17.39,
+       "label": "3,17 zł/kWh kurzem ČNB z 16. 12.",
+       "free_min": 60,
+       "czk_min": 2.47
+      }
+     ],
+     "Elocity": [
+      {
+       "max": 9999,
+       "day": 21.89,
+       "night": 21.89,
+       "label": "3,99 zł/kWh kurzem ČNB z 16. 12., + za zahájení 0,60 zł, v ceně není"
+      }
+     ],
+     "ORLEN": [
+      {
+       "max": 9999,
+       "day": 16.24,
+       "night": 16.24,
+       "label": "2,96 zł/kWh kurzem ČNB z 16. 12.",
+       "free_min": 60,
+       "czk_min": 2.47
+      }
+     ],
+     "Polenergia": [
+      {
+       "max": 9999,
+       "day": 21.17,
+       "night": 21.17,
+       "label": "3,86 zł/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "IONITY": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 17.94,
+       "night": 17.94,
+       "label": "3,27 zł/kWh kurzem ČNB z 16. 12.",
+       "free_min": 60,
+       "czk_min": 2.69
+      }
+     ],
+     "Eleport": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 16.24,
+       "night": 16.24,
+       "label": "2,96 zł/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "Ekoen": [
+      {
+       "max": 9999,
+       "day": 15.96,
+       "night": 15.96,
+       "label": "2,91 zł/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "Powerdot": [
+      {
+       "max": 9999,
+       "day": 17.22,
+       "night": 17.22,
+       "label": "3,14 zł/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "ChargeIn": [
+      {
+       "max": 9999,
+       "day": 19.42,
+       "night": 19.42,
+       "label": "3,54 zł/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "Shell": [
+      {
+       "max": 9999,
+       "day": 17.44,
+       "night": 17.44,
+       "label": "3,18 zł/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "E.ON": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 17.83,
+       "night": 17.83,
+       "label": "3,25 zł/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "Allego": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 20.46,
+       "night": 20.46,
+       "label": "3,73 zł/kWh kurzem ČNB z 16. 12.",
+       "free_min": 45,
+       "czk_min": 6.58
+      }
+     ],
+     "Electrip": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 16.24,
+       "night": 16.24,
+       "label": "2,96 zł/kWh kurzem ČNB z 16. 12.",
+       "free_min": 120,
+       "czk_min": 3.02
+      }
+     ],
+     "Enefit": [
+      {
+       "max": 9999,
+       "day": 16.89,
+       "night": 16.89,
+       "label": "3,08 zł/kWh kurzem ČNB z 16. 12.",
+       "free_min": 0,
+       "czk_min": 0.33
+      }
+     ],
+     "Energa": [
+      {
+       "max": 149,
+       "day": 17.44,
+       "night": 17.44,
+       "label": "3,18 zł/kWh kurzem ČNB z 16. 12.",
+       "free_min": 60,
+       "czk_min": 2.41
+      },
+      {
+       "max": 9999,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      }
+     ],
+     "Noxo": [
+      {
+       "max": 149,
+       "day": 26.33,
+       "night": 26.33,
+       "label": "4,80 zł/kWh kurzem ČNB z 16. 12., + za zahájení 0,58 zł, v ceně není"
+      },
+      {
+       "max": 9999,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      }
+     ],
+     "LastMileSolutions": [
+      {
+       "max": 149,
+       "day": 20.02,
+       "night": 20.02,
+       "label": "3,65 zł/kWh kurzem ČNB z 16. 12., nejvyšší cena, jinde může být nižší, + za zahájení 1,62 zł, v ceně není"
+      },
+      {
+       "max": 9999,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      }
+     ],
+     "Equay": [
+      {
+       "max": 149,
+       "day": 17.88,
+       "night": 17.88,
+       "label": "3,26 zł/kWh kurzem ČNB z 16. 12., nejvyšší cena, jinde může být nižší, + za zahájení 1,30 zł, v ceně není"
+      },
+      {
+       "max": 9999,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      }
+     ],
+     "Tauron": [
+      {
+       "max": 149,
+       "day": 19.42,
+       "night": 19.42,
+       "label": "3,54 zł/kWh kurzem ČNB z 16. 12., + za zahájení 0,60 zł, v ceně není"
+      },
+      {
+       "max": 9999,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      }
+     ]
+    },
+    "AT": {
+     "SMATRICS": [
+      {
+       "max": 9999,
+       "day": 19.86,
+       "night": 19.86,
+       "label": "0,81 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 60,
+       "czk_min": 3.19
+      }
+     ],
+     "EVN": [
+      {
+       "max": 9999,
+       "day": 17.16,
+       "night": 17.16,
+       "label": "0,70 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 60,
+       "czk_min": 3.19
+      }
+     ],
+     "Mer": [
+      {
+       "max": 9999,
+       "day": 14.96,
+       "night": 14.96,
+       "label": "0,61 €/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "OMV": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 18.88,
+       "night": 18.88,
+       "label": "0,77 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 120,
+       "czk_min": 2.21
+      }
+     ],
+     "da emobil": [
+      {
+       "max": 9999,
+       "day": 19.37,
+       "night": 19.37,
+       "label": "0,79 €/kWh kurzem ČNB z 16. 12., nejvyšší cena, jinde může být nižší",
+       "free_min": 60,
+       "czk_min": 3.68
+      }
+     ],
+     "Shell": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 16.67,
+       "night": 16.67,
+       "label": "0,68 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 60,
+       "czk_min": 3.92
+      }
+     ],
+     "Electra": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 14.96,
+       "night": 14.96,
+       "label": "0,61 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 75,
+       "czk_min": 9.81
+      }
+     ],
+     "Salzburg AG": [
+      {
+       "max": 9999,
+       "day": 17.9,
+       "night": 17.9,
+       "label": "0,73 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 60,
+       "czk_min": 3.19
+      }
+     ],
+     "IONITY": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 18.39,
+       "night": 18.39,
+       "label": "0,75 €/kWh kurzem ČNB z 16. 12., nejvyšší cena, jinde může být nižší",
+       "free_min": 60,
+       "czk_min": 2.7
+      }
+     ],
+     "Energie Steiermark": [
+      {
+       "max": 9999,
+       "day": 20.11,
+       "night": 20.11,
+       "label": "0,82 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 45,
+       "czk_min": 3.19
+      }
+     ],
+     "Linz AG": [
+      {
+       "max": 9999,
+       "day": 21.58,
+       "night": 21.58,
+       "label": "0,88 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 60,
+       "czk_min": 3.92
+      }
+     ],
+     "KELAG": [
+      {
+       "max": 9999,
+       "day": 16.92,
+       "night": 16.92,
+       "label": "0,69 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 60,
+       "czk_min": 3.19
+      }
+     ],
+     "Wien Energie": [
+      {
+       "max": 9999,
+       "day": 19.37,
+       "night": 19.37,
+       "label": "0,79 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 60,
+       "czk_min": 1.23
+      }
+     ],
+     "ENIO GmbH": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 16.18,
+       "night": 16.18,
+       "label": "0,66 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 120,
+       "czk_min": 2.45
+      }
+     ],
+     "Pfalzwerke AG AT": [
+      {
+       "max": 149,
+       "day": 15.45,
+       "night": 15.45,
+       "label": "0,63 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 60,
+       "czk_min": 3.19
+      },
+      {
+       "max": 9999,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      }
+     ],
+     "Moon Power GmbH": [
+      {
+       "max": 149,
+       "day": 18.88,
+       "night": 18.88,
+       "label": "0,77 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 0,
+       "czk_min": 3.43
+      },
+      {
+       "max": 9999,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      }
+     ],
+     "ÖAMTC": [
+      {
+       "max": 149,
+       "day": 18.39,
+       "night": 18.39,
+       "label": "0,75 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 120,
+       "czk_min": 3.19
+      },
+      {
+       "max": 9999,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      }
+     ],
+     "Plenitude On The Road": [
+      {
+       "max": 149,
+       "day": 17.9,
+       "night": 17.9,
+       "label": "0,73 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 90,
+       "czk_min": 8.09
+      },
+      {
+       "max": 9999,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      }
+     ],
+     "KWMS GmbH": [
+      {
+       "max": 149,
+       "day": 23.05,
+       "night": 23.05,
+       "label": "0,94 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 60,
+       "czk_min": 3.68
+      },
+      {
+       "max": 9999,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      }
+     ],
+     "AAE Naturstrom Vertrieb GmbH": [
+      {
+       "max": 149,
+       "day": 20.11,
+       "night": 20.11,
+       "label": "0,82 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 90,
+       "czk_min": 2.94
+      },
+      {
+       "max": 9999,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      }
+     ]
+    },
+    "DE": {
+     "EnBW": [
+      {
+       "max": 9999,
+       "day": 21.33,
+       "night": 21.33,
+       "label": "0,87 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 30,
+       "czk_min": 6.38
+      }
+     ],
+     "Aral pulse": [
+      {
+       "max": 9999,
+       "day": 16.18,
+       "night": 16.18,
+       "label": "0,66 €/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "Shell": [
+      {
+       "max": 9999,
+       "day": 16.18,
+       "night": 16.18,
+       "label": "0,66 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 60,
+       "czk_min": 3.68
+      }
+     ],
+     "EWE Go": [
+      {
+       "max": 9999,
+       "day": 21.82,
+       "night": 21.82,
+       "label": "0,89 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 45,
+       "czk_min": 3.19
+      }
+     ],
+     "Allego": [
+      {
+       "max": 149,
+       "day": 14.71,
+       "night": 14.71,
+       "label": "0,60 €/kWh kurzem ČNB z 16. 12."
+      },
+      {
+       "max": 9999,
+       "day": 16.92,
+       "night": 16.92,
+       "label": "0,69 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 45,
+       "czk_min": 6.38
+      }
+     ],
+     "IONITY": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 17.65,
+       "night": 17.65,
+       "label": "0,72 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 60,
+       "czk_min": 2.7
+      }
+     ],
+     "Pfalzwerke": [
+      {
+       "max": 9999,
+       "day": 16.43,
+       "night": 16.43,
+       "label": "0,67 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 60,
+       "czk_min": 2.94
+      }
+     ],
+     "Vattenfall": [
+      {
+       "max": 9999,
+       "day": 12.01,
+       "night": 12.01,
+       "label": "0,49 €/kWh kurzem ČNB z 16. 12., nejvyšší cena, jinde může být nižší"
+      }
+     ],
+     "E.ON": [
+      {
+       "max": 9999,
+       "day": 18.39,
+       "night": 18.39,
+       "label": "0,75 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 45,
+       "czk_min": 3.43
+      }
+     ],
+     "TEAG": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 21.09,
+       "night": 21.09,
+       "label": "0,86 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 60,
+       "czk_min": 6.38
+      }
+     ],
+     "Mer": [
+      {
+       "max": 9999,
+       "day": 15.45,
+       "night": 15.45,
+       "label": "0,63 €/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "TotalEnergies": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 21.33,
+       "night": 21.33,
+       "label": "0,87 €/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "Electra": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 14.96,
+       "night": 14.96,
+       "label": "0,61 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 75,
+       "czk_min": 9.81
+      }
+     ],
+     "LichtBlick": [
+      {
+       "max": 149,
+       "day": 20.11,
+       "night": 20.11,
+       "label": "0,82 €/kWh kurzem ČNB z 16. 12., + za zahájení 0,39 €, v ceně není",
+       "free_min": 45,
+       "czk_min": 3.92
+      },
+      {
+       "max": 9999,
+       "day": 23.05,
+       "night": 23.05,
+       "label": "0,94 €/kWh kurzem ČNB z 16. 12., + za zahájení 0,39 €, v ceně není",
+       "free_min": 45,
+       "czk_min": 3.92
+      }
+     ],
+     "Fastned": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 15.94,
+       "night": 15.94,
+       "label": "0,65 €/kWh kurzem ČNB z 16. 12., + za zahájení 0,59 €, v ceně není"
+      }
+     ],
+     "Circle K": [
+      {
+       "max": 149,
+       "day": 22.56,
+       "night": 22.56,
+       "label": "0,92 €/kWh kurzem ČNB z 16. 12."
+      },
+      {
+       "max": 9999,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      }
+     ],
+     "TankE GmbH": [
+      {
+       "max": 149,
+       "day": 18.39,
+       "night": 18.39,
+       "label": "0,75 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 60,
+       "czk_min": 2.94
+      },
+      {
+       "max": 9999,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      }
+     ],
+     "Aldi Süd": [
+      {
+       "max": 149,
+       "day": 23.54,
+       "night": 23.54,
+       "label": "0,96 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 60,
+       "czk_min": 3.19
+      },
+      {
+       "max": 9999,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      }
+     ],
+     "Vaylens GmbH": [
+      {
+       "max": 149,
+       "day": 28.93,
+       "night": 28.93,
+       "label": "1,18 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 60,
+       "czk_min": 3.19
+      },
+      {
+       "max": 9999,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      }
+     ],
+     "Sortimo Innovationspark Zusmarshausen GmbH": [
+      {
+       "max": 149,
+       "day": 14.47,
+       "night": 14.47,
+       "label": "0,59 €/kWh kurzem ČNB z 16. 12."
+      },
+      {
+       "max": 9999,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      }
+     ],
+     "Eliso": [
+      {
+       "max": 149,
+       "day": 16.92,
+       "night": 16.92,
+       "label": "0,69 €/kWh kurzem ČNB z 16. 12., nejvyšší cena, jinde může být nižší",
+       "free_min": 45,
+       "czk_min": 4.9
+      },
+      {
+       "max": 9999,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      }
+     ]
+    },
+    "HU": {
+     "E.ON": [
+      {
+       "max": 149,
+       "day": 21.94,
+       "night": 21.94,
+       "label": "328,9 Ft/kWh kurzem ČNB z 16. 12."
+      },
+      {
+       "max": 9999,
+       "day": 21.95,
+       "night": 21.95,
+       "label": "328,99 Ft/kWh kurzem ČNB z 16. 12.",
+       "free_min": 45,
+       "czk_min": 1.32
+      }
+     ],
+     "OMV": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 21.9,
+       "night": 21.9,
+       "label": "328,3 Ft/kWh kurzem ČNB z 16. 12.",
+       "free_min": 120,
+       "czk_min": 2.05
+      }
+     ],
+     "Shell": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 19.35,
+       "night": 19.35,
+       "label": "290,12 Ft/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "MVM Mobiliti": [
+      {
+       "max": 9999,
+       "day": 27.96,
+       "night": 27.96,
+       "label": "419,1 Ft/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "IONITY": [
+      {
+       "max": 149,
+       "day": 20.1,
+       "night": 20.1,
+       "label": "301,26 Ft/kWh kurzem ČNB z 16. 12.",
+       "free_min": 60,
+       "czk_min": 2.8
+      },
+      {
+       "max": 9999,
+       "day": 20.1,
+       "night": 20.1,
+       "label": "301,26 Ft/kWh kurzem ČNB z 16. 12., nejvyšší cena, jinde může být nižší",
+       "free_min": 60,
+       "czk_min": 2.8
+      }
+     ],
+     "MOL": [
+      {
+       "max": 149,
+       "day": 23.39,
+       "night": 23.39,
+       "label": "350,65 Ft/kWh kurzem ČNB z 16. 12.",
+       "free_min": 30,
+       "czk_min": 0.09
+      },
+      {
+       "max": 9999,
+       "day": 23.95,
+       "night": 23.95,
+       "label": "359,03 Ft/kWh kurzem ČNB z 16. 12.",
+       "free_min": 30,
+       "czk_min": 0.09
+      }
+     ],
+     "Holtöltsek": [
+      {
+       "max": 9999,
+       "day": 20.2,
+       "night": 20.2,
+       "label": "302,77 Ft/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "TEA MOBILITAS": [
+      {
+       "max": 9999,
+       "day": 17.92,
+       "night": 17.92,
+       "label": "268,59 Ft/kWh kurzem ČNB z 16. 12., + za zahájení 54,72 Ft, v ceně není"
+      }
+     ],
+     "CURB": [
+      {
+       "max": 9999,
+       "day": 21.25,
+       "night": 21.25,
+       "label": "318,52 Ft/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "be.ENERGISED COMMUNITY": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 14.56,
+       "night": 14.56,
+       "label": "218,21 Ft/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "Opera EPCHARGER": [
+      {
+       "max": 149,
+       "day": 16.85,
+       "night": 16.85,
+       "label": "252,53 Ft/kWh kurzem ČNB z 16. 12."
+      },
+      {
+       "max": 9999,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      }
+     ]
+    },
+    "SI": {
+     "Petrol": [
+      {
+       "max": 9999,
+       "day": 26.24,
+       "night": 26.24,
+       "label": "1,07 €/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "Allego": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 16.43,
+       "night": 16.43,
+       "label": "0,67 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 45,
+       "czk_min": 6.62
+      }
+     ],
+     "IONITY": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 19.13,
+       "night": 19.13,
+       "label": "0,78 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 60,
+       "czk_min": 2.7
+      }
+     ],
+     "Eleport": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 14.22,
+       "night": 14.22,
+       "label": "0,58 €/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "Mega M d.o.o.": [
+      {
+       "max": 149,
+       "day": 21.33,
+       "night": 21.33,
+       "label": "0,87 €/kWh kurzem ČNB z 16. 12., + za zahájení 1,34 €, v ceně není",
+       "free_min": 60,
+       "czk_min": 6.62
+      },
+      {
+       "max": 9999,
+       "day": 24.77,
+       "night": 24.77,
+       "label": "1,01 €/kWh kurzem ČNB z 16. 12., nejvyšší cena, jinde může být nižší, + za zahájení 1,34 €, v ceně není",
+       "free_min": 60,
+       "czk_min": 6.62
+      }
+     ],
+     "Enertec": [
+      {
+       "max": 9999,
+       "day": 19.86,
+       "night": 19.86,
+       "label": "0,81 €/kWh kurzem ČNB z 16. 12., + za zahájení 1,34 €, v ceně není",
+       "free_min": 60,
+       "czk_min": 6.62
+      }
+     ],
+     "Plenitude On The Road": [
+      {
+       "max": 9999,
+       "day": 18.64,
+       "night": 18.64,
+       "label": "0,76 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 90,
+       "czk_min": 8.34
+      }
+     ],
+     "EV POLNILNICE d.o.o.": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 24.77,
+       "night": 24.77,
+       "label": "1,01 €/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "Vizije Mobilnosti": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 24.77,
+       "night": 24.77,
+       "label": "1,01 €/kWh kurzem ČNB z 16. 12., + za zahájení 0,67 €, v ceně není"
+      }
+     ],
+     "MOL": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 21.09,
+       "night": 21.09,
+       "label": "0,86 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 30,
+       "czk_min": 0.25
+      }
+     ],
+     "Porsche Slovenija, d.o.o.": [
+      {
+       "max": 149,
+       "day": 20.35,
+       "night": 20.35,
+       "label": "0,83 €/kWh kurzem ČNB z 16. 12., + za zahájení 1,10 €, v ceně není",
+       "free_min": 60,
+       "czk_min": 0.74
+      },
+      {
+       "max": 9999,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      }
+     ]
+    },
+    "NL": {
+     "Fastned": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 18.88,
+       "night": 18.88,
+       "label": "0,77 €/kWh kurzem ČNB z 16. 12., + za zahájení 0,59 €, v ceně není"
+      }
+     ],
+     "E-Flux B.V.": [
+      {
+       "max": 149,
+       "day": 21.58,
+       "night": 21.58,
+       "label": "0,88 €/kWh kurzem ČNB z 16. 12."
+      },
+      {
+       "max": 9999,
+       "day": 25.26,
+       "night": 25.26,
+       "label": "1,03 €/kWh kurzem ČNB z 16. 12., nejvyšší cena, jinde může být nižší"
+      }
+     ],
+     "Shell": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 23.05,
+       "night": 23.05,
+       "label": "0,94 €/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "E.ON": [
+      {
+       "max": 9999,
+       "day": 20.6,
+       "night": 20.6,
+       "label": "0,84 €/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "Allego": [
+      {
+       "max": 149,
+       "day": 21.33,
+       "night": 21.33,
+       "label": "0,87 €/kWh kurzem ČNB z 16. 12."
+      },
+      {
+       "max": 9999,
+       "day": 21.09,
+       "night": 21.09,
+       "label": "0,86 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 45,
+       "czk_min": 6.62
+      }
+     ],
+     "RoboCharge": [
+      {
+       "max": 9999,
+       "day": 22.8,
+       "night": 22.8,
+       "label": "0,93 €/kWh kurzem ČNB z 16. 12., nejvyšší cena, jinde může být nižší"
+      }
+     ],
+     "Circle K": [
+      {
+       "max": 9999,
+       "day": 21.33,
+       "night": 21.33,
+       "label": "0,87 €/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "Coöperatie AVIA Nederland U.A.": [
+      {
+       "max": 9999,
+       "day": 22.8,
+       "night": 22.8,
+       "label": "0,93 €/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "TotalEnergies": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 20.84,
+       "night": 20.84,
+       "label": "0,85 €/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "LodderEV": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 21.33,
+       "night": 21.33,
+       "label": "0,87 €/kWh kurzem ČNB z 16. 12., + za zahájení 0,97 €, v ceně není"
+      }
+     ],
+     "Electra": [
+      {
+       "max": 9999,
+       "day": 15.94,
+       "night": 15.94,
+       "label": "0,65 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 75,
+       "czk_min": 9.81
+      }
+     ],
+     "Eneco eMobility": [
+      {
+       "max": 9999,
+       "day": 20.35,
+       "night": 20.35,
+       "label": "0,83 €/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "LEAP24": [
+      {
+       "max": 9999,
+       "day": 19.62,
+       "night": 19.62,
+       "label": "0,80 €/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "IONITY": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 20.11,
+       "night": 20.11,
+       "label": "0,82 €/kWh kurzem ČNB z 16. 12., nejvyšší cena, jinde může být nižší",
+       "free_min": 60,
+       "czk_min": 2.7
+      }
+     ],
+     "Q8 electric": [
+      {
+       "max": 9999,
+       "day": 18.88,
+       "night": 18.88,
+       "label": "0,77 €/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "Vattenfall InCharge AB": [
+      {
+       "max": 149,
+       "day": 20.84,
+       "night": 20.84,
+       "label": "0,85 €/kWh kurzem ČNB z 16. 12."
+      },
+      {
+       "max": 9999,
+       "day": 20.84,
+       "night": 20.84,
+       "label": "0,85 €/kWh kurzem ČNB z 16. 12., nejvyšší cena, jinde může být nižší"
+      }
+     ],
+     "Maxem Energy": [
+      {
+       "max": 149,
+       "day": 19.62,
+       "night": 19.62,
+       "label": "0,80 €/kWh kurzem ČNB z 16. 12."
+      },
+      {
+       "max": 9999,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      }
+     ],
+     "LastMileSolutions": [
+      {
+       "max": 149,
+       "day": 22.8,
+       "night": 22.8,
+       "label": "0,93 €/kWh kurzem ČNB z 16. 12., nejvyšší cena, jinde může být nižší, + za zahájení 0,30 €, v ceně není"
+      },
+      {
+       "max": 9999,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      }
+     ],
+     "Floading Energy Infra": [
+      {
+       "max": 149,
+       "day": 19.37,
+       "night": 19.37,
+       "label": "0,79 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 120,
+       "czk_min": 0.49
+      },
+      {
+       "max": 9999,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      }
+     ],
+     "GreenFlux": [
+      {
+       "max": 149,
+       "day": 18.64,
+       "night": 18.64,
+       "label": "0,76 €/kWh kurzem ČNB z 16. 12., + za zahájení 0,33 €, v ceně není"
+      },
+      {
+       "max": 9999,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      }
+     ],
+     "Laadnet": [
+      {
+       "max": 149,
+       "day": 17.9,
+       "night": 17.9,
+       "label": "0,73 €/kWh kurzem ČNB z 16. 12., + za zahájení 0,60 €, v ceně není"
+      },
+      {
+       "max": 9999,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      }
+     ]
+    },
+    "FR": {
+     "Powerdot": [
+      {
+       "max": 9999,
+       "day": 15.94,
+       "night": 15.94,
+       "label": "0,65 €/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "Electra": [
+      {
+       "max": 9999,
+       "day": 13.98,
+       "night": 13.98,
+       "label": "0,57 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 75,
+       "czk_min": 9.81
+      }
+     ],
+     "TotalEnergies": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 17.65,
+       "night": 17.65,
+       "label": "0,72 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 90,
+       "czk_min": 3.43
+      }
+     ],
+     "Allego": [
+      {
+       "max": 149,
+       "day": 13.24,
+       "night": 13.24,
+       "label": "0,54 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 60,
+       "czk_min": 6.62
+      },
+      {
+       "max": 9999,
+       "day": 14.96,
+       "night": 14.96,
+       "label": "0,61 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 45,
+       "czk_min": 6.62
+      }
+     ],
+     "Izivia": [
+      {
+       "max": 149,
+       "day": 15.2,
+       "night": 15.2,
+       "label": "0,62 €/kWh kurzem ČNB z 16. 12., nejvyšší cena, jinde může být nižší",
+       "free_min": 45,
+       "czk_min": 0.74
+      },
+      {
+       "max": 9999,
+       "day": 9.32,
+       "night": 9.32,
+       "label": "0,38 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 60,
+       "czk_min": 8.09
+      }
+     ],
+     "Engie Vianeo": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 17.9,
+       "night": 17.9,
+       "label": "0,73 €/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "IONITY": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 15.2,
+       "night": 15.2,
+       "label": "0,62 €/kWh kurzem ČNB z 16. 12., nejvyšší cena, jinde může být nižší",
+       "free_min": 60,
+       "czk_min": 2.7
+      }
+     ],
+     "Atlante": [
+      {
+       "max": 9999,
+       "day": 12.01,
+       "night": 12.01,
+       "label": "0,49 €/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "R3": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 14.96,
+       "night": 14.96,
+       "label": "0,61 €/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "Evzen": [
+      {
+       "max": 9999,
+       "day": 13.24,
+       "night": 13.24,
+       "label": "0,54 €/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "IECharge": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 6.62,
+       "night": 6.62,
+       "label": "0,27 €/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "e-Totem": [
+      {
+       "max": 9999,
+       "day": 13.24,
+       "night": 13.24,
+       "label": "0,54 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 70,
+       "czk_min": 5.39
+      }
+     ],
+     "Fastned": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 13.98,
+       "night": 13.98,
+       "label": "0,57 €/kWh kurzem ČNB z 16. 12., + za zahájení 0,59 €, v ceně není"
+      }
+     ],
+     "DRIVECO": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 14.47,
+       "night": 14.47,
+       "label": "0,59 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 100,
+       "czk_min": 8.09
+      }
+     ],
+     "Lidl": [
+      {
+       "max": 149,
+       "day": 10.79,
+       "night": 10.79,
+       "label": "0,44 €/kWh kurzem ČNB z 16. 12."
+      },
+      {
+       "max": 9999,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      }
+     ],
+     "Easy Charge": [
+      {
+       "max": 149,
+       "day": 15.45,
+       "night": 15.45,
+       "label": "0,63 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 120,
+       "czk_min": 3.6
+      },
+      {
+       "max": 9999,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      }
+     ],
+     "Freshmile Services SAS": [
+      {
+       "max": 149,
+       "day": 9.81,
+       "night": 9.81,
+       "label": "0,40 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 60,
+       "czk_min": 3.19
+      },
+      {
+       "max": 9999,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      }
+     ],
+     "SPIE CityNetworks SAS": [
+      {
+       "max": 149,
+       "day": 16.92,
+       "night": 16.92,
+       "label": "0,69 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 60,
+       "czk_min": 5.39
+      },
+      {
+       "max": 9999,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      }
+     ],
+     "Syndicat Départemental d'Energies du Calvados": [
+      {
+       "max": 149,
+       "day": 14.71,
+       "night": 14.71,
+       "label": "0,60 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 0,
+       "czk_min": 5.39
+      },
+      {
+       "max": 9999,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      }
+     ],
+     "Shell": [
+      {
+       "max": 149,
+       "day": 17.65,
+       "night": 17.65,
+       "label": "0,72 €/kWh kurzem ČNB z 16. 12."
+      },
+      {
+       "max": 9999,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      }
+     ],
+     "e-Vadea": [
+      {
+       "max": 149,
+       "day": 16.92,
+       "night": 16.92,
+       "label": "0,69 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 75,
+       "czk_min": 10.79
+      },
+      {
+       "max": 9999,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      }
+     ],
+     "LastMileSolutions": [
+      {
+       "max": 149,
+       "day": 17.9,
+       "night": 17.9,
+       "label": "0,73 €/kWh kurzem ČNB z 16. 12., nejvyšší cena, jinde může být nižší, + za zahájení 0,30 €, v ceně není"
+      },
+      {
+       "max": 9999,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      }
+     ]
+    },
+    "IT": {
+     "Ewiva": [
+      {
+       "max": 9999,
+       "day": 21.09,
+       "night": 21.09,
+       "label": "0,86 €/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "Free To X": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 20.84,
+       "night": 20.84,
+       "label": "0,85 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 60,
+       "czk_min": 4.9
+      }
+     ],
+     "Atlante": [
+      {
+       "max": 9999,
+       "day": 15.69,
+       "night": 15.69,
+       "label": "0,64 €/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "iPlanet": [
+      {
+       "max": 9999,
+       "day": 18.88,
+       "night": 18.88,
+       "label": "0,77 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 150,
+       "czk_min": 4.66
+      }
+     ],
+     "Electra": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 17.65,
+       "night": 17.65,
+       "label": "0,72 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 75,
+       "czk_min": 9.81
+      }
+     ],
+     "IONITY": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 22.31,
+       "night": 22.31,
+       "label": "0,91 €/kWh kurzem ČNB z 16. 12., nejvyšší cena, jinde může být nižší",
+       "free_min": 60,
+       "czk_min": 2.7
+      }
+     ],
+     "Plenitude": [
+      {
+       "max": 149,
+       "day": 18.64,
+       "night": 18.64,
+       "label": "0,76 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 120,
+       "czk_min": 5.15
+      },
+      {
+       "max": 9999,
+       "day": 18.64,
+       "night": 18.64,
+       "label": "0,76 €/kWh kurzem ČNB z 16. 12., nejvyšší cena, jinde může být nižší",
+       "free_min": 120,
+       "czk_min": 5.15
+      }
+     ],
+     "NEOGY": [
+      {
+       "max": 9999,
+       "day": 26.24,
+       "night": 26.24,
+       "label": "1,07 €/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "Electrip": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 16.43,
+       "night": 16.43,
+       "label": "0,67 €/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "SMATRICS": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 20.11,
+       "night": 20.11,
+       "label": "0,82 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 60,
+       "czk_min": 3.19
+      }
+     ],
+     "FastWay": [
+      {
+       "max": 9999,
+       "day": 23.78,
+       "night": 23.78,
+       "label": "0,97 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 60,
+       "czk_min": 6.62
+      }
+     ],
+     "A2A": [
+      {
+       "max": 9999,
+       "day": 19.13,
+       "night": 19.13,
+       "label": "0,78 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 120,
+       "czk_min": 4.9
+      }
+     ],
+     "Porsche Sales & Marketplace GmbH": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 31.14,
+       "night": 31.14,
+       "label": "1,27 €/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "Volvo Car": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 23.05,
+       "night": 23.05,
+       "label": "0,94 €/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "Fastned": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 19.37,
+       "night": 19.37,
+       "label": "0,79 €/kWh kurzem ČNB z 16. 12., + za zahájení 0,59 €, v ceně není"
+      }
+     ],
+     "Enel X": [
+      {
+       "max": 9999,
+       "day": 20.11,
+       "night": 20.11,
+       "label": "0,82 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 120,
+       "czk_min": 6.62
+      }
+     ],
+     "Duferco Energia S.p.A.": [
+      {
+       "max": 149,
+       "day": 19.86,
+       "night": 19.86,
+       "label": "0,81 €/kWh kurzem ČNB z 16. 12."
+      },
+      {
+       "max": 9999,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      }
+     ],
+     "Powy": [
+      {
+       "max": 149,
+       "day": 23.78,
+       "night": 23.78,
+       "label": "0,97 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 60,
+       "czk_min": 6.13
+      },
+      {
+       "max": 9999,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      }
+     ],
+     "VIAFAST": [
+      {
+       "max": 149,
+       "day": 21.33,
+       "night": 21.33,
+       "label": "0,87 €/kWh kurzem ČNB z 16. 12., + za zahájení 0,74 €, v ceně není",
+       "free_min": 60,
+       "czk_min": 9.32
+      },
+      {
+       "max": 9999,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      }
+     ],
+     "Edison": [
+      {
+       "max": 149,
+       "day": 24.03,
+       "night": 24.03,
+       "label": "0,98 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 60,
+       "czk_min": 6.62
+      },
+      {
+       "max": 9999,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      }
+     ],
+     "Go Electric": [
+      {
+       "max": 149,
+       "day": 23.05,
+       "night": 23.05,
+       "label": "0,94 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 60,
+       "czk_min": 5.64
+      },
+      {
+       "max": 9999,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      }
+     ],
+     "Magis Smart S.r.l": [
+      {
+       "max": 149,
+       "day": 25.01,
+       "night": 25.01,
+       "label": "1,02 €/kWh kurzem ČNB z 16. 12."
+      },
+      {
+       "max": 9999,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      }
+     ],
+     "EurolinkSystems Srl.": [
+      {
+       "max": 149,
+       "day": 24.77,
+       "night": 24.77,
+       "label": "1,01 €/kWh kurzem ČNB z 16. 12."
+      },
+      {
+       "max": 9999,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      }
+     ],
+     "T-CARICA S.R.L.": [
+      {
+       "max": 149,
+       "day": 24.77,
+       "night": 24.77,
+       "label": "1,01 €/kWh kurzem ČNB z 16. 12."
+      },
+      {
+       "max": 9999,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      }
+     ]
+    },
+    "HR": {
+     "Petrol": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 24.27,
+       "night": 24.27,
+       "label": "0,99 €/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "Qelo": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 24.27,
+       "night": 24.27,
+       "label": "0,99 €/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "IONITY": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 18.14,
+       "night": 18.14,
+       "label": "0,74 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 60,
+       "czk_min": 2.45
+      }
+     ],
+     "Eleport": [
+      {
+       "max": 9999,
+       "day": 14.22,
+       "night": 14.22,
+       "label": "0,58 €/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "Electrip": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 14.71,
+       "night": 14.71,
+       "label": "0,60 €/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "GreenWay": [
+      {
+       "max": 9999,
+       "day": 16.43,
+       "night": 16.43,
+       "label": "0,67 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 60,
+       "czk_min": 2.7
+      }
+     ],
+     "Porsche Croatia d.o.o.": [
+      {
+       "max": 9999,
+       "day": 29.18,
+       "night": 29.18,
+       "label": "1,19 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 0,
+       "czk_min": 0.25
+      }
+     ],
+     "ENNA CHARGE": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 21.09,
+       "night": 21.09,
+       "label": "0,86 €/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "E.ON": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 21.33,
+       "night": 21.33,
+       "label": "0,87 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 60,
+       "czk_min": 0.49
+      }
+     ],
+     "Hrvatski Telekom d.d.": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 19.86,
+       "night": 19.86,
+       "label": "0,81 €/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "HEP ELEN": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 23.05,
+       "night": 23.05,
+       "label": "0,94 €/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "Tifon HR CPO": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 22.56,
+       "night": 22.56,
+       "label": "0,92 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 30,
+       "czk_min": 0.25
+      }
+     ],
+     "Kaufland": [
+      {
+       "max": 149,
+       "day": 12.01,
+       "night": 12.01,
+       "label": "0,49 €/kWh kurzem ČNB z 16. 12."
+      },
+      {
+       "max": 9999,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      }
+     ],
+     "ACCIONA Recarga Croatia": [
+      {
+       "max": 149,
+       "day": 13.49,
+       "night": 13.49,
+       "label": "0,55 €/kWh kurzem ČNB z 16. 12."
+      },
+      {
+       "max": 9999,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "mbcharge-m",
+   "group": "Mercedes",
+   "name": "MB.CHARGE M",
+   "fee": 150,
+   "anywhere": null,
+   "note": "jinde cenu ukáže aplikace Mercedes",
+   "checked": "2026-12-16",
+   "roam_cc": {
+    "CZ": {
+     "ČEZ": [
+      {
+       "max": 149,
+       "day": 15.74,
+       "night": 15.74,
+       "label": "15,74 Kč/kWh",
+       "free_min": 90,
+       "czk_min": 1.98
+      },
+      {
+       "max": 9999,
+       "day": 21.68,
+       "night": 21.68,
+       "label": "21,68 Kč/kWh",
+       "free_min": 45,
+       "czk_min": 1.98
+      }
+     ],
+     "E.ON": [
+      {
+       "max": 9999,
+       "day": 19.8,
+       "night": 19.8,
+       "label": "19,80 Kč/kWh",
+       "free_min": 45,
+       "czk_min": 1.98
+      }
+     ],
+     "Shell": [
+      {
+       "max": 9999,
+       "day": 14.85,
+       "night": 14.85,
+       "label": "14,85 Kč/kWh"
+      }
+     ],
+     "PRE": [
+      {
+       "max": 9999,
+       "day": 15.1,
+       "night": 15.1,
+       "label": "15,10 Kč/kWh",
+       "free_min": 120,
+       "czk_min": 2.0
+      }
+     ],
+     "IONITY": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 13.5,
+       "night": 13.5,
+       "label": "13,50 Kč/kWh"
+      }
+     ],
+     "Teplárny Brno": [
+      {
+       "max": 9999,
+       "day": 19.47,
+       "night": 19.47,
+       "label": "19,47 Kč/kWh",
+       "free_min": 90,
+       "czk_min": 1.8
+      }
+     ],
+     "ORLEN": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 10.89,
+       "night": 10.89,
+       "label": "10,89 Kč/kWh"
+      }
+     ],
+     "Chargee": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 19.47,
+       "night": 19.47,
+       "label": "19,47 Kč/kWh",
+       "free_min": 90,
+       "czk_min": 1.8
+      }
+     ],
+     "EURO CHARGE": [
+      {
+       "max": 9999,
+       "day": 11.68,
+       "night": 11.68,
+       "label": "11,68 Kč/kWh",
+       "free_min": 120,
+       "czk_min": 0.04
+      }
+     ],
+     "Sunaffairs s.r.o.": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 11.86,
+       "night": 11.86,
+       "label": "11,86 Kč/kWh"
+      }
+     ],
+     "MOL": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 16.48,
+       "night": 16.48,
+       "label": "16,48 Kč/kWh",
+       "free_min": 30,
+       "czk_min": 0.12
+      }
+     ],
+     "AgeVolt Slovakia s.r.o. CZ": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 15.99,
+       "night": 15.99,
+       "label": "15,99 Kč/kWh",
+       "free_min": 120,
+       "czk_min": 1.22
+      }
+     ],
+     "Green24 Holding, a.s.": [
+      {
+       "max": 149,
+       "day": 12.58,
+       "night": 12.58,
+       "label": "12,58 Kč/kWh"
+      },
+      {
+       "max": 9999,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      }
+     ],
+     "SmartFuelPass": [
+      {
+       "max": 149,
+       "day": 14.85,
+       "night": 14.85,
+       "label": "14,85 Kč/kWh"
+      },
+      {
+       "max": 9999,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      }
+     ]
+    },
+    "SK": {
+     "ZSE Drive": [
+      {
+       "max": 9999,
+       "day": 15.94,
+       "night": 15.94,
+       "label": "0,65 €/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "OMV": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 16.67,
+       "night": 16.67,
+       "label": "0,68 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 120,
+       "czk_min": 1.99
+      }
+     ],
+     "GreenWay": [
+      {
+       "max": 9999,
+       "day": 12.01,
+       "night": 12.01,
+       "label": "0,49 €/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "ejoin": [
+      {
+       "max": 149,
+       "day": 13.24,
+       "night": 13.24,
+       "label": "0,54 €/kWh kurzem ČNB z 16. 12."
+      },
+      {
+       "max": 9999,
+       "day": 14.71,
+       "night": 14.71,
+       "label": "0,60 €/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "Shell": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 15.2,
+       "night": 15.2,
+       "label": "0,62 €/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "IONITY": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 12.01,
+       "night": 12.01,
+       "label": "0,49 €/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "SEAK s.r.o.": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 14.22,
+       "night": 14.22,
+       "label": "0,58 €/kWh kurzem ČNB z 16. 12., nejvyšší cena, jinde může být nižší"
+      }
+     ],
+     "Slovnaft": [
+      {
+       "max": 9999,
+       "day": 15.2,
+       "night": 15.2,
+       "label": "0,62 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 30,
+       "czk_min": 0.22
+      }
+     ],
+     "Smart Fuel Pass International A.S.": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 16.67,
+       "night": 16.67,
+       "label": "0,68 €/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "MARTEL Sminn": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 12.75,
+       "night": 12.75,
+       "label": "0,52 €/kWh kurzem ČNB z 16. 12."
+      }
+     ]
+    },
+    "PL": {
+     "GreenWay": [
+      {
+       "max": 9999,
+       "day": 14.81,
+       "night": 14.81,
+       "label": "2,70 zł/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "Elocity": [
+      {
+       "max": 9999,
+       "day": 19.69,
+       "night": 19.69,
+       "label": "3,59 zł/kWh kurzem ČNB z 16. 12., + za zahájení 0,54 zł, v ceně není"
+      }
+     ],
+     "ORLEN": [
+      {
+       "max": 9999,
+       "day": 14.59,
+       "night": 14.59,
+       "label": "2,66 zł/kWh kurzem ČNB z 16. 12.",
+       "free_min": 60,
+       "czk_min": 2.22
+      }
+     ],
+     "Polenergia": [
+      {
+       "max": 9999,
+       "day": 19.03,
+       "night": 19.03,
+       "label": "3,47 zł/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "IONITY": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 12.07,
+       "night": 12.07,
+       "label": "2,20 zł/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "Eleport": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 14.59,
+       "night": 14.59,
+       "label": "2,66 zł/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "Ekoen": [
+      {
+       "max": 9999,
+       "day": 14.37,
+       "night": 14.37,
+       "label": "2,62 zł/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "Powerdot": [
+      {
+       "max": 9999,
+       "day": 14.81,
+       "night": 14.81,
+       "label": "2,70 zł/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "ChargeIn": [
+      {
+       "max": 9999,
+       "day": 17.5,
+       "night": 17.5,
+       "label": "3,19 zł/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "Shell": [
+      {
+       "max": 9999,
+       "day": 14.81,
+       "night": 14.81,
+       "label": "2,70 zł/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "E.ON": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 16.02,
+       "night": 16.02,
+       "label": "2,92 zł/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "Allego": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 18.43,
+       "night": 18.43,
+       "label": "3,36 zł/kWh kurzem ČNB z 16. 12.",
+       "free_min": 45,
+       "czk_min": 5.92
+      }
+     ],
+     "Electrip": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 14.59,
+       "night": 14.59,
+       "label": "2,66 zł/kWh kurzem ČNB z 16. 12.",
+       "free_min": 120,
+       "czk_min": 2.72
+      }
+     ],
+     "Enefit": [
+      {
+       "max": 9999,
+       "day": 15.19,
+       "night": 15.19,
+       "label": "2,77 zł/kWh kurzem ČNB z 16. 12.",
+       "free_min": 0,
+       "czk_min": 0.3
+      }
+     ],
+     "Energa": [
+      {
+       "max": 149,
+       "day": 15.69,
+       "night": 15.69,
+       "label": "2,86 zł/kWh kurzem ČNB z 16. 12.",
+       "free_min": 60,
+       "czk_min": 2.17
+      },
+      {
+       "max": 9999,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      }
+     ],
+     "Noxo": [
+      {
+       "max": 149,
+       "day": 23.7,
+       "night": 23.7,
+       "label": "4,32 zł/kWh kurzem ČNB z 16. 12., + za zahájení 0,52 zł, v ceně není"
+      },
+      {
+       "max": 9999,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      }
+     ],
+     "LastMileSolutions": [
+      {
+       "max": 149,
+       "day": 18.05,
+       "night": 18.05,
+       "label": "3,29 zł/kWh kurzem ČNB z 16. 12., nejvyšší cena, jinde může být nižší, + za zahájení 1,46 zł, v ceně není"
+      },
+      {
+       "max": 9999,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      }
+     ],
+     "Equay": [
+      {
+       "max": 149,
+       "day": 16.07,
+       "night": 16.07,
+       "label": "2,93 zł/kWh kurzem ČNB z 16. 12., nejvyšší cena, jinde může být nižší, + za zahájení 1,17 zł, v ceně není"
+      },
+      {
+       "max": 9999,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      }
+     ],
+     "Tauron": [
+      {
+       "max": 149,
+       "day": 17.5,
+       "night": 17.5,
+       "label": "3,19 zł/kWh kurzem ČNB z 16. 12., + za zahájení 0,54 zł, v ceně není"
+      },
+      {
+       "max": 9999,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      }
+     ]
+    },
+    "AT": {
+     "SMATRICS": [
+      {
+       "max": 9999,
+       "day": 17.9,
+       "night": 17.9,
+       "label": "0,73 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 60,
+       "czk_min": 2.87
+      }
+     ],
+     "EVN": [
+      {
+       "max": 9999,
+       "day": 13.98,
+       "night": 13.98,
+       "label": "0,57 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 90,
+       "czk_min": 2.21
+      }
+     ],
+     "Mer": [
+      {
+       "max": 9999,
+       "day": 13.98,
+       "night": 13.98,
+       "label": "0,57 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 90,
+       "czk_min": 2.21
+      }
+     ],
+     "OMV": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 16.92,
+       "night": 16.92,
+       "label": "0,69 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 120,
+       "czk_min": 1.99
+      }
+     ],
+     "da emobil": [
+      {
+       "max": 9999,
+       "day": 13.98,
+       "night": 13.98,
+       "label": "0,57 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 90,
+       "czk_min": 2.21
+      }
+     ],
+     "Shell": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 13.98,
+       "night": 13.98,
+       "label": "0,57 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 90,
+       "czk_min": 2.21
+      }
+     ],
+     "Electra": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 12.01,
+       "night": 12.01,
+       "label": "0,49 €/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "Salzburg AG": [
+      {
+       "max": 9999,
+       "day": 13.98,
+       "night": 13.98,
+       "label": "0,57 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 90,
+       "czk_min": 2.21
+      }
+     ],
+     "IONITY": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 12.01,
+       "night": 12.01,
+       "label": "0,49 €/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "Energie Steiermark": [
+      {
+       "max": 9999,
+       "day": 18.14,
+       "night": 18.14,
+       "label": "0,74 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 45,
+       "czk_min": 2.87
+      }
+     ],
+     "Linz AG": [
+      {
+       "max": 9999,
+       "day": 19.37,
+       "night": 19.37,
+       "label": "0,79 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 60,
+       "czk_min": 3.53
+      }
+     ],
+     "KELAG": [
+      {
+       "max": 9999,
+       "day": 13.98,
+       "night": 13.98,
+       "label": "0,57 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 90,
+       "czk_min": 2.21
+      }
+     ],
+     "Wien Energie": [
+      {
+       "max": 9999,
+       "day": 17.41,
+       "night": 17.41,
+       "label": "0,71 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 60,
+       "czk_min": 1.1
+      }
+     ],
+     "ENIO GmbH": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 14.47,
+       "night": 14.47,
+       "label": "0,59 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 120,
+       "czk_min": 2.21
+      }
+     ],
+     "Pfalzwerke AG AT": [
+      {
+       "max": 149,
+       "day": 13.98,
+       "night": 13.98,
+       "label": "0,57 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 60,
+       "czk_min": 2.87
+      },
+      {
+       "max": 9999,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      }
+     ],
+     "Moon Power GmbH": [
+      {
+       "max": 149,
+       "day": 16.92,
+       "night": 16.92,
+       "label": "0,69 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 0,
+       "czk_min": 3.09
+      },
+      {
+       "max": 9999,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      }
+     ],
+     "ÖAMTC": [
+      {
+       "max": 149,
+       "day": 16.67,
+       "night": 16.67,
+       "label": "0,68 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 120,
+       "czk_min": 2.87
+      },
+      {
+       "max": 9999,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      }
+     ],
+     "Plenitude On The Road": [
+      {
+       "max": 149,
+       "day": 16.18,
+       "night": 16.18,
+       "label": "0,66 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 90,
+       "czk_min": 7.28
+      },
+      {
+       "max": 9999,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      }
+     ],
+     "KWMS GmbH": [
+      {
+       "max": 149,
+       "day": 20.84,
+       "night": 20.84,
+       "label": "0,85 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 60,
+       "czk_min": 3.31
+      },
+      {
+       "max": 9999,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      }
+     ],
+     "AAE Naturstrom Vertrieb GmbH": [
+      {
+       "max": 149,
+       "day": 18.14,
+       "night": 18.14,
+       "label": "0,74 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 90,
+       "czk_min": 2.65
+      },
+      {
+       "max": 9999,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      }
+     ]
+    },
+    "DE": {
+     "EnBW": [
+      {
+       "max": 9999,
+       "day": 19.13,
+       "night": 19.13,
+       "label": "0,78 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 30,
+       "czk_min": 5.74
+      }
+     ],
+     "Aral pulse": [
+      {
+       "max": 9999,
+       "day": 13.49,
+       "night": 13.49,
+       "label": "0,55 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 90,
+       "czk_min": 1.23
+      }
+     ],
+     "Shell": [
+      {
+       "max": 9999,
+       "day": 13.49,
+       "night": 13.49,
+       "label": "0,55 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 90,
+       "czk_min": 1.23
+      }
+     ],
+     "EWE Go": [
+      {
+       "max": 9999,
+       "day": 19.62,
+       "night": 19.62,
+       "label": "0,80 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 45,
+       "czk_min": 2.87
+      }
+     ],
+     "Allego": [
+      {
+       "max": 9999,
+       "day": 13.49,
+       "night": 13.49,
+       "label": "0,55 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 90,
+       "czk_min": 1.23
+      }
+     ],
+     "IONITY": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 12.01,
+       "night": 12.01,
+       "label": "0,49 €/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "Pfalzwerke": [
+      {
+       "max": 9999,
+       "day": 13.49,
+       "night": 13.49,
+       "label": "0,55 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 90,
+       "czk_min": 1.23
+      }
+     ],
+     "Vattenfall": [
+      {
+       "max": 9999,
+       "day": 10.79,
+       "night": 10.79,
+       "label": "0,44 €/kWh kurzem ČNB z 16. 12., nejvyšší cena, jinde může být nižší"
+      }
+     ],
+     "E.ON": [
+      {
+       "max": 9999,
+       "day": 16.43,
+       "night": 16.43,
+       "label": "0,67 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 45,
+       "czk_min": 3.09
+      }
+     ],
+     "TEAG": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 18.88,
+       "night": 18.88,
+       "label": "0,77 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 60,
+       "czk_min": 5.74
+      }
+     ],
+     "Mer": [
+      {
+       "max": 9999,
+       "day": 13.49,
+       "night": 13.49,
+       "label": "0,55 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 90,
+       "czk_min": 1.23
+      }
+     ],
+     "TotalEnergies": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 19.13,
+       "night": 19.13,
+       "label": "0,78 €/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "Electra": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 12.01,
+       "night": 12.01,
+       "label": "0,49 €/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "LichtBlick": [
+      {
+       "max": 149,
+       "day": 18.14,
+       "night": 18.14,
+       "label": "0,74 €/kWh kurzem ČNB z 16. 12., + za zahájení 0,35 €, v ceně není",
+       "free_min": 45,
+       "czk_min": 3.53
+      },
+      {
+       "max": 9999,
+       "day": 20.84,
+       "night": 20.84,
+       "label": "0,85 €/kWh kurzem ČNB z 16. 12., + za zahájení 0,35 €, v ceně není",
+       "free_min": 45,
+       "czk_min": 3.53
+      }
+     ],
+     "Fastned": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 13.49,
+       "night": 13.49,
+       "label": "0,55 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 90,
+       "czk_min": 1.23
+      }
+     ],
+     "Circle K": [
+      {
+       "max": 149,
+       "day": 20.35,
+       "night": 20.35,
+       "label": "0,83 €/kWh kurzem ČNB z 16. 12."
+      },
+      {
+       "max": 9999,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      }
+     ],
+     "TankE GmbH": [
+      {
+       "max": 149,
+       "day": 16.43,
+       "night": 16.43,
+       "label": "0,67 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 60,
+       "czk_min": 2.65
+      },
+      {
+       "max": 9999,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      }
+     ],
+     "Aldi Süd": [
+      {
+       "max": 149,
+       "day": 21.09,
+       "night": 21.09,
+       "label": "0,86 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 60,
+       "czk_min": 2.87
+      },
+      {
+       "max": 9999,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      }
+     ],
+     "Vaylens GmbH": [
+      {
+       "max": 149,
+       "day": 25.99,
+       "night": 25.99,
+       "label": "1,06 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 60,
+       "czk_min": 2.87
+      },
+      {
+       "max": 9999,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      }
+     ],
+     "Sortimo Innovationspark Zusmarshausen GmbH": [
+      {
+       "max": 149,
+       "day": 13.0,
+       "night": 13.0,
+       "label": "0,53 €/kWh kurzem ČNB z 16. 12."
+      },
+      {
+       "max": 9999,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      }
+     ],
+     "Eliso": [
+      {
+       "max": 149,
+       "day": 15.2,
+       "night": 15.2,
+       "label": "0,62 €/kWh kurzem ČNB z 16. 12., nejvyšší cena, jinde může být nižší",
+       "free_min": 45,
+       "czk_min": 4.41
+      },
+      {
+       "max": 9999,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      }
+     ]
+    },
+    "HU": {
+     "E.ON": [
+      {
+       "max": 149,
+       "day": 19.75,
+       "night": 19.75,
+       "label": "296,01 Ft/kWh kurzem ČNB z 16. 12."
+      },
+      {
+       "max": 9999,
+       "day": 19.75,
+       "night": 19.75,
+       "label": "296,09 Ft/kWh kurzem ČNB z 16. 12.",
+       "free_min": 45,
+       "czk_min": 1.19
+      }
+     ],
+     "OMV": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 19.71,
+       "night": 19.71,
+       "label": "295,47 Ft/kWh kurzem ČNB z 16. 12.",
+       "free_min": 120,
+       "czk_min": 1.84
+      }
+     ],
+     "Shell": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 15.34,
+       "night": 15.34,
+       "label": "230 Ft/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "MVM Mobiliti": [
+      {
+       "max": 9999,
+       "day": 25.16,
+       "night": 25.16,
+       "label": "377,19 Ft/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "IONITY": [
+      {
+       "max": 9999,
+       "day": 14.01,
+       "night": 14.01,
+       "label": "210 Ft/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "MOL": [
+      {
+       "max": 149,
+       "day": 21.05,
+       "night": 21.05,
+       "label": "315,58 Ft/kWh kurzem ČNB z 16. 12.",
+       "free_min": 30,
+       "czk_min": 0.08
+      },
+      {
+       "max": 9999,
+       "day": 21.56,
+       "night": 21.56,
+       "label": "323,13 Ft/kWh kurzem ČNB z 16. 12.",
+       "free_min": 30,
+       "czk_min": 0.08
+      }
+     ],
+     "Holtöltsek": [
+      {
+       "max": 9999,
+       "day": 15.34,
+       "night": 15.34,
+       "label": "230 Ft/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "TEA MOBILITAS": [
+      {
+       "max": 9999,
+       "day": 16.13,
+       "night": 16.13,
+       "label": "241,73 Ft/kWh kurzem ČNB z 16. 12., + za zahájení 49,25 Ft, v ceně není"
+      }
+     ],
+     "CURB": [
+      {
+       "max": 9999,
+       "day": 19.12,
+       "night": 19.12,
+       "label": "286,67 Ft/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "be.ENERGISED COMMUNITY": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 13.1,
+       "night": 13.1,
+       "label": "196,39 Ft/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "Opera EPCHARGER": [
+      {
+       "max": 149,
+       "day": 15.16,
+       "night": 15.16,
+       "label": "227,28 Ft/kWh kurzem ČNB z 16. 12."
+      },
+      {
+       "max": 9999,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      }
+     ]
+    },
+    "SI": {
+     "Petrol": [
+      {
+       "max": 9999,
+       "day": 23.54,
+       "night": 23.54,
+       "label": "0,96 €/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "Allego": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 14.71,
+       "night": 14.71,
+       "label": "0,60 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 45,
+       "czk_min": 5.96
+      }
+     ],
+     "IONITY": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 11.03,
+       "night": 11.03,
+       "label": "0,45 €/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "Eleport": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 12.75,
+       "night": 12.75,
+       "label": "0,52 €/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "Mega M d.o.o.": [
+      {
+       "max": 149,
+       "day": 19.13,
+       "night": 19.13,
+       "label": "0,78 €/kWh kurzem ČNB z 16. 12., + za zahájení 1,21 €, v ceně není",
+       "free_min": 60,
+       "czk_min": 5.96
+      },
+      {
+       "max": 9999,
+       "day": 22.31,
+       "night": 22.31,
+       "label": "0,91 €/kWh kurzem ČNB z 16. 12., nejvyšší cena, jinde může být nižší, + za zahájení 1,21 €, v ceně není",
+       "free_min": 60,
+       "czk_min": 5.96
+      }
+     ],
+     "Enertec": [
+      {
+       "max": 9999,
+       "day": 17.9,
+       "night": 17.9,
+       "label": "0,73 €/kWh kurzem ČNB z 16. 12., + za zahájení 1,21 €, v ceně není",
+       "free_min": 60,
+       "czk_min": 5.96
+      }
+     ],
+     "Plenitude On The Road": [
+      {
+       "max": 9999,
+       "day": 16.67,
+       "night": 16.67,
+       "label": "0,68 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 90,
+       "czk_min": 7.5
+      }
+     ],
+     "EV POLNILNICE d.o.o.": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 22.31,
+       "night": 22.31,
+       "label": "0,91 €/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "Vizije Mobilnosti": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 22.31,
+       "night": 22.31,
+       "label": "0,91 €/kWh kurzem ČNB z 16. 12., + za zahájení 0,60 €, v ceně není"
+      }
+     ],
+     "MOL": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 18.88,
+       "night": 18.88,
+       "label": "0,77 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 30,
+       "czk_min": 0.22
+      }
+     ],
+     "Porsche Slovenija, d.o.o.": [
+      {
+       "max": 149,
+       "day": 18.39,
+       "night": 18.39,
+       "label": "0,75 €/kWh kurzem ČNB z 16. 12., + za zahájení 0,99 €, v ceně není",
+       "free_min": 60,
+       "czk_min": 0.66
+      },
+      {
+       "max": 9999,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      }
+     ]
+    },
+    "NL": {
+     "Fastned": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 11.03,
+       "night": 11.03,
+       "label": "0,45 €/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "E-Flux B.V.": [
+      {
+       "max": 149,
+       "day": 19.37,
+       "night": 19.37,
+       "label": "0,79 €/kWh kurzem ČNB z 16. 12."
+      },
+      {
+       "max": 9999,
+       "day": 22.8,
+       "night": 22.8,
+       "label": "0,93 €/kWh kurzem ČNB z 16. 12., nejvyšší cena, jinde může být nižší"
+      }
+     ],
+     "Shell": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 20.84,
+       "night": 20.84,
+       "label": "0,85 €/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "E.ON": [
+      {
+       "max": 9999,
+       "day": 18.64,
+       "night": 18.64,
+       "label": "0,76 €/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "Allego": [
+      {
+       "max": 149,
+       "day": 19.13,
+       "night": 19.13,
+       "label": "0,78 €/kWh kurzem ČNB z 16. 12."
+      },
+      {
+       "max": 9999,
+       "day": 18.88,
+       "night": 18.88,
+       "label": "0,77 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 45,
+       "czk_min": 5.96
+      }
+     ],
+     "RoboCharge": [
+      {
+       "max": 9999,
+       "day": 20.6,
+       "night": 20.6,
+       "label": "0,84 €/kWh kurzem ČNB z 16. 12., nejvyšší cena, jinde může být nižší"
+      }
+     ],
+     "Circle K": [
+      {
+       "max": 9999,
+       "day": 19.13,
+       "night": 19.13,
+       "label": "0,78 €/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "Coöperatie AVIA Nederland U.A.": [
+      {
+       "max": 9999,
+       "day": 20.6,
+       "night": 20.6,
+       "label": "0,84 €/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "TotalEnergies": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 18.64,
+       "night": 18.64,
+       "label": "0,76 €/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "LodderEV": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 19.13,
+       "night": 19.13,
+       "label": "0,78 €/kWh kurzem ČNB z 16. 12., + za zahájení 0,88 €, v ceně není"
+      }
+     ],
+     "Electra": [
+      {
+       "max": 9999,
+       "day": 11.03,
+       "night": 11.03,
+       "label": "0,45 €/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "Eneco eMobility": [
+      {
+       "max": 9999,
+       "day": 18.39,
+       "night": 18.39,
+       "label": "0,75 €/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "LEAP24": [
+      {
+       "max": 9999,
+       "day": 17.65,
+       "night": 17.65,
+       "label": "0,72 €/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "IONITY": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 11.03,
+       "night": 11.03,
+       "label": "0,45 €/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "Q8 electric": [
+      {
+       "max": 9999,
+       "day": 11.03,
+       "night": 11.03,
+       "label": "0,45 €/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "Vattenfall InCharge AB": [
+      {
+       "max": 9999,
+       "day": 11.03,
+       "night": 11.03,
+       "label": "0,45 €/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "Maxem Energy": [
+      {
+       "max": 149,
+       "day": 17.65,
+       "night": 17.65,
+       "label": "0,72 €/kWh kurzem ČNB z 16. 12."
+      },
+      {
+       "max": 9999,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      }
+     ],
+     "LastMileSolutions": [
+      {
+       "max": 149,
+       "day": 20.6,
+       "night": 20.6,
+       "label": "0,84 €/kWh kurzem ČNB z 16. 12., nejvyšší cena, jinde může být nižší, + za zahájení 0,27 €, v ceně není"
+      },
+      {
+       "max": 9999,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      }
+     ],
+     "Floading Energy Infra": [
+      {
+       "max": 149,
+       "day": 17.41,
+       "night": 17.41,
+       "label": "0,71 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 120,
+       "czk_min": 0.44
+      },
+      {
+       "max": 9999,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      }
+     ],
+     "GreenFlux": [
+      {
+       "max": 149,
+       "day": 16.67,
+       "night": 16.67,
+       "label": "0,68 €/kWh kurzem ČNB z 16. 12., + za zahájení 0,30 €, v ceně není"
+      },
+      {
+       "max": 9999,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      }
+     ],
+     "Laadnet": [
+      {
+       "max": 149,
+       "day": 16.18,
+       "night": 16.18,
+       "label": "0,66 €/kWh kurzem ČNB z 16. 12., + za zahájení 0,54 €, v ceně není"
+      },
+      {
+       "max": 9999,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      }
+     ]
+    },
+    "FR": {
+     "Powerdot": [
+      {
+       "max": 9999,
+       "day": 12.01,
+       "night": 12.01,
+       "label": "0,49 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 90,
+       "czk_min": 1.23
+      }
+     ],
+     "Electra": [
+      {
+       "max": 9999,
+       "day": 11.03,
+       "night": 11.03,
+       "label": "0,45 €/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "TotalEnergies": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 15.94,
+       "night": 15.94,
+       "label": "0,65 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 90,
+       "czk_min": 3.09
+      }
+     ],
+     "Allego": [
+      {
+       "max": 149,
+       "day": 12.01,
+       "night": 12.01,
+       "label": "0,49 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 60,
+       "czk_min": 5.96
+      },
+      {
+       "max": 9999,
+       "day": 13.49,
+       "night": 13.49,
+       "label": "0,55 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 45,
+       "czk_min": 5.96
+      }
+     ],
+     "Izivia": [
+      {
+       "max": 149,
+       "day": 13.73,
+       "night": 13.73,
+       "label": "0,56 €/kWh kurzem ČNB z 16. 12., nejvyšší cena, jinde může být nižší",
+       "free_min": 45,
+       "czk_min": 0.66
+      },
+      {
+       "max": 9999,
+       "day": 8.34,
+       "night": 8.34,
+       "label": "0,34 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 60,
+       "czk_min": 7.28
+      }
+     ],
+     "Engie Vianeo": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 16.18,
+       "night": 16.18,
+       "label": "0,66 €/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "IONITY": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 11.03,
+       "night": 11.03,
+       "label": "0,45 €/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "Atlante": [
+      {
+       "max": 9999,
+       "day": 12.01,
+       "night": 12.01,
+       "label": "0,49 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 90,
+       "czk_min": 1.23
+      }
+     ],
+     "R3": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 13.49,
+       "night": 13.49,
+       "label": "0,55 €/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "Evzen": [
+      {
+       "max": 9999,
+       "day": 12.01,
+       "night": 12.01,
+       "label": "0,49 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 90,
+       "czk_min": 1.23
+      }
+     ],
+     "IECharge": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 5.88,
+       "night": 5.88,
+       "label": "0,24 €/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "e-Totem": [
+      {
+       "max": 9999,
+       "day": 12.01,
+       "night": 12.01,
+       "label": "0,49 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 70,
+       "czk_min": 4.85
+      }
+     ],
+     "Fastned": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 12.01,
+       "night": 12.01,
+       "label": "0,49 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 90,
+       "czk_min": 1.23
+      }
+     ],
+     "DRIVECO": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 13.0,
+       "night": 13.0,
+       "label": "0,53 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 100,
+       "czk_min": 7.28
+      }
+     ],
+     "Lidl": [
+      {
+       "max": 149,
+       "day": 9.81,
+       "night": 9.81,
+       "label": "0,40 €/kWh kurzem ČNB z 16. 12."
+      },
+      {
+       "max": 9999,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      }
+     ],
+     "Easy Charge": [
+      {
+       "max": 149,
+       "day": 13.98,
+       "night": 13.98,
+       "label": "0,57 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 120,
+       "czk_min": 3.24
+      },
+      {
+       "max": 9999,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      }
+     ],
+     "Freshmile Services SAS": [
+      {
+       "max": 149,
+       "day": 8.83,
+       "night": 8.83,
+       "label": "0,36 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 60,
+       "czk_min": 2.87
+      },
+      {
+       "max": 9999,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      }
+     ],
+     "SPIE CityNetworks SAS": [
+      {
+       "max": 149,
+       "day": 15.2,
+       "night": 15.2,
+       "label": "0,62 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 60,
+       "czk_min": 4.85
+      },
+      {
+       "max": 9999,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      }
+     ],
+     "Syndicat Départemental d'Energies du Calvados": [
+      {
+       "max": 149,
+       "day": 13.24,
+       "night": 13.24,
+       "label": "0,54 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 0,
+       "czk_min": 4.85
+      },
+      {
+       "max": 9999,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      }
+     ],
+     "Shell": [
+      {
+       "max": 149,
+       "day": 15.94,
+       "night": 15.94,
+       "label": "0,65 €/kWh kurzem ČNB z 16. 12."
+      },
+      {
+       "max": 9999,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      }
+     ],
+     "e-Vadea": [
+      {
+       "max": 149,
+       "day": 15.2,
+       "night": 15.2,
+       "label": "0,62 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 75,
+       "czk_min": 9.71
+      },
+      {
+       "max": 9999,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      }
+     ],
+     "LastMileSolutions": [
+      {
+       "max": 149,
+       "day": 16.18,
+       "night": 16.18,
+       "label": "0,66 €/kWh kurzem ČNB z 16. 12., nejvyšší cena, jinde může být nižší, + za zahájení 0,27 €, v ceně není"
+      },
+      {
+       "max": 9999,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      }
+     ]
+    },
+    "IT": {
+     "Ewiva": [
+      {
+       "max": 9999,
+       "day": 18.88,
+       "night": 18.88,
+       "label": "0,77 €/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "Free To X": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 18.64,
+       "night": 18.64,
+       "label": "0,76 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 60,
+       "czk_min": 4.41
+      }
+     ],
+     "Atlante": [
+      {
+       "max": 9999,
+       "day": 15.45,
+       "night": 15.45,
+       "label": "0,63 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 90,
+       "czk_min": 1.72
+      }
+     ],
+     "iPlanet": [
+      {
+       "max": 9999,
+       "day": 15.45,
+       "night": 15.45,
+       "label": "0,63 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 90,
+       "czk_min": 1.72
+      }
+     ],
+     "Electra": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 14.47,
+       "night": 14.47,
+       "label": "0,59 €/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "IONITY": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 14.47,
+       "night": 14.47,
+       "label": "0,59 €/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "Plenitude": [
+      {
+       "max": 149,
+       "day": 16.67,
+       "night": 16.67,
+       "label": "0,68 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 120,
+       "czk_min": 4.63
+      },
+      {
+       "max": 9999,
+       "day": 16.67,
+       "night": 16.67,
+       "label": "0,68 €/kWh kurzem ČNB z 16. 12., nejvyšší cena, jinde může být nižší",
+       "free_min": 120,
+       "czk_min": 4.63
+      }
+     ],
+     "NEOGY": [
+      {
+       "max": 9999,
+       "day": 23.54,
+       "night": 23.54,
+       "label": "0,96 €/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "Electrip": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 15.45,
+       "night": 15.45,
+       "label": "0,63 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 90,
+       "czk_min": 1.72
+      }
+     ],
+     "SMATRICS": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 18.14,
+       "night": 18.14,
+       "label": "0,74 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 60,
+       "czk_min": 2.87
+      }
+     ],
+     "FastWay": [
+      {
+       "max": 9999,
+       "day": 21.33,
+       "night": 21.33,
+       "label": "0,87 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 60,
+       "czk_min": 5.96
+      }
+     ],
+     "A2A": [
+      {
+       "max": 9999,
+       "day": 17.16,
+       "night": 17.16,
+       "label": "0,70 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 120,
+       "czk_min": 4.41
+      }
+     ],
+     "Porsche Sales & Marketplace GmbH": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 27.95,
+       "night": 27.95,
+       "label": "1,14 €/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "Volvo Car": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 20.84,
+       "night": 20.84,
+       "label": "0,85 €/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "Fastned": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 15.45,
+       "night": 15.45,
+       "label": "0,63 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 90,
+       "czk_min": 1.72
+      }
+     ],
+     "Enel X": [
+      {
+       "max": 9999,
+       "day": 15.45,
+       "night": 15.45,
+       "label": "0,63 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 90,
+       "czk_min": 1.72
+      }
+     ],
+     "Duferco Energia S.p.A.": [
+      {
+       "max": 149,
+       "day": 17.9,
+       "night": 17.9,
+       "label": "0,73 €/kWh kurzem ČNB z 16. 12."
+      },
+      {
+       "max": 9999,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      }
+     ],
+     "Powy": [
+      {
+       "max": 149,
+       "day": 21.33,
+       "night": 21.33,
+       "label": "0,87 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 60,
+       "czk_min": 5.52
+      },
+      {
+       "max": 9999,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      }
+     ],
+     "VIAFAST": [
+      {
+       "max": 149,
+       "day": 19.13,
+       "night": 19.13,
+       "label": "0,78 €/kWh kurzem ČNB z 16. 12., + za zahájení 0,67 €, v ceně není",
+       "free_min": 60,
+       "czk_min": 8.39
+      },
+      {
+       "max": 9999,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      }
+     ],
+     "Edison": [
+      {
+       "max": 149,
+       "day": 21.58,
+       "night": 21.58,
+       "label": "0,88 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 60,
+       "czk_min": 5.96
+      },
+      {
+       "max": 9999,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      }
+     ],
+     "Go Electric": [
+      {
+       "max": 149,
+       "day": 20.84,
+       "night": 20.84,
+       "label": "0,85 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 60,
+       "czk_min": 5.08
+      },
+      {
+       "max": 9999,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      }
+     ],
+     "Magis Smart S.r.l": [
+      {
+       "max": 149,
+       "day": 22.56,
+       "night": 22.56,
+       "label": "0,92 €/kWh kurzem ČNB z 16. 12."
+      },
+      {
+       "max": 9999,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      }
+     ],
+     "EurolinkSystems Srl.": [
+      {
+       "max": 149,
+       "day": 22.31,
+       "night": 22.31,
+       "label": "0,91 €/kWh kurzem ČNB z 16. 12."
+      },
+      {
+       "max": 9999,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      }
+     ],
+     "T-CARICA S.R.L.": [
+      {
+       "max": 149,
+       "day": 22.31,
+       "night": 22.31,
+       "label": "0,91 €/kWh kurzem ČNB z 16. 12."
+      },
+      {
+       "max": 9999,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      }
+     ]
+    },
+    "HR": {
+     "Petrol": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 21.82,
+       "night": 21.82,
+       "label": "0,89 €/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "Qelo": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 21.82,
+       "night": 21.82,
+       "label": "0,89 €/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "IONITY": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 12.01,
+       "night": 12.01,
+       "label": "0,49 €/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "Eleport": [
+      {
+       "max": 9999,
+       "day": 12.75,
+       "night": 12.75,
+       "label": "0,52 €/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "Electrip": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 13.49,
+       "night": 13.49,
+       "label": "0,55 €/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "GreenWay": [
+      {
+       "max": 9999,
+       "day": 14.71,
+       "night": 14.71,
+       "label": "0,60 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 60,
+       "czk_min": 2.43
+      }
+     ],
+     "Porsche Croatia d.o.o.": [
+      {
+       "max": 9999,
+       "day": 26.24,
+       "night": 26.24,
+       "label": "1,07 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 0,
+       "czk_min": 0.22
+      }
+     ],
+     "ENNA CHARGE": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 18.88,
+       "night": 18.88,
+       "label": "0,77 €/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "E.ON": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 19.13,
+       "night": 19.13,
+       "label": "0,78 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 60,
+       "czk_min": 0.44
+      }
+     ],
+     "Hrvatski Telekom d.d.": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 17.9,
+       "night": 17.9,
+       "label": "0,73 €/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "HEP ELEN": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 13.49,
+       "night": 13.49,
+       "label": "0,55 €/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "Tifon HR CPO": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 20.35,
+       "night": 20.35,
+       "label": "0,83 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 30,
+       "czk_min": 0.22
+      }
+     ],
+     "Kaufland": [
+      {
+       "max": 149,
+       "day": 10.79,
+       "night": 10.79,
+       "label": "0,44 €/kWh kurzem ČNB z 16. 12."
+      },
+      {
+       "max": 9999,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      }
+     ],
+     "ACCIONA Recarga Croatia": [
+      {
+       "max": 149,
+       "day": 12.26,
+       "night": 12.26,
+       "label": "0,50 €/kWh kurzem ČNB z 16. 12."
+      },
+      {
+       "max": 9999,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "mbcharge-l",
+   "group": "Mercedes",
+   "name": "MB.CHARGE L",
+   "fee": 250,
+   "anywhere": null,
+   "note": "3 měsíce zdarma k první smlouvě s novým elektrickým Mercedesem, jinde cenu ukáže aplikace Mercedes",
+   "checked": "2026-12-16",
+   "roam_cc": {
+    "CZ": {
+     "ČEZ": [
+      {
+       "max": 149,
+       "day": 14.87,
+       "night": 14.87,
+       "label": "14,87 Kč/kWh",
+       "free_min": 90,
+       "czk_min": 1.87
+      },
+      {
+       "max": 9999,
+       "day": 20.48,
+       "night": 20.48,
+       "label": "20,48 Kč/kWh",
+       "free_min": 45,
+       "czk_min": 1.87
+      }
+     ],
+     "E.ON": [
+      {
+       "max": 9999,
+       "day": 18.7,
+       "night": 18.7,
+       "label": "18,70 Kč/kWh",
+       "free_min": 45,
+       "czk_min": 1.87
+      }
+     ],
+     "Shell": [
+      {
+       "max": 9999,
+       "day": 14.03,
+       "night": 14.03,
+       "label": "14,03 Kč/kWh"
+      }
+     ],
+     "PRE": [
+      {
+       "max": 9999,
+       "day": 14.5,
+       "night": 14.5,
+       "label": "14,50 Kč/kWh",
+       "free_min": 120,
+       "czk_min": 2.0
+      }
+     ],
+     "IONITY": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 12.5,
+       "night": 12.5,
+       "label": "12,50 Kč/kWh"
+      }
+     ],
+     "Teplárny Brno": [
+      {
+       "max": 9999,
+       "day": 18.39,
+       "night": 18.39,
+       "label": "18,39 Kč/kWh",
+       "free_min": 90,
+       "czk_min": 1.7
+      }
+     ],
+     "ORLEN": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 10.29,
+       "night": 10.29,
+       "label": "10,29 Kč/kWh"
+      }
+     ],
+     "Chargee": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 18.39,
+       "night": 18.39,
+       "label": "18,39 Kč/kWh",
+       "free_min": 90,
+       "czk_min": 1.7
+      }
+     ],
+     "EURO CHARGE": [
+      {
+       "max": 9999,
+       "day": 11.03,
+       "night": 11.03,
+       "label": "11,03 Kč/kWh",
+       "free_min": 120,
+       "czk_min": 0.03
+      }
+     ],
+     "Sunaffairs s.r.o.": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 11.2,
+       "night": 11.2,
+       "label": "11,20 Kč/kWh"
+      }
+     ],
+     "MOL": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 15.56,
+       "night": 15.56,
+       "label": "15,56 Kč/kWh",
+       "free_min": 30,
+       "czk_min": 0.11
+      }
+     ],
+     "AgeVolt Slovakia s.r.o. CZ": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 15.1,
+       "night": 15.1,
+       "label": "15,10 Kč/kWh",
+       "free_min": 120,
+       "czk_min": 1.16
+      }
+     ],
+     "Green24 Holding, a.s.": [
+      {
+       "max": 149,
+       "day": 11.88,
+       "night": 11.88,
+       "label": "11,88 Kč/kWh"
+      },
+      {
+       "max": 9999,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      }
+     ],
+     "SmartFuelPass": [
+      {
+       "max": 149,
+       "day": 14.03,
+       "night": 14.03,
+       "label": "14,03 Kč/kWh"
+      },
+      {
+       "max": 9999,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      }
+     ]
+    },
+    "SK": {
+     "ZSE Drive": [
+      {
+       "max": 9999,
+       "day": 14.96,
+       "night": 14.96,
+       "label": "0,61 €/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "OMV": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 15.94,
+       "night": 15.94,
+       "label": "0,65 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 120,
+       "czk_min": 1.86
+      }
+     ],
+     "GreenWay": [
+      {
+       "max": 9999,
+       "day": 11.03,
+       "night": 11.03,
+       "label": "0,45 €/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "ejoin": [
+      {
+       "max": 149,
+       "day": 12.51,
+       "night": 12.51,
+       "label": "0,51 €/kWh kurzem ČNB z 16. 12."
+      },
+      {
+       "max": 9999,
+       "day": 13.98,
+       "night": 13.98,
+       "label": "0,57 €/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "Shell": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 14.47,
+       "night": 14.47,
+       "label": "0,59 €/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "IONITY": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 11.03,
+       "night": 11.03,
+       "label": "0,45 €/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "SEAK s.r.o.": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 13.24,
+       "night": 13.24,
+       "label": "0,54 €/kWh kurzem ČNB z 16. 12., nejvyšší cena, jinde může být nižší"
+      }
+     ],
+     "Slovnaft": [
+      {
+       "max": 9999,
+       "day": 14.47,
+       "night": 14.47,
+       "label": "0,59 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 30,
+       "czk_min": 0.22
+      }
+     ],
+     "Smart Fuel Pass International A.S.": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 15.94,
+       "night": 15.94,
+       "label": "0,65 €/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "MARTEL Sminn": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 12.01,
+       "night": 12.01,
+       "label": "0,49 €/kWh kurzem ČNB z 16. 12."
+      }
+     ]
+    },
+    "PL": {
+     "GreenWay": [
+      {
+       "max": 9999,
+       "day": 12.62,
+       "night": 12.62,
+       "label": "2,30 zł/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "Elocity": [
+      {
+       "max": 9999,
+       "day": 18.59,
+       "night": 18.59,
+       "label": "3,39 zł/kWh kurzem ČNB z 16. 12., + za zahájení 0,51 zł, v ceně není"
+      }
+     ],
+     "ORLEN": [
+      {
+       "max": 9999,
+       "day": 13.82,
+       "night": 13.82,
+       "label": "2,52 zł/kWh kurzem ČNB z 16. 12.",
+       "free_min": 60,
+       "czk_min": 2.1
+      }
+     ],
+     "Polenergia": [
+      {
+       "max": 9999,
+       "day": 17.99,
+       "night": 17.99,
+       "label": "3,28 zł/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "IONITY": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 10.97,
+       "night": 10.97,
+       "label": "2,00 zł/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "Eleport": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 13.82,
+       "night": 13.82,
+       "label": "2,52 zł/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "Ekoen": [
+      {
+       "max": 9999,
+       "day": 13.55,
+       "night": 13.55,
+       "label": "2,47 zł/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "Powerdot": [
+      {
+       "max": 9999,
+       "day": 12.62,
+       "night": 12.62,
+       "label": "2,30 zł/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "ChargeIn": [
+      {
+       "max": 9999,
+       "day": 16.51,
+       "night": 16.51,
+       "label": "3,01 zł/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "Shell": [
+      {
+       "max": 9999,
+       "day": 12.62,
+       "night": 12.62,
+       "label": "2,30 zł/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "E.ON": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 15.14,
+       "night": 15.14,
+       "label": "2,76 zł/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "Allego": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 17.39,
+       "night": 17.39,
+       "label": "3,17 zł/kWh kurzem ČNB z 16. 12.",
+       "free_min": 45,
+       "czk_min": 5.59
+      }
+     ],
+     "Electrip": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 13.82,
+       "night": 13.82,
+       "label": "2,52 zł/kWh kurzem ČNB z 16. 12.",
+       "free_min": 120,
+       "czk_min": 2.57
+      }
+     ],
+     "Enefit": [
+      {
+       "max": 9999,
+       "day": 14.37,
+       "night": 14.37,
+       "label": "2,62 zł/kWh kurzem ČNB z 16. 12.",
+       "free_min": 0,
+       "czk_min": 0.28
+      }
+     ],
+     "Energa": [
+      {
+       "max": 149,
+       "day": 14.81,
+       "night": 14.81,
+       "label": "2,70 zł/kWh kurzem ČNB z 16. 12.",
+       "free_min": 60,
+       "czk_min": 2.05
+      },
+      {
+       "max": 9999,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      }
+     ],
+     "Noxo": [
+      {
+       "max": 149,
+       "day": 22.38,
+       "night": 22.38,
+       "label": "4,08 zł/kWh kurzem ČNB z 16. 12., + za zahájení 0,49 zł, v ceně není"
+      },
+      {
+       "max": 9999,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      }
+     ],
+     "LastMileSolutions": [
+      {
+       "max": 149,
+       "day": 17.0,
+       "night": 17.0,
+       "label": "3,10 zł/kWh kurzem ČNB z 16. 12., nejvyšší cena, jinde může být nižší, + za zahájení 1,38 zł, v ceně není"
+      },
+      {
+       "max": 9999,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      }
+     ],
+     "Equay": [
+      {
+       "max": 149,
+       "day": 15.19,
+       "night": 15.19,
+       "label": "2,77 zł/kWh kurzem ČNB z 16. 12., nejvyšší cena, jinde může být nižší, + za zahájení 1,11 zł, v ceně není"
+      },
+      {
+       "max": 9999,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      }
+     ],
+     "Tauron": [
+      {
+       "max": 149,
+       "day": 16.51,
+       "night": 16.51,
+       "label": "3,01 zł/kWh kurzem ČNB z 16. 12., + za zahájení 0,51 zł, v ceně není"
+      },
+      {
+       "max": 9999,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      }
+     ]
+    },
+    "AT": {
+     "SMATRICS": [
+      {
+       "max": 9999,
+       "day": 16.92,
+       "night": 16.92,
+       "label": "0,69 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 60,
+       "czk_min": 2.72
+      }
+     ],
+     "EVN": [
+      {
+       "max": 9999,
+       "day": 12.51,
+       "night": 12.51,
+       "label": "0,51 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 90,
+       "czk_min": 2.21
+      }
+     ],
+     "Mer": [
+      {
+       "max": 9999,
+       "day": 12.51,
+       "night": 12.51,
+       "label": "0,51 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 90,
+       "czk_min": 2.21
+      }
+     ],
+     "OMV": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 15.94,
+       "night": 15.94,
+       "label": "0,65 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 120,
+       "czk_min": 1.86
+      }
+     ],
+     "da emobil": [
+      {
+       "max": 9999,
+       "day": 12.51,
+       "night": 12.51,
+       "label": "0,51 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 90,
+       "czk_min": 2.21
+      }
+     ],
+     "Shell": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 12.51,
+       "night": 12.51,
+       "label": "0,51 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 90,
+       "czk_min": 2.21
+      }
+     ],
+     "Electra": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 11.03,
+       "night": 11.03,
+       "label": "0,45 €/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "Salzburg AG": [
+      {
+       "max": 9999,
+       "day": 12.51,
+       "night": 12.51,
+       "label": "0,51 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 90,
+       "czk_min": 2.21
+      }
+     ],
+     "IONITY": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 11.03,
+       "night": 11.03,
+       "label": "0,45 €/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "Energie Steiermark": [
+      {
+       "max": 9999,
+       "day": 17.16,
+       "night": 17.16,
+       "label": "0,70 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 45,
+       "czk_min": 2.72
+      }
+     ],
+     "Linz AG": [
+      {
+       "max": 9999,
+       "day": 18.39,
+       "night": 18.39,
+       "label": "0,75 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 60,
+       "czk_min": 3.33
+      }
+     ],
+     "KELAG": [
+      {
+       "max": 9999,
+       "day": 12.51,
+       "night": 12.51,
+       "label": "0,51 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 90,
+       "czk_min": 2.21
+      }
+     ],
+     "Wien Energie": [
+      {
+       "max": 9999,
+       "day": 16.43,
+       "night": 16.43,
+       "label": "0,67 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 60,
+       "czk_min": 1.03
+      }
+     ],
+     "ENIO GmbH": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 13.73,
+       "night": 13.73,
+       "label": "0,56 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 120,
+       "czk_min": 2.08
+      }
+     ],
+     "Pfalzwerke AG AT": [
+      {
+       "max": 149,
+       "day": 13.24,
+       "night": 13.24,
+       "label": "0,54 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 60,
+       "czk_min": 2.72
+      },
+      {
+       "max": 9999,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      }
+     ],
+     "Moon Power GmbH": [
+      {
+       "max": 149,
+       "day": 15.94,
+       "night": 15.94,
+       "label": "0,65 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 0,
+       "czk_min": 2.92
+      },
+      {
+       "max": 9999,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      }
+     ],
+     "ÖAMTC": [
+      {
+       "max": 149,
+       "day": 15.69,
+       "night": 15.69,
+       "label": "0,64 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 120,
+       "czk_min": 2.72
+      },
+      {
+       "max": 9999,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      }
+     ],
+     "Plenitude On The Road": [
+      {
+       "max": 149,
+       "day": 15.2,
+       "night": 15.2,
+       "label": "0,62 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 90,
+       "czk_min": 6.87
+      },
+      {
+       "max": 9999,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      }
+     ],
+     "KWMS GmbH": [
+      {
+       "max": 149,
+       "day": 19.62,
+       "night": 19.62,
+       "label": "0,80 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 60,
+       "czk_min": 3.14
+      },
+      {
+       "max": 9999,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      }
+     ],
+     "AAE Naturstrom Vertrieb GmbH": [
+      {
+       "max": 149,
+       "day": 17.16,
+       "night": 17.16,
+       "label": "0,70 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 90,
+       "czk_min": 2.5
+      },
+      {
+       "max": 9999,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      }
+     ]
+    },
+    "DE": {
+     "EnBW": [
+      {
+       "max": 9999,
+       "day": 18.14,
+       "night": 18.14,
+       "label": "0,74 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 30,
+       "czk_min": 5.42
+      }
+     ],
+     "Aral pulse": [
+      {
+       "max": 9999,
+       "day": 12.01,
+       "night": 12.01,
+       "label": "0,49 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 90,
+       "czk_min": 1.23
+      }
+     ],
+     "Shell": [
+      {
+       "max": 9999,
+       "day": 12.01,
+       "night": 12.01,
+       "label": "0,49 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 90,
+       "czk_min": 1.23
+      }
+     ],
+     "EWE Go": [
+      {
+       "max": 9999,
+       "day": 18.64,
+       "night": 18.64,
+       "label": "0,76 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 45,
+       "czk_min": 2.72
+      }
+     ],
+     "Allego": [
+      {
+       "max": 9999,
+       "day": 12.01,
+       "night": 12.01,
+       "label": "0,49 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 90,
+       "czk_min": 1.23
+      }
+     ],
+     "IONITY": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 10.79,
+       "night": 10.79,
+       "label": "0,44 €/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "Pfalzwerke": [
+      {
+       "max": 9999,
+       "day": 12.01,
+       "night": 12.01,
+       "label": "0,49 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 90,
+       "czk_min": 1.23
+      }
+     ],
+     "Vattenfall": [
+      {
+       "max": 9999,
+       "day": 10.3,
+       "night": 10.3,
+       "label": "0,42 €/kWh kurzem ČNB z 16. 12., nejvyšší cena, jinde může být nižší"
+      }
+     ],
+     "E.ON": [
+      {
+       "max": 9999,
+       "day": 15.69,
+       "night": 15.69,
+       "label": "0,64 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 45,
+       "czk_min": 2.92
+      }
+     ],
+     "TEAG": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 17.9,
+       "night": 17.9,
+       "label": "0,73 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 60,
+       "czk_min": 5.42
+      }
+     ],
+     "Mer": [
+      {
+       "max": 9999,
+       "day": 12.01,
+       "night": 12.01,
+       "label": "0,49 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 90,
+       "czk_min": 1.23
+      }
+     ],
+     "TotalEnergies": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 18.14,
+       "night": 18.14,
+       "label": "0,74 €/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "Electra": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 10.79,
+       "night": 10.79,
+       "label": "0,44 €/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "LichtBlick": [
+      {
+       "max": 149,
+       "day": 17.16,
+       "night": 17.16,
+       "label": "0,70 €/kWh kurzem ČNB z 16. 12., + za zahájení 0,33 €, v ceně není",
+       "free_min": 45,
+       "czk_min": 3.33
+      },
+      {
+       "max": 9999,
+       "day": 19.62,
+       "night": 19.62,
+       "label": "0,80 €/kWh kurzem ČNB z 16. 12., + za zahájení 0,33 €, v ceně není",
+       "free_min": 45,
+       "czk_min": 3.33
+      }
+     ],
+     "Fastned": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 12.01,
+       "night": 12.01,
+       "label": "0,49 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 90,
+       "czk_min": 1.23
+      }
+     ],
+     "Circle K": [
+      {
+       "max": 149,
+       "day": 19.13,
+       "night": 19.13,
+       "label": "0,78 €/kWh kurzem ČNB z 16. 12."
+      },
+      {
+       "max": 9999,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      }
+     ],
+     "TankE GmbH": [
+      {
+       "max": 149,
+       "day": 15.69,
+       "night": 15.69,
+       "label": "0,64 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 60,
+       "czk_min": 2.5
+      },
+      {
+       "max": 9999,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      }
+     ],
+     "Aldi Süd": [
+      {
+       "max": 149,
+       "day": 20.11,
+       "night": 20.11,
+       "label": "0,82 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 60,
+       "czk_min": 2.72
+      },
+      {
+       "max": 9999,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      }
+     ],
+     "Vaylens GmbH": [
+      {
+       "max": 149,
+       "day": 24.52,
+       "night": 24.52,
+       "label": "1,00 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 60,
+       "czk_min": 2.72
+      },
+      {
+       "max": 9999,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      }
+     ],
+     "Sortimo Innovationspark Zusmarshausen GmbH": [
+      {
+       "max": 149,
+       "day": 12.26,
+       "night": 12.26,
+       "label": "0,50 €/kWh kurzem ČNB z 16. 12."
+      },
+      {
+       "max": 9999,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      }
+     ],
+     "Eliso": [
+      {
+       "max": 149,
+       "day": 14.47,
+       "night": 14.47,
+       "label": "0,59 €/kWh kurzem ČNB z 16. 12., nejvyšší cena, jinde může být nižší",
+       "free_min": 45,
+       "czk_min": 4.17
+      },
+      {
+       "max": 9999,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      }
+     ]
+    },
+    "HU": {
+     "E.ON": [
+      {
+       "max": 149,
+       "day": 18.65,
+       "night": 18.65,
+       "label": "279,57 Ft/kWh kurzem ČNB z 16. 12."
+      },
+      {
+       "max": 9999,
+       "day": 18.65,
+       "night": 18.65,
+       "label": "279,64 Ft/kWh kurzem ČNB z 16. 12.",
+       "free_min": 45,
+       "czk_min": 1.12
+      }
+     ],
+     "OMV": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 18.62,
+       "night": 18.62,
+       "label": "279,05 Ft/kWh kurzem ČNB z 16. 12.",
+       "free_min": 120,
+       "czk_min": 1.74
+      }
+     ],
+     "Shell": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 12.67,
+       "night": 12.67,
+       "label": "190 Ft/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "MVM Mobiliti": [
+      {
+       "max": 9999,
+       "day": 23.76,
+       "night": 23.76,
+       "label": "356,24 Ft/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "IONITY": [
+      {
+       "max": 9999,
+       "day": 11.34,
+       "night": 11.34,
+       "label": "170 Ft/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "MOL": [
+      {
+       "max": 149,
+       "day": 19.88,
+       "night": 19.88,
+       "label": "298,05 Ft/kWh kurzem ČNB z 16. 12.",
+       "free_min": 30,
+       "czk_min": 0.08
+      },
+      {
+       "max": 9999,
+       "day": 20.36,
+       "night": 20.36,
+       "label": "305,18 Ft/kWh kurzem ČNB z 16. 12.",
+       "free_min": 30,
+       "czk_min": 0.08
+      }
+     ],
+     "Holtöltsek": [
+      {
+       "max": 9999,
+       "day": 12.67,
+       "night": 12.67,
+       "label": "190 Ft/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "TEA MOBILITAS": [
+      {
+       "max": 9999,
+       "day": 15.23,
+       "night": 15.23,
+       "label": "228,3 Ft/kWh kurzem ČNB z 16. 12., + za zahájení 46,51 Ft, v ceně není"
+      }
+     ],
+     "CURB": [
+      {
+       "max": 9999,
+       "day": 18.06,
+       "night": 18.06,
+       "label": "270,74 Ft/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "be.ENERGISED COMMUNITY": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 12.37,
+       "night": 12.37,
+       "label": "185,48 Ft/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "Opera EPCHARGER": [
+      {
+       "max": 149,
+       "day": 14.32,
+       "night": 14.32,
+       "label": "214,65 Ft/kWh kurzem ČNB z 16. 12."
+      },
+      {
+       "max": 9999,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      }
+     ]
+    },
+    "SI": {
+     "Petrol": [
+      {
+       "max": 9999,
+       "day": 22.31,
+       "night": 22.31,
+       "label": "0,91 €/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "Allego": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 13.98,
+       "night": 13.98,
+       "label": "0,57 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 45,
+       "czk_min": 5.62
+      }
+     ],
+     "IONITY": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 9.56,
+       "night": 9.56,
+       "label": "0,39 €/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "Eleport": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 12.01,
+       "night": 12.01,
+       "label": "0,49 €/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "Mega M d.o.o.": [
+      {
+       "max": 149,
+       "day": 18.14,
+       "night": 18.14,
+       "label": "0,74 €/kWh kurzem ČNB z 16. 12., + za zahájení 1,14 €, v ceně není",
+       "free_min": 60,
+       "czk_min": 5.62
+      },
+      {
+       "max": 9999,
+       "day": 21.09,
+       "night": 21.09,
+       "label": "0,86 €/kWh kurzem ČNB z 16. 12., nejvyšší cena, jinde může být nižší, + za zahájení 1,14 €, v ceně není",
+       "free_min": 60,
+       "czk_min": 5.62
+      }
+     ],
+     "Enertec": [
+      {
+       "max": 9999,
+       "day": 16.92,
+       "night": 16.92,
+       "label": "0,69 €/kWh kurzem ČNB z 16. 12., + za zahájení 1,14 €, v ceně není",
+       "free_min": 60,
+       "czk_min": 5.62
+      }
+     ],
+     "Plenitude On The Road": [
+      {
+       "max": 9999,
+       "day": 15.94,
+       "night": 15.94,
+       "label": "0,65 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 90,
+       "czk_min": 7.09
+      }
+     ],
+     "EV POLNILNICE d.o.o.": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 21.09,
+       "night": 21.09,
+       "label": "0,86 €/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "Vizije Mobilnosti": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 21.09,
+       "night": 21.09,
+       "label": "0,86 €/kWh kurzem ČNB z 16. 12., + za zahájení 0,57 €, v ceně není"
+      }
+     ],
+     "MOL": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 17.9,
+       "night": 17.9,
+       "label": "0,73 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 30,
+       "czk_min": 0.22
+      }
+     ],
+     "Porsche Slovenija, d.o.o.": [
+      {
+       "max": 149,
+       "day": 17.41,
+       "night": 17.41,
+       "label": "0,71 €/kWh kurzem ČNB z 16. 12., + za zahájení 0,93 €, v ceně není",
+       "free_min": 60,
+       "czk_min": 0.64
+      },
+      {
+       "max": 9999,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      }
+     ]
+    },
+    "NL": {
+     "Fastned": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 10.54,
+       "night": 10.54,
+       "label": "0,43 €/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "E-Flux B.V.": [
+      {
+       "max": 149,
+       "day": 18.39,
+       "night": 18.39,
+       "label": "0,75 €/kWh kurzem ČNB z 16. 12."
+      },
+      {
+       "max": 9999,
+       "day": 21.58,
+       "night": 21.58,
+       "label": "0,88 €/kWh kurzem ČNB z 16. 12., nejvyšší cena, jinde může být nižší"
+      }
+     ],
+     "Shell": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 19.62,
+       "night": 19.62,
+       "label": "0,80 €/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "E.ON": [
+      {
+       "max": 9999,
+       "day": 17.41,
+       "night": 17.41,
+       "label": "0,71 €/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "Allego": [
+      {
+       "max": 149,
+       "day": 18.14,
+       "night": 18.14,
+       "label": "0,74 €/kWh kurzem ČNB z 16. 12."
+      },
+      {
+       "max": 9999,
+       "day": 17.9,
+       "night": 17.9,
+       "label": "0,73 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 45,
+       "czk_min": 5.62
+      }
+     ],
+     "RoboCharge": [
+      {
+       "max": 9999,
+       "day": 19.37,
+       "night": 19.37,
+       "label": "0,79 €/kWh kurzem ČNB z 16. 12., nejvyšší cena, jinde může být nižší"
+      }
+     ],
+     "Circle K": [
+      {
+       "max": 9999,
+       "day": 18.14,
+       "night": 18.14,
+       "label": "0,74 €/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "Coöperatie AVIA Nederland U.A.": [
+      {
+       "max": 9999,
+       "day": 19.37,
+       "night": 19.37,
+       "label": "0,79 €/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "TotalEnergies": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 17.65,
+       "night": 17.65,
+       "label": "0,72 €/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "LodderEV": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 18.14,
+       "night": 18.14,
+       "label": "0,74 €/kWh kurzem ČNB z 16. 12., + za zahájení 0,83 €, v ceně není"
+      }
+     ],
+     "Electra": [
+      {
+       "max": 9999,
+       "day": 10.54,
+       "night": 10.54,
+       "label": "0,43 €/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "Eneco eMobility": [
+      {
+       "max": 9999,
+       "day": 17.41,
+       "night": 17.41,
+       "label": "0,71 €/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "LEAP24": [
+      {
+       "max": 9999,
+       "day": 16.67,
+       "night": 16.67,
+       "label": "0,68 €/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "IONITY": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 10.54,
+       "night": 10.54,
+       "label": "0,43 €/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "Q8 electric": [
+      {
+       "max": 9999,
+       "day": 10.54,
+       "night": 10.54,
+       "label": "0,43 €/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "Vattenfall InCharge AB": [
+      {
+       "max": 9999,
+       "day": 10.54,
+       "night": 10.54,
+       "label": "0,43 €/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "Maxem Energy": [
+      {
+       "max": 149,
+       "day": 16.67,
+       "night": 16.67,
+       "label": "0,68 €/kWh kurzem ČNB z 16. 12."
+      },
+      {
+       "max": 9999,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      }
+     ],
+     "LastMileSolutions": [
+      {
+       "max": 149,
+       "day": 19.37,
+       "night": 19.37,
+       "label": "0,79 €/kWh kurzem ČNB z 16. 12., nejvyšší cena, jinde může být nižší, + za zahájení 0,26 €, v ceně není"
+      },
+      {
+       "max": 9999,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      }
+     ],
+     "Floading Energy Infra": [
+      {
+       "max": 149,
+       "day": 16.43,
+       "night": 16.43,
+       "label": "0,67 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 120,
+       "czk_min": 0.42
+      },
+      {
+       "max": 9999,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      }
+     ],
+     "GreenFlux": [
+      {
+       "max": 149,
+       "day": 15.94,
+       "night": 15.94,
+       "label": "0,65 €/kWh kurzem ČNB z 16. 12., + za zahájení 0,28 €, v ceně není"
+      },
+      {
+       "max": 9999,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      }
+     ],
+     "Laadnet": [
+      {
+       "max": 149,
+       "day": 15.2,
+       "night": 15.2,
+       "label": "0,62 €/kWh kurzem ČNB z 16. 12., + za zahájení 0,51 €, v ceně není"
+      },
+      {
+       "max": 9999,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      }
+     ]
+    },
+    "FR": {
+     "Powerdot": [
+      {
+       "max": 9999,
+       "day": 11.03,
+       "night": 11.03,
+       "label": "0,45 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 90,
+       "czk_min": 1.23
+      }
+     ],
+     "Electra": [
+      {
+       "max": 9999,
+       "day": 9.56,
+       "night": 9.56,
+       "label": "0,39 €/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "TotalEnergies": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 14.96,
+       "night": 14.96,
+       "label": "0,61 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 90,
+       "czk_min": 2.92
+      }
+     ],
+     "Allego": [
+      {
+       "max": 149,
+       "day": 11.28,
+       "night": 11.28,
+       "label": "0,46 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 60,
+       "czk_min": 5.62
+      },
+      {
+       "max": 9999,
+       "day": 12.75,
+       "night": 12.75,
+       "label": "0,52 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 45,
+       "czk_min": 5.62
+      }
+     ],
+     "Izivia": [
+      {
+       "max": 149,
+       "day": 13.0,
+       "night": 13.0,
+       "label": "0,53 €/kWh kurzem ČNB z 16. 12., nejvyšší cena, jinde může být nižší",
+       "free_min": 45,
+       "czk_min": 0.64
+      },
+      {
+       "max": 9999,
+       "day": 7.85,
+       "night": 7.85,
+       "label": "0,32 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 60,
+       "czk_min": 6.87
+      }
+     ],
+     "Engie Vianeo": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 15.2,
+       "night": 15.2,
+       "label": "0,62 €/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "IONITY": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 9.56,
+       "night": 9.56,
+       "label": "0,39 €/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "Atlante": [
+      {
+       "max": 9999,
+       "day": 11.03,
+       "night": 11.03,
+       "label": "0,45 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 90,
+       "czk_min": 1.23
+      }
+     ],
+     "R3": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 12.75,
+       "night": 12.75,
+       "label": "0,52 €/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "Evzen": [
+      {
+       "max": 9999,
+       "day": 11.03,
+       "night": 11.03,
+       "label": "0,45 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 90,
+       "czk_min": 1.23
+      }
+     ],
+     "IECharge": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 5.64,
+       "night": 5.64,
+       "label": "0,23 €/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "e-Totem": [
+      {
+       "max": 9999,
+       "day": 11.28,
+       "night": 11.28,
+       "label": "0,46 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 70,
+       "czk_min": 4.59
+      }
+     ],
+     "Fastned": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 11.03,
+       "night": 11.03,
+       "label": "0,45 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 90,
+       "czk_min": 1.23
+      }
+     ],
+     "DRIVECO": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 12.26,
+       "night": 12.26,
+       "label": "0,50 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 100,
+       "czk_min": 6.87
+      }
+     ],
+     "Lidl": [
+      {
+       "max": 149,
+       "day": 9.07,
+       "night": 9.07,
+       "label": "0,37 €/kWh kurzem ČNB z 16. 12."
+      },
+      {
+       "max": 9999,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      }
+     ],
+     "Easy Charge": [
+      {
+       "max": 149,
+       "day": 13.24,
+       "night": 13.24,
+       "label": "0,54 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 120,
+       "czk_min": 3.06
+      },
+      {
+       "max": 9999,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      }
+     ],
+     "Freshmile Services SAS": [
+      {
+       "max": 149,
+       "day": 8.34,
+       "night": 8.34,
+       "label": "0,34 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 60,
+       "czk_min": 2.72
+      },
+      {
+       "max": 9999,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      }
+     ],
+     "SPIE CityNetworks SAS": [
+      {
+       "max": 149,
+       "day": 14.47,
+       "night": 14.47,
+       "label": "0,59 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 60,
+       "czk_min": 4.59
+      },
+      {
+       "max": 9999,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      }
+     ],
+     "Syndicat Départemental d'Energies du Calvados": [
+      {
+       "max": 149,
+       "day": 12.51,
+       "night": 12.51,
+       "label": "0,51 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 0,
+       "czk_min": 4.59
+      },
+      {
+       "max": 9999,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      }
+     ],
+     "Shell": [
+      {
+       "max": 149,
+       "day": 14.96,
+       "night": 14.96,
+       "label": "0,61 €/kWh kurzem ČNB z 16. 12."
+      },
+      {
+       "max": 9999,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      }
+     ],
+     "e-Vadea": [
+      {
+       "max": 149,
+       "day": 14.47,
+       "night": 14.47,
+       "label": "0,59 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 75,
+       "czk_min": 9.17
+      },
+      {
+       "max": 9999,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      }
+     ],
+     "LastMileSolutions": [
+      {
+       "max": 149,
+       "day": 15.2,
+       "night": 15.2,
+       "label": "0,62 €/kWh kurzem ČNB z 16. 12., nejvyšší cena, jinde může být nižší, + za zahájení 0,26 €, v ceně není"
+      },
+      {
+       "max": 9999,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      }
+     ]
+    },
+    "IT": {
+     "Ewiva": [
+      {
+       "max": 9999,
+       "day": 17.9,
+       "night": 17.9,
+       "label": "0,73 €/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "Free To X": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 17.65,
+       "night": 17.65,
+       "label": "0,72 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 60,
+       "czk_min": 4.17
+      }
+     ],
+     "Atlante": [
+      {
+       "max": 9999,
+       "day": 13.49,
+       "night": 13.49,
+       "label": "0,55 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 90,
+       "czk_min": 1.72
+      }
+     ],
+     "iPlanet": [
+      {
+       "max": 9999,
+       "day": 13.49,
+       "night": 13.49,
+       "label": "0,55 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 90,
+       "czk_min": 1.72
+      }
+     ],
+     "Electra": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 12.51,
+       "night": 12.51,
+       "label": "0,51 €/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "IONITY": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 12.51,
+       "night": 12.51,
+       "label": "0,51 €/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "Plenitude": [
+      {
+       "max": 149,
+       "day": 15.94,
+       "night": 15.94,
+       "label": "0,65 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 120,
+       "czk_min": 4.39
+      },
+      {
+       "max": 9999,
+       "day": 15.94,
+       "night": 15.94,
+       "label": "0,65 €/kWh kurzem ČNB z 16. 12., nejvyšší cena, jinde může být nižší",
+       "free_min": 120,
+       "czk_min": 4.39
+      }
+     ],
+     "NEOGY": [
+      {
+       "max": 9999,
+       "day": 22.31,
+       "night": 22.31,
+       "label": "0,91 €/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "Electrip": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 13.49,
+       "night": 13.49,
+       "label": "0,55 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 90,
+       "czk_min": 1.72
+      }
+     ],
+     "SMATRICS": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 17.16,
+       "night": 17.16,
+       "label": "0,70 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 60,
+       "czk_min": 2.72
+      }
+     ],
+     "FastWay": [
+      {
+       "max": 9999,
+       "day": 20.11,
+       "night": 20.11,
+       "label": "0,82 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 60,
+       "czk_min": 5.62
+      }
+     ],
+     "A2A": [
+      {
+       "max": 9999,
+       "day": 16.18,
+       "night": 16.18,
+       "label": "0,66 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 120,
+       "czk_min": 4.17
+      }
+     ],
+     "Porsche Sales & Marketplace GmbH": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 26.48,
+       "night": 26.48,
+       "label": "1,08 €/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "Volvo Car": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 19.62,
+       "night": 19.62,
+       "label": "0,80 €/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "Fastned": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 13.49,
+       "night": 13.49,
+       "label": "0,55 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 90,
+       "czk_min": 1.72
+      }
+     ],
+     "Enel X": [
+      {
+       "max": 9999,
+       "day": 13.49,
+       "night": 13.49,
+       "label": "0,55 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 90,
+       "czk_min": 1.72
+      }
+     ],
+     "Duferco Energia S.p.A.": [
+      {
+       "max": 149,
+       "day": 16.92,
+       "night": 16.92,
+       "label": "0,69 €/kWh kurzem ČNB z 16. 12."
+      },
+      {
+       "max": 9999,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      }
+     ],
+     "Powy": [
+      {
+       "max": 149,
+       "day": 20.11,
+       "night": 20.11,
+       "label": "0,82 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 60,
+       "czk_min": 5.2
+      },
+      {
+       "max": 9999,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      }
+     ],
+     "VIAFAST": [
+      {
+       "max": 149,
+       "day": 18.14,
+       "night": 18.14,
+       "label": "0,74 €/kWh kurzem ČNB z 16. 12., + za zahájení 0,63 €, v ceně není",
+       "free_min": 60,
+       "czk_min": 7.92
+      },
+      {
+       "max": 9999,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      }
+     ],
+     "Edison": [
+      {
+       "max": 149,
+       "day": 20.35,
+       "night": 20.35,
+       "label": "0,83 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 60,
+       "czk_min": 5.62
+      },
+      {
+       "max": 9999,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      }
+     ],
+     "Go Electric": [
+      {
+       "max": 149,
+       "day": 19.62,
+       "night": 19.62,
+       "label": "0,80 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 60,
+       "czk_min": 4.81
+      },
+      {
+       "max": 9999,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      }
+     ],
+     "Magis Smart S.r.l": [
+      {
+       "max": 149,
+       "day": 21.33,
+       "night": 21.33,
+       "label": "0,87 €/kWh kurzem ČNB z 16. 12."
+      },
+      {
+       "max": 9999,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      }
+     ],
+     "EurolinkSystems Srl.": [
+      {
+       "max": 149,
+       "day": 21.09,
+       "night": 21.09,
+       "label": "0,86 €/kWh kurzem ČNB z 16. 12."
+      },
+      {
+       "max": 9999,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      }
+     ],
+     "T-CARICA S.R.L.": [
+      {
+       "max": 149,
+       "day": 21.09,
+       "night": 21.09,
+       "label": "0,86 €/kWh kurzem ČNB z 16. 12."
+      },
+      {
+       "max": 9999,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      }
+     ]
+    },
+    "HR": {
+     "Petrol": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 20.6,
+       "night": 20.6,
+       "label": "0,84 €/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "Qelo": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 20.6,
+       "night": 20.6,
+       "label": "0,84 €/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "IONITY": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 11.03,
+       "night": 11.03,
+       "label": "0,45 €/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "Eleport": [
+      {
+       "max": 9999,
+       "day": 12.01,
+       "night": 12.01,
+       "label": "0,49 €/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "Electrip": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 12.51,
+       "night": 12.51,
+       "label": "0,51 €/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "GreenWay": [
+      {
+       "max": 9999,
+       "day": 13.98,
+       "night": 13.98,
+       "label": "0,57 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 60,
+       "czk_min": 2.28
+      }
+     ],
+     "Porsche Croatia d.o.o.": [
+      {
+       "max": 9999,
+       "day": 24.77,
+       "night": 24.77,
+       "label": "1,01 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 0,
+       "czk_min": 0.22
+      }
+     ],
+     "ENNA CHARGE": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 17.9,
+       "night": 17.9,
+       "label": "0,73 €/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "E.ON": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 18.14,
+       "night": 18.14,
+       "label": "0,74 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 60,
+       "czk_min": 0.42
+      }
+     ],
+     "Hrvatski Telekom d.d.": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 16.92,
+       "night": 16.92,
+       "label": "0,69 €/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "HEP ELEN": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 12.51,
+       "night": 12.51,
+       "label": "0,51 €/kWh kurzem ČNB z 16. 12."
+      }
+     ],
+     "Tifon HR CPO": [
+      {
+       "max": 149,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      },
+      {
+       "max": 9999,
+       "day": 19.13,
+       "night": 19.13,
+       "label": "0,78 €/kWh kurzem ČNB z 16. 12.",
+       "free_min": 30,
+       "czk_min": 0.22
+      }
+     ],
+     "Kaufland": [
+      {
+       "max": 149,
+       "day": 10.3,
+       "night": 10.3,
+       "label": "0,42 €/kWh kurzem ČNB z 16. 12."
+      },
+      {
+       "max": 9999,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      }
+     ],
+     "ACCIONA Recarga Croatia": [
+      {
+       "max": 149,
+       "day": 11.52,
+       "night": 11.52,
+       "label": "0,47 €/kWh kurzem ČNB z 16. 12."
+      },
+      {
+       "max": 9999,
+       "day": null,
+       "night": null,
+       "label": "cena podle aplikace Mercedes"
+      }
+     ]
+    }
+   }
   },
   {
    "id": "x-ejoin",
@@ -1905,7 +9473,243 @@
     }
    },
    "note": "poplatek za stání po 40 min"
+  },
+  {
+   "id": "x-enbw-l",
+   "group": "V cizině",
+   "name": "EnBW Ladetarif L",
+   "fee": 294,
+   "checked": "2026-12-16",
+   "plan": true,
+   "intl": {
+    "DE": {
+     "EnBW": [
+      {
+       "max": 9999,
+       "day": 9.07,
+       "night": 9.07,
+       "label": "0,37 €/kWh kurzem ČNB z 16. 12."
+      }
+     ]
+    }
+   },
+   "note": "aplikace EnBW mobility+, měsíčně, poplatek za stání po 4 h"
+  },
+  {
+   "id": "x-aral-extra",
+   "group": "V cizině",
+   "name": "Aral pulse Extra",
+   "fee": 73,
+   "checked": "2026-12-16",
+   "plan": true,
+   "intl": {
+    "DE": {
+     "Aral pulse": [
+      {
+       "max": 9999,
+       "day": 13.24,
+       "night": 13.24,
+       "label": "0,54 €/kWh kurzem ČNB z 16. 12."
+      }
+     ]
+    }
+   },
+   "note": "cena podle ADAC z 15. 12. 2026"
+  },
+  {
+   "id": "x-greenway-plus",
+   "group": "V cizině",
+   "name": "GreenWay Energia Plus",
+   "fee": 164,
+   "checked": "2026-12-16",
+   "plan": true,
+   "intl": {
+    "PL": {
+     "GreenWay": [
+      {
+       "max": 9999,
+       "day": 13.16,
+       "night": 13.16,
+       "label": "2,40 zł/kWh kurzem ČNB z 16. 12."
+      }
+     ]
+    }
+   },
+   "note": "do 10. 1. 2027 v akci za 2,04 zł, poplatek za stání po 60 min"
+  },
+  {
+   "id": "x-engie-max",
+   "group": "V cizině",
+   "name": "Engie Vianeo Max",
+   "fee": 245,
+   "checked": "2026-12-16",
+   "plan": true,
+   "intl": {
+    "FR": {
+     "Engie Vianeo": [
+      {
+       "max": 9999,
+       "day": 8.09,
+       "night": 8.09,
+       "label": "0,33 €/kWh kurzem ČNB z 16. 12."
+      }
+     ]
+    }
+   },
+   "note": "aplikace Engie Vianeo"
+  },
+  {
+   "id": "x-electra-smart",
+   "group": "V cizině",
+   "name": "Electra Smart",
+   "fee": 122,
+   "checked": "2026-12-16",
+   "plan": true,
+   "intl": {
+    "FR": {
+     "Electra": [
+      {
+       "max": 9999,
+       "day": 10.79,
+       "night": 10.79,
+       "label": "0,44 €/kWh kurzem ČNB z 16. 12., nejvyšší cena, jinde může být nižší"
+      }
+     ]
+    }
+   },
+   "note": "sleva 0,20 € z ceny, která se mění podle vytížení"
+  },
+  {
+   "id": "x-smatrics-plus",
+   "group": "V cizině",
+   "name": "SMATRICS s paušálem",
+   "fee": 218,
+   "checked": "2026-12-16",
+   "plan": true,
+   "intl": {
+    "AT": {
+     "SMATRICS": [
+      {
+       "max": 9999,
+       "day": 13.49,
+       "night": 13.49,
+       "label": "0,55 €/kWh kurzem ČNB z 16. 12."
+      }
+     ]
+    }
+   },
+   "note": "jednorázově 19,90 € za kartu, poplatek za stání po 60 min"
+  },
+  {
+   "id": "x-omv-at",
+   "group": "V cizině",
+   "name": "OMV eMotion Rakousko",
+   "fee": 0,
+   "checked": "2026-12-16",
+   "intl": {
+    "AT": {
+     "OMV": [
+      {
+       "max": 9999,
+       "day": 15.94,
+       "night": 15.94,
+       "label": "0,65 €/kWh kurzem ČNB z 16. 12."
+      }
+     ]
+    }
+   },
+   "note": "aplikace OMV, poplatek za stání po 120 min"
+  },
+  {
+   "id": "x-petrol-hr",
+   "group": "V cizině",
+   "name": "Petrol Chorvatsko",
+   "fee": 0,
+   "checked": "2026-12-16",
+   "intl": {
+    "HR": {
+     "Petrol": [
+      {
+       "max": 9999,
+       "day": 16.18,
+       "night": 16.18,
+       "label": "0,66 €/kWh kurzem ČNB z 16. 12."
+      }
+     ]
+    }
+   },
+   "note": "aplikace Petrol, 0,15 € za minutu po 40 min"
+  },
+  {
+   "id": "x-eleport",
+   "group": "V cizině",
+   "name": "Eleport",
+   "fee": 0,
+   "checked": "2026-12-16",
+   "intl": {
+    "HR": {
+     "Eleport": [
+      {
+       "max": 9999,
+       "day": 13.0,
+       "night": 13.0,
+       "label": "0,53 €/kWh kurzem ČNB z 16. 12."
+      }
+     ]
+    },
+    "SI": {
+     "Eleport": [
+      {
+       "max": 9999,
+       "day": 13.0,
+       "night": 13.0,
+       "label": "0,53 €/kWh kurzem ČNB z 16. 12."
+      }
+     ]
+    }
+   },
+   "note": "aplikace Eleport"
+  },
+  {
+   "id": "x-freetox",
+   "group": "V cizině",
+   "name": "Free To X platební kartou",
+   "fee": 0,
+   "checked": "2026-12-16",
+   "intl": {
+    "IT": {
+     "Free To X": [
+      {
+       "max": 9999,
+       "day": 19.37,
+       "night": 19.37,
+       "label": "0,79 €/kWh kurzem ČNB z 16. 12."
+      }
+     ]
+    }
+   },
+   "note": "platíš kartou u stojanu"
+  },
+  {
+   "id": "x-ewiva",
+   "group": "V cizině",
+   "name": "Ewiva přes Enel On Your Way",
+   "fee": 0,
+   "checked": "2026-12-16",
+   "intl": {
+    "IT": {
+     "Ewiva": [
+      {
+       "max": 9999,
+       "day": 20.11,
+       "night": 20.11,
+       "label": "0,82 €/kWh kurzem ČNB z 16. 12."
+      }
+     ]
+    }
+   },
+   "note": "aplikace Enel On Your Way"
   }
  ],
- "source": "WattBox srovnání karet (11. 11. 2026), Lidl ověřený u Lidlu 16. 12. 2026, E.ON ceník od 1. 4. 2026, PRE roaming od 1. 7. 2026, shell.cz; poplatky za minuty: E.ON ceník od 18. 6. 2026, ČEZ ceník od 1. 11. 2026, PRE POINT ceník od 1. 12. 2025 a PRE roaming od 1. 7. 2026 (ověřeno 16. 11. 2026); cizina: WattBox, Karty v cizině (ceníky ověřené 27. 10. až 15. 12. 2026, opsáno 16. 12. 2026)"
+ "source": "WattBox srovnání karet (11. 11. 2026), Lidl ověřený u Lidlu 16. 12. 2026, E.ON ceník od 1. 4. 2026, PRE roaming od 1. 7. 2026, shell.cz; poplatky za minuty: E.ON ceník od 18. 6. 2026, ČEZ ceník od 1. 11. 2026, PRE POINT ceník od 1. 12. 2025 a PRE roaming od 1. 7. 2026 (ověřeno 16. 11. 2026); MB.CHARGE veřejná mapa a ceník Mercedesu; cizina: WattBox, Karty v cizině (ceníky ověřené 27. 10. až 15. 12. 2026, opsáno 16. 12. 2026), tarify místních sítí u nich 16. 12. 2026"
 }

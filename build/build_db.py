@@ -57,11 +57,12 @@ _NEWEST_BASE = None        # newest timestamp_osm_base seen in this run (17. 11.
 # big countries are downloaded in tiles of their bounding box (D26: Germany as a whole was refused on 16. 11. 2026)
 # France: the European part with Corsica; every tile must contain land with a station (an empty answer counts as an error)
 TILES = {"DE": ((47.27, 5.86, 55.06, 15.05), 3, 3),  # (south, west, north, east), rows, columns
-         "FR": ((41.3, -5.2, 51.1, 9.6), 3, 4)}
+         "FR": ((41.3, -5.2, 51.1, 9.6), 3, 4),
+         "IT": ((35.4, 6.6, 47.1, 18.6), 3, 2)}
 OVERPASS_DEADLINE = None     # time.monotonic() when the budget is up, set in main()
 OSM_SOURCES = {}             # file name -> {"fresh": bool, "date": "YYYY-MM-DD"} (R35, D24)
 UA = "elektroauta-chargers-db/0.1 (personal, non-commercial)"
-COUNTRIES = ["CZ", "SK", "PL", "AT", "DE", "HU", "SI", "NL", "FR"]  # trips abroad (OSM + OCM; E.ON map only CZ/SK; D35)
+COUNTRIES = ["CZ", "SK", "PL", "AT", "DE", "HU", "SI", "NL", "FR", "IT", "HR"]  # trips abroad (OSM + OCM; E.ON map only CZ/SK; D35, D40)
 
 
 def q_amenity(cc, amenity, bbox=None):
@@ -590,6 +591,71 @@ def merge_import(stations, rows, same_op_m=120, any_m=35):
     return updated, added
 
 
+def merge_register(stations, rows, same_op_m=250, any_m=60):
+    """An official register (registers.py, D40) knows power and number of points: on a match it sets them, else adds the
+    station. Match = a DC station of the same network (foreign.network, so "ARAL Pulse" = "BP Europa SE") within same_op_m,
+    or a station without any operator within any_m. The closest pairs go first: two sides of a motorway are often only
+    100-250 m apart and must not swap (R18). A matched station keeps its position."""
+    import foreign
+    net = lambda s: foreign.network(s.get("cc"), s.get("operator"), s.get("name")) or s.get("operator")  # noqa: E731
+    grid, pairs = Grid(stations), []
+    for i, r in enumerate(rows):
+        for d, it in grid.near(r["lat"], r["lon"], same_op_m):
+            if (it["has_dc"] and it.get("operator") and net(it) == net(r)) or (not it.get("operator") and d <= any_m):
+                pairs.append((bool(not it.get("operator")), d, i, it))
+    hit, taken = {}, set()
+    for _, _, i, it in sorted(pairs, key=lambda p: p[:3]):
+        if i not in hit and id(it) not in taken:
+            hit[i] = it
+            taken.add(id(it))
+    for i, r in enumerate(rows):
+        it = hit.get(i)
+        if it is None:
+            stations.append(dict(r))
+            continue
+        it.update({"dc_kw": r["dc_kw"], "has_dc": 1, "ccs_count": r["ccs_count"], "check_date": r.get("check_date") or it.get("check_date"),
+                   "source": f"{it.get('source')}+{r['source']}"})
+        for k in ("operator", "operator_raw", "name", "address", "city"):
+            it[k] = it.get(k) or r.get(k)
+    return len(hit), len(rows) - len(hit)
+
+
+def read_registers(importers):
+    """{name: stations} of all registers; one that fails or gives too few gives its stations from the last run (R57)."""
+    import registers
+    out = {}
+    for name, fn in (("bnetza", registers.bnetza), ("irve", registers.irve), ("eipa", registers.eipa)):
+        last = last_register(name)
+        try:
+            rows = fn(canon_operator)
+            registers.check_size(name, rows, len(last))
+            importers[name] = {"ok": True, "rows": len(rows)}
+        except Exception as e:  # one broken register must not stop the weekly build
+            rows = last
+            importers[name] = {"ok": False, "error": str(e)[:200], "rows_from_last_run": len(rows)}
+            print(f"register {name} failed: {e}; {len(rows)} stations from the last run")
+        out[name] = rows
+    return out
+
+
+def last_register(name, path=os.path.join(HERE, "..", "app", "data", "stations.json")):
+    """Stations of a register from the data the app has now: used when the register can't be read in this run (R57)."""
+    try:
+        with open(path, encoding="utf-8") as f:
+            d = json.load(f)
+    except (OSError, ValueError):
+        return []
+    out = []
+    for row in d["rows"]:
+        s = dict(zip(d["cols"], row))
+        if name in (s.get("src") or "").split("+"):
+            out.append({"id": f"{name}:{s['lat']},{s['lon']}", "osm_id": None, "ocm_id": None, "name": s["name"], "operator": s["op"],
+                        "operator_raw": s["op"], "lat": s["lat"], "lon": s["lon"], "address": s.get("place"), "city": None, "has_dc": 1,
+                        "dc_kw": s["kw"], "ccs_count": s["ccs"], "chademo_count": 0, "ac_kw": None, "capacity": s["ccs"],
+                        "opening_hours": None, "evse_ref": None, "fee": None, "check_date": None, "source": name, "cc": s["cc"]})
+    return out
+
+
 def apply_overrides(stations, path):
     """doplnky.csv = stations verified by hand (photos, Google Maps, real sessions).
     Same operator within match_radius_m -> update power/CCS; otherwise add a new row."""
@@ -678,6 +744,9 @@ def main():
 
     global OVERPASS_DEADLINE
     OVERPASS_DEADLINE = time.monotonic() + OVERPASS_BUDGET_S
+    importers = {}
+    # before the maps and within their time limit, so that a slow register can't run into the job limit (R57)
+    register_rows = {} if a.no_import else read_registers(importers)
     stations, fuel_elements, osm_base = [], [], None
     amenity = {"charging": "charging_station", "fuel": "fuel"}
     jobs, parts = {}, {}
@@ -709,9 +778,11 @@ def main():
                                   capture_output=True, text=True).stdout.strip()
 
     pumps = parse_fuel(fuel["elements"])
-    importers = {}
     if not a.no_import:
         import operators
+        for name, rows in register_rows.items():
+            upd, add = merge_register(stations, rows)
+            importers[name].update({"updated": upd, "added": add})
         cz_points = Grid([{"lat": s["lat"], "lon": s["lon"]} for s in stations if s["source"].startswith("osm")] + pumps,
                          cell=0.2)
         near_cz = lambda lat, lon: bool(cz_points.near(lat, lon, 15000))  # noqa: E731
@@ -749,7 +820,8 @@ def main():
             "added_from_ocm": ocm_added, "manual_fixed": n_fixed, "manual_added": n_added_manual,
             "fuel_stations": len(pumps), "importers": json.dumps(importers, ensure_ascii=False),
             "license": "OSM data © OpenStreetMap contributors (ODbL); OCM data CC BY 4.0; "
-                       "E.ON Drive map (roaming stations); supercharge.info"}
+                       "E.ON Drive map (roaming stations); supercharge.info; Ladesäulenregister © Bundesnetzagentur (CC BY 4.0); "
+                       "IRVE transport.data.gouv.fr (Licence Ouverte); EIPA © Urząd Dozoru Technicznego"}
     con.execute("CREATE TABLE meta (key TEXT, value TEXT)")
     con.executemany("INSERT INTO meta VALUES (?,?)", [(k, str(v)) for k, v in meta.items()])
     con.commit()

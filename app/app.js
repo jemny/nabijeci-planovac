@@ -13,7 +13,7 @@
   const MAX_TARGET = 90;         // don't plan charging above this in one stop
   const SOFT_MIN = 10;           // also show stops up to 10 min outside the window (marked)
   const FAV_DETOUR_KM = 3;       // a favourite pump this far off the route is still offered (never picked) next to a stop
-  const APP_VERSION = '2026-12-16a';
+  const APP_VERSION = '2026-12-17a';
   const PREFS_KEY = 'np.prefs.v1';
   const DEFAULT_FAVS = ['MOL', 'ORLEN'];
   const GENERIC_BRANDS = new Set(['pumpa', 'Pumpa', 'Innogy', 'CNG zemní plyn']);
@@ -198,16 +198,19 @@
         // R53: the network's own price in this country (its card or app), CZK by the ČNB rate from the data
         const intl = card.intl && card.intl[st.cc] && card.intl[st.cc][op];
         if (intl) { tiers = intl; how = 'ceník v zahraničí'; }
+        else if (card.roam_cc && card.roam_cc[st.cc] && card.roam_cc[st.cc][op]) { tiers = card.roam_cc[st.cc][op]; how = 'roaming v zahraničí'; }   // R54
         else if (card.abroad && card.abroad[op]) { tiers = card.abroad[op]; how = 'roaming v zahraničí'; }
         else if ((card.own && card.own[op]) || 'anywhere' in card) {
           opts.push({ czk: null, card: card.name, label: 'cena v zahraničí podle aplikace', how: 'zahraničí' }); continue;
         } else continue;
       } else if (card.own && card.own[op]) tiers = card.own[op];
       else if (card.roam && card.roam[op]) { tiers = card.roam[op]; how = 'roaming'; }
+      else if (card.roam_cc && card.roam_cc.CZ && card.roam_cc.CZ[op]) { tiers = card.roam_cc.CZ[op]; how = 'roaming'; }
       else if ('anywhere' in card) { tiers = card.anywhere; how = 'roaming'; } else continue;
       if (!tiers) { opts.push({ czk: null, card: card.name, label: card.note || 'cena v aplikaci', how }); continue; }
       const t = kw ? (tiers.find((x) => kw <= x.max) || tiers[tiers.length - 1]) : tiers[tiers.length - 1];
       // R44: a fee for the time on the stand over the free minutes, where the price list has one
+      if (t.day == null) { opts.push({ czk: null, card: card.name, label: t.label || 'cena v aplikaci', how }); continue; }   // R56: not known for this power
       const fee = t.free_min != null && t.czk_min != null ? { free: t.free_min, czk: night && t.czk_min_night != null ? t.czk_min_night : t.czk_min } : null;
       opts.push({ czk: night ? t.night : t.day, card: card.name, label: t.label, how, unknownKw: !kw && tiers.length > 1,
         dayNight: t.day !== t.night, fee });
@@ -217,8 +220,8 @@
     return { ...opts[0], night, others: opts.slice(1) };
   }
 
-  const CC_IN = { SK: 'na Slovensku', PL: 'v Polsku', AT: 'v Rakousku', DE: 'v Německu', HU: 'v Maďarsku', SI: 've Slovinsku', NL: 'v Nizozemsku', FR: 've Francii' };
-  const CC_NAMES = { SK: 'Slovensko', PL: 'Polsko', AT: 'Rakousko', DE: 'Německo', HU: 'Maďarsko', SI: 'Slovinsko', NL: 'Nizozemsko', FR: 'Francie' };
+  const CC_IN = { SK: 'na Slovensku', PL: 'v Polsku', AT: 'v Rakousku', DE: 'v Německu', HU: 'v Maďarsku', SI: 've Slovinsku', NL: 'v Nizozemsku', FR: 've Francii', IT: 'v Itálii', HR: 'v Chorvatsku' };
+  const CC_NAMES = { SK: 'Slovensko', PL: 'Polsko', AT: 'Rakousko', DE: 'Německo', HU: 'Maďarsko', SI: 'Slovinsko', NL: 'Nizozemsko', FR: 'Francie', IT: 'Itálie', HR: 'Chorvatsko' };
   function renderCards() {
     const box = $('cards'); box.textContent = '';
     const groups = {};
@@ -228,7 +231,7 @@
         list.map((c) => {
           const id = `card-${c.id}`;
           const fee = c.fee ? `${fmt(c.fee)} Kč/měs` : 'bez paušálu';
-          const net = [c.own ? Object.keys(c.own).join(', ') : '', ...Object.entries(c.intl || {}).map(([cc, n]) => `${CC_NAMES[cc] || cc}: ${Object.keys(n).join(', ')}`)].filter(Boolean).join(' · ');
+          const net = [c.own ? Object.keys(c.own).join(', ') : '', c.roam_cc ? `cena známá: ${Object.keys(c.roam_cc).map((cc) => (cc === 'CZ' ? 'Česko' : CC_NAMES[cc] || cc)).join(', ')}` : '', ...Object.entries(c.intl || {}).map(([cc, n]) => `${CC_NAMES[cc] || cc}: ${Object.keys(n).join(', ')}`)].filter(Boolean).join(' · ');
           const extra = [fee, c.roam ? `+ roaming ${Object.keys(c.roam).length} sítí` : null, 'anywhere' in c ? 'roaming téměř všude' : null,
             c.note].filter(Boolean).join(' · ');
           return el('label', { class: 'check inline card-opt', for: id },
@@ -613,11 +616,30 @@
     return 2 * R * Math.asin(Math.sqrt(x));
   }
   // nearest point on the route: {dist m, t s, d m} (equirectangular, fine for a few km)
+  const routeBlocks = new WeakMap();
+  function blocksOf(rt) {
+    let out = routeBlocks.get(rt);
+    if (out) return out;
+    out = [];
+    const L = rt.line, N = 100;
+    for (let from = 0; from < L.length - 1; from += N) {
+      const to = Math.min(L.length - 1, from + N), b = { from, to, s: Infinity, n: -Infinity, w: Infinity, e: -Infinity };
+      for (let i = from; i <= to; i++) { b.s = Math.min(b.s, L[i].lat); b.n = Math.max(b.n, L[i].lat); b.w = Math.min(b.w, L[i].lon); b.e = Math.max(b.e, L[i].lon); }
+      out.push(b);
+    }
+    routeBlocks.set(rt, out);
+    return out;
+  }
   function nearestOnRoute(rt, p) {
     const kx = 111320 * Math.cos(p.lat * Math.PI / 180), ky = 110540;
     let best = { dist: Infinity, t: 0, d: 0 };
-    const L = rt.line;
-    for (let i = 0; i < L.length - 1; i++) {
+    const L = rt.line, blocks = blocksOf(rt);
+    // blocks of the route that can't hold the nearest point are skipped; the result is the same as without it
+    const low = blocks.map((b) => Math.hypot(Math.max(0, b.w - p.lon, p.lon - b.e) * kx, Math.max(0, b.s - p.lat, p.lat - b.n) * ky));
+    const first = blocks[low.indexOf(Math.min(...low))];
+    let cap = Infinity;
+    if (first) for (let i = first.from; i <= first.to; i++) cap = Math.min(cap, Math.hypot((L[i].lon - p.lon) * kx, (L[i].lat - p.lat) * ky));
+    for (let bi = 0; bi < blocks.length; bi++) if (low[bi] <= cap + 1) for (let i = blocks[bi].from; i < blocks[bi].to; i++) {
       const ax = (L[i].lon - p.lon) * kx, ay = (L[i].lat - p.lat) * ky;
       const bx = (L[i + 1].lon - p.lon) * kx, by = (L[i + 1].lat - p.lat) * ky;
       if (Math.min(Math.abs(ax), Math.abs(bx)) > best.dist && (ax * bx > 0)) continue;
@@ -633,6 +655,33 @@
       }
     }
     return best;
+  }
+
+  /* Long trips abroad have thousands of stations in their bounding box and the card comparison (R54) goes through them for
+     every card. Cells along the route rule out the far ones without measuring (the neighbours of a cell reach at least
+     15.4 km up to 57° N, more than WIDE_KM); what was measured is kept for this route. The result is the same as without both. */
+  const CELL_LAT = 0.14, CELL_LON = 0.26;
+  const cellOf = (lat, lon) => `${Math.floor(lat / CELL_LAT)},${Math.floor(lon / CELL_LON)}`;
+  const routeMemo = new WeakMap();
+  function memoOf(rt) {
+    let m = routeMemo.get(rt);
+    if (m) return m;
+    const base = new Set(), cells = new Set(), L = rt.line;
+    for (let i = 0; i < L.length; i++) {
+      const a = L[i], b = L[i + 1] || a;
+      const n = Math.max(1, Math.ceil(Math.max(Math.abs(b.lat - a.lat) / CELL_LAT, Math.abs(b.lon - a.lon) / CELL_LON) * 4));
+      for (let k = 0; k <= n; k++) base.add(cellOf(a.lat + (b.lat - a.lat) * k / n, a.lon + (b.lon - a.lon) * k / n));
+    }
+    for (const c of base) { const [y, x] = c.split(',').map(Number); for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) cells.add(`${y + dy},${x + dx}`); }
+    m = { cells, near: new Map() };
+    routeMemo.set(rt, m);
+    return m;
+  }
+  function stationOnRoute(rt, s) {
+    const m = memoOf(rt);
+    let n = m.near.get(s);
+    if (!n) m.near.set(s, n = nearestOnRoute(rt, s));
+    return n;
   }
 
   // ------------------------------------------------------------------ search → plan
@@ -667,7 +716,7 @@
     const isFixed = !!(fixed && fixed.length);
     const plan = isFixed ? planFromStops(rt, cands, o, fixed) : makePlan(rt, cands, o, overrides);
     lastRun = { raw, rt, pts, o, cands, plan, fixed: isFixed, overrides: isFixed ? [] : overrides,
-      excluded: { hidden: cands.hiddenNear || 0, wrongSide: cands.filter((c) => !sideOk(c, 'A')).length } };
+      excluded: { hidden: cands.hiddenNear || 0, tesla: cands.teslaNear || 0, wrongSide: cands.filter((c) => !sideOk(c, 'A')).length } };
     if (curTrip && !(fixed && fixed.length)) { curTrip.stops = tripStops(plan); if (curTrip.saved) persistTrip(true); }
     lastRun.wx = { state: 'loading' };
     render();
@@ -740,20 +789,32 @@
   });
 
   const WIDE_KM = 15;
+  const TESLA_MIN_KW = 500;
+  const candOf = (rt, s) => { const n = nearestOnRoute(rt, s), km = 2 * n.dist / 1000; return { s, n, detourMin: km / 40 * 60, detourKm: km }; };
+  // R55: a Tesla that is already in a saved trip or picked by the user stays, although candidates() leaves it out
+  function savedTesla(rt, f) {
+    const s = STATIONS.filter((x) => x.op === 'Tesla' && Math.abs(x.lat - f.lat) < 0.003).map((x) => ({ x, d: hav(x, f) }))
+      .filter((y) => y.d < (f.op === 'Tesla' ? 150 : 30)).sort((a, b) => a.d - b.d)[0];
+    return s ? candOf(rt, s.x) : null;
+  }
   function candidates(rt, o) {
     const lats = rt.line.map((p) => p.lat), lons = rt.line.map((p) => p.lon);
     const pad = WIDE_KM / 100 + 0.02;
     const box = [Math.min(...lats) - pad, Math.max(...lats) + pad, Math.min(...lons) - pad * 1.5, Math.max(...lons) + pad * 1.5];
+    const { cells } = memoOf(rt);
     const out = [], hidden = hiddenList(), hiddenHit = new Set();
+    let tesla = 0;
     for (const s of STATIONS) {
-      if (s.lat < box[0] || s.lat > box[1] || s.lon < box[2] || s.lon > box[3]) continue;
+      if (s.lat < box[0] || s.lat > box[1] || s.lon < box[2] || s.lon > box[3] || !cells.has(cellOf(s.lat, s.lon))) continue;
       const h = hidden.length ? hidden.find((x) => Math.abs(x.lat - s.lat) < 0.003 && hav(x, s) < 150) : null;
-      if (h) { if (!hiddenHit.has(h.k) && nearestOnRoute(rt, s).dist <= WIDE_KM * 1000) hiddenHit.add(h.k); continue; }
+      if (h) { if (!hiddenHit.has(h.k) && stationOnRoute(rt, s).dist <= WIDE_KM * 1000) hiddenHit.add(h.k); continue; }
       if (o.atPump && !s.fuel) continue;
+      // R55 (D39 = A): Tesla stands up to 250 kW give at most 500 V, this car needs 800 V
+      if (s.op === 'Tesla' && !(s.kw >= TESLA_MIN_KW)) { if (stationOnRoute(rt, s).dist <= o.detourKm * 1000) tesla += 1; continue; }
       if (o.onlyFav && !favs.has(s.fuel)) continue;
       if (o.myCards && !price(s, o.depart)) continue;
       if (s.kw == null ? !o.unknownKw : s.kw < o.minKw) continue;
-      const n = nearestOnRoute(rt, s);
+      const n = stationOnRoute(rt, s);
       if (n.dist > WIDE_KM * 1000) continue;
       out.push({ s, n, detourMin: (2 * n.dist / 1000) / 40 * 60, detourKm: 2 * n.dist / 1000 });
     }
@@ -761,7 +822,7 @@
     out.sort((a, b) => (b.s.kw || 0) - (a.s.kw || 0));
     const kept = [];
     for (const c of out) if (!kept.some((k) => k.s.op === c.s.op && hav(k.s, c.s) < 150)) kept.push(c);
-    kept.hiddenNear = hiddenHit.size;
+    kept.hiddenNear = hiddenHit.size; kept.teslaNear = tesla;
     return kept;
   }
 
@@ -846,7 +907,8 @@
       const tol = ov && ov.tol != null ? ov.tol : o.tol;
       const lo = center - tol, hi = center + tol;
       if (ov && ov.key) {                                         // the user picked this station for this window
-        const c = cands.find((x) => stationKey(x.s) === ov.key);
+        const [lat, lon] = ov.key.split(',').map(Number);
+        const c = cands.find((x) => stationKey(x.s) === ov.key) || savedTesla(rt, { lat, lon });
         if (c) {
           stops.push({ leg, win, c, alts: [], note: ov.note || null, lo, hi, pickWhy: ov.why || null });
           prev = measure(c, leg, rt, o);
@@ -1086,7 +1148,7 @@
       if (st.done || !(st.kwh > 0) || st.cost != null) continue;
       const abroad = st.c.s.cc && st.c.s.cc !== 'CZ';
       // D36: the network's own price list in that country first (R53), also when its card is not selected
-      const list = abroad ? price(st.c.s, st.at, new Set(CARDS.cards.filter((c) => c.intl && !c.own).map((c) => c.id))) : null;
+      const list = abroad ? price(st.c.s, st.at, new Set(CARDS.cards.filter((c) => c.intl && !c.own && !c.plan).map((c) => c.id))) : null;
       const cz = abroad && !list ? price({ ...st.c.s, cc: 'CZ' }, st.at) : null;
       const unit = list ? list.czk : cz && cz.czk != null ? cz.czk : maxUnit;
       if (unit == null) continue;
@@ -1171,6 +1233,7 @@
           return n ? `${n} ${n === 1 ? 'skrytou stanici' : n < 5 ? 'skryté stanice' : 'skrytých stanic'} u trasy appka nenabízí (☰ → Skryté stanice). ` : ''; })() +
         (() => { const n = (lastRun.excluded || {}).wrongSide || 0;
           return n ? `${n} ${n === 1 ? 'odpočívadlo' : n < 5 ? 'odpočívadla' : 'odpočívadel'} v protisměru appka na cestě tam vynechala. ` : ''; })() +
+        ((lastRun.excluded || {}).tesla ? 'Tesly u trasy jsem vynechal, mají jen 500 V. ' : '') +
         (plan.retLate ? `Zpátky v ${clock(o.retDepart)} nestihneš, do cíle dojedeš až v ${clock(plan.arriveDest)}. Počítám s odjezdem ${clock(plan.retDepart)}. ` : '') +
         (() => {   // R48: only the countries this trip goes through (stations by the route, stops)
           const on = new Set([...(lastRun.cands || []).filter((c) => c.n && c.n.dist <= 2000).map((c) => c.s.cc || 'CZ'),
@@ -1352,6 +1415,7 @@
     if (o.roundTrip) ol.append(tlRow(clock(plan.arriveHome), 'home', tlText(`Domů · ${shortName(pts[0].label, 'Start')}`, `${fmt(plan.socEnd)} %`)));
     box.append(ol, planExport());
     if (curTrip) box.append(finishCard(o, plan));
+    if (canCompareCards(curTrip)) box.append(cardsCard());
     box.append(compareCard(o, plan));
     fitBarLabels(); watchBars();
   }
@@ -1826,7 +1890,7 @@
   // rebuild a saved plan: same stations, recomputed battery/time/price; alternatives come from a fresh search
   function planFromStops(rt, cands, o, fixed) {
     const stops = fixed.map((f) => {
-      let c = cands.find((x) => Math.abs(x.s.lat - f.lat) < 0.003 && hav(x.s, f) < 150);
+      let c = (!f.op || f.op === 'Tesla' ? savedTesla(rt, f) : null) || cands.find((x) => Math.abs(x.s.lat - f.lat) < 0.003 && hav(x.s, f) < 150);
       if (!c) {
         const s = { lat: f.lat, lon: f.lon, op: f.op || null, name: f.name || 'Stanice', kw: f.kw || null, fuel: f.fuel || null,
           place: f.place || null, cc: f.cc || 'CZ', ccs: f.ccs || null, fd: f.fd || null };
@@ -2163,6 +2227,93 @@
     const cars = c.cars.map((car) => { const litres = km * car.l / 100; return { ...car, litres, czk: litres * (car.fuel === 'diesel' ? c.diesel : c.petrol) }; });
     return { fin, km, soc0, socEnd, where, kwhBat, kwhSocket, charges, estimated, unknown, histCzk: h.czk, pubCzk, homeCzk, ev, allHome, evTotal: driveMin + evStops, iceTotal: driveMin + iceStops, wait: evStops - iceStops, cars, c };
   }
+  // ---- R54 (D37 = A): which card to get for this trip. The trip is planned again for "your cards + one more",
+  // because another card makes other stops worth it. Nothing is ordered or switched on.
+  const CARDS_SHOWN = 4, PLACES_TOL = 1.05, PLACES_MORE = 2;
+  const canCompareCards = (t) => !(hasActuals(t) || (t && t.status === 'done'));
+  // runs fn with other cards selected; price() reads selCards, so it is always put back
+  function withCards(ids, fn) { const keep = selCards; selCards = ids; try { return fn(); } finally { selCards = keep; } }
+  const knownPlaces = (near, date, ids) => near.filter((c) => { const p = price(c.s, date, ids); return p && p.czk != null; }).length;
+  // the cards worth trying: not selected, with a known price at a station by the route that beats yours
+  function cardsToTry(near, o) {
+    const own = new Map(near.map((c) => [c, price(c.s, o.depart)]));
+    return CARDS.cards.filter((card) => !selCards.has(card.id) && near.some((c) => {
+      const p = price(c.s, o.depart, new Set([card.id])), q = own.get(c);
+      return p && p.czk != null && (!q || q.czk == null || p.czk < q.czk);
+    }));
+  }
+  function cardResult(card, o, plan, near) {
+    const r = comparison(o, plan), ids = card ? new Set([card.id]) : selCards, fee = card ? card.fee || 0 : 0;
+    return { id: card ? card.id : 'mine', mine: !card, name: card ? card.name : 'Tvoje karty', fee, ev: r.ev, total: r.ev + fee, plan,
+      estimated: r.estimated, unknown: r.unknown.length > 0, short: !!plan.short, places: knownPlaces(near, o.depart, ids) };
+  }
+  function* cardRuns() {
+    const { rt, o, overrides } = lastRun;
+    // a saved trip keeps its stops, but here every card, yours too, gets the best ones: the saving is then the card's only
+    const plan = lastRun.fixed ? makePlan(rt, candidates(rt, o), o, []) : lastRun.plan;
+    const near = candidates(rt, { ...o, myCards: false }).filter((c) => c.n.dist <= o.detourKm * 1000);
+    yield cardResult(null, o, plan, near);
+    for (const card of cardsToTry(near, o)) {
+      yield withCards(new Set([...selCards, card.id]), () => {
+        const p = makePlan(rt, candidates(rt, o), o, overrides || []);
+        return cardResult(card, o, p, near);
+      });
+    }
+  }
+  const compareCards = () => [...cardRuns()];
+  /* The cheapest trip wins. A card up to 5 % dearer with at least twice as many stations by the route is preferred (D37).
+     Your cards win a tie, unless their price is only an estimate by a card you don't have. */
+  function bestCard(list) {
+    const mine = list.find((x) => x.mine);
+    const ok = list.filter((x) => !x.unknown && (!x.short || mine.short)).sort((a, b) => a.total - b.total || a.fee - b.fee);
+    const extra = ok.filter((x) => !x.mine), top = extra[0];
+    if (!top) return mine;
+    const saves = mine.unknown || top.total < mine.total - 1 || (mine.estimated && !top.estimated && top.total <= mine.total + 1);
+    if (!saves) return mine;
+    return extra.filter((x) => x !== top && x.total <= top.total * PLACES_TOL && x.places >= PLACES_MORE * top.places && (mine.unknown || x.total < mine.total - 1))
+      .sort((a, b) => b.places - a.places || a.total - b.total)[0] || top;
+  }
+  const stationsWord = (n) => `${n} ${n === 1 ? 'stanici' : n > 1 && n < 5 ? 'stanice' : 'stanic'}`;
+  function cardTip(list) {
+    const b = bestCard(list), mine = list.find((x) => x.mine);
+    if (b.mine) return b.estimated || b.unknown ? 'Lepší kartu se známou cenou na téhle trase neznám, tvoje cena je jen odhad.' : 'Na tuhle cestu stačí tvoje karty.';
+    const cheaper = list.filter((x) => !x.mine && !x.unknown && x.total < b.total - 0.5).sort((x, y) => x.total - y.total)[0];
+    const d = mine.total - b.total, about = mine.estimated || b.estimated ? 'asi ' : '';
+    return (mine.unknown ? `Nejlevnější se známou cenou je ${b.name}, u tvých karet cenu celé cesty neznám` : `Doporučuju ${b.name}: ` + (d > 1 ? `proti tvým kartám ušetříš ${about}${fmt(d)} Kč${b.fee ? ' i s poplatkem' : ''}` : 'vyjde stejně, ale cenu budeš znát předem')) +
+      (cheaper ? `. ${cheaper.name} je o ${fmt(b.total - cheaper.total)} Kč levnější, ale zná jen ${stationsWord(cheaper.places)} u trasy, ${b.name} ${stationsWord(b.places)}.` : '.');
+  }
+  function cardsCard() {
+    const out = el('div', { class: 'cards-out' });
+    const b = el('button', { type: 'button', class: 'btn ghost', text: 'Porovnat karty na tuhle cestu' });
+    b.addEventListener('click', async () => {
+      const run = lastRun, res = [], it = cardRuns();
+      b.disabled = true; out.textContent = '';
+      const st = el('p', { class: 'small muted', role: 'status', text: 'Hledám zastávky pro každou kartu…' });
+      out.append(st);
+      for (;;) {
+        await new Promise((r) => setTimeout(r, 0));                 // keeps the phone responsive between two plans
+        if (lastRun !== run) return;                                // the plan changed meanwhile: this section is gone
+        const x = it.next();
+        if (x.done) break;
+        res.push(x.value);
+      }
+      const best = bestCard(res), mine = res.find((x) => x.mine);
+      const shown = res.filter((x) => !x.mine).sort((p, q) => p.unknown - q.unknown || p.total - q.total).slice(0, CARDS_SHOWN);
+      if (!best.mine && !shown.includes(best)) shown[shown.length - 1] = best;
+      const row = (x) => el('tr', { class: x === best ? 'ev' : '' },
+        el('th', { scope: 'row' }, el('b', { text: x.name }), el('small', { class: 'muted', text: [x.mine ? null : x.fee ? `s poplatkem ${fmt(x.fee)} Kč/měs` : 'bez paušálu',
+          `zná cenu u ${x.places} ${x.places === 1 ? 'stanice' : 'stanic'}`].filter(Boolean).join(' · ') })),
+        el('td', { text: `${x.unknown ? 'od ' : x.estimated ? '~' : ''}${fmt(x.total)} Kč` }));
+      out.textContent = '';
+      out.append(el('div', { class: 'table-wrap' }, el('table', { class: 'cmp' },
+        el('thead', {}, el('tr', {}, el('th', { scope: 'col', text: 'Karta' }), el('th', { scope: 'col', text: 'Celá cesta' }))),
+        el('tbody', {}, shown.map(row), row(mine)))),
+        el('p', { class: 'cards-tip', role: 'status', text: cardTip(res) }),
+        el('p', { class: 'small muted', text: `Tvoje karty a vždy jedna navíc, i s elektřinou z domu.${run.fixed ? ' Zastávky hledám pro každou znovu, uložená cesta zůstává.' : ''}` }));
+      b.disabled = false;
+    });
+    return el('section', { class: 'card cards-cmp' }, b, out);
+  }
   function compareCard(o, plan) {
     const r = comparison(o, plan);
     // R52: an estimated electricity price is "~", one that can't be estimated is "od"
@@ -2288,6 +2439,6 @@
   // Test hook: tests/harness.mjs sets window.__NP_TEST__ before loading this script. Nothing happens in the real app.
   if (window.__NP_TEST__) Object.assign(window.__NP_TEST__, { ready: dataReady, route, withTempo, candidates, makePlan,
     energize, measure, sideOk, tripX, chargeMinutes, parseChargeText, price, MAX_TARGET, WIDE_KM, rankWindow, advice,
-    comparison, tripLink, tripFromHash, sanitizePrefs, minuteFee, isOpen, BREAK_FIRST, BREAK_NEXT, lastRun: () => lastRun, curTrip: () => curTrip,
+    comparison, nearestOnRoute, planFromStops, compareCards, bestCard, cardTip, canCompareCards, tripLink, tripFromHash, sanitizePrefs, minuteFee, isOpen, BREAK_FIRST, BREAK_NEXT, lastRun: () => lastRun, curTrip: () => curTrip,
     setFavs: (list) => { favs = new Set(list); }, data: () => ({ STATIONS, CARDS, CAL }) });
 })();

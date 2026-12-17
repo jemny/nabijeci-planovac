@@ -18,11 +18,23 @@ const noIonityPrice = (w) => {
   };
 };
 async function plan() {
-  const r = await search({ 'round-trip': true }, { soc0: 100, setup: noIonityPrice });
+  const r = await search({ 'round-trip': true }, { soc0: 100, setup: noMercedesPrice(noIonityPrice) });
   const st = real(r.api).find((s) => s.kwh > 0 && (s.cost == null || s.est));
   assert.ok(st, 'v plánu je nabíjecí zastávka bez ceny (IONITY)');
   return { ...r, st };
 }
+// D38 (R56): the Mercedes card knows prices abroad now; these tests need a network without any price, so its price list is left out
+const noMercedesPrice = (next) => (w) => {
+  const realFetch = w.fetch;
+  w.fetch = async (u, o) => {
+    const r = await realFetch(u, o);
+    if (!String(u).startsWith('data/cards.json')) return r;
+    const j = await r.json();
+    for (const c of j.cards) delete c.roam_cc;
+    return { ok: true, status: 200, json: async () => j, text: async () => JSON.stringify(j) };
+  };
+  next(w);
+};
 const amounts = (s) => [...s.matchAll(/(\d{1,3}(?:[\s  ]\d{3})*)\s*Kč(?!\/)/g)].map((m) => Number(m[1].replace(/[\s  ]/g, '')));
 
 test('[R52] souhrn: celou cenu neukáže jako přesnou a řekne, která zastávka je bez ceny', async () => {
@@ -65,7 +77,7 @@ const ionityInSK = (w) => {
 };
 
 test('[R52] odhad podle stejné sítě v ČR: karta „~N Kč“, souhrn řekne odhadem kolik a podle čeho, srovnání „~“ a „asi o“', async () => {
-  const { d, api } = await search({ 'round-trip': true }, { soc0: 100, setup: ionityInSK });
+  const { d, api } = await search({ 'round-trip': true }, { soc0: 100, setup: noMercedesPrice(ionityInSK) });
   const stops = real(api), i = stops.findIndex((s) => s.est);
   assert.ok(i >= 0, 'zastávka s odhadnutou cenou');
   const st = stops[i];
@@ -85,7 +97,7 @@ test('[R52] odhad podle stejné sítě v ČR: karta „~N Kč“, souhrn řekne 
 });
 
 test('[R52] síť bez ceny ani v ČR: odhad podle nejdražší zastávky s cenou na téže cestě', async () => {
-  const { d, api } = await search({ 'round-trip': true }, { soc0: 100, setup: noIonityPrice });
+  const { d, api } = await search({ 'round-trip': true }, { soc0: 100, setup: noMercedesPrice(noIonityPrice) });
   const stops = real(api), st = stops.find((s) => s.est);
   assert.ok(st, 'zastávka s odhadem');
   const max = Math.max(...stops.filter((s) => !s.est && s.pr && s.pr.czk != null && s.kwh > 0).map((s) => s.pr.czk));
@@ -104,7 +116,7 @@ test('[R52] není z čeho odhadnout (žádná cena na cestě): souhrn i srovnán
       return { ok: true, status: 200, json: async () => j, text: async () => JSON.stringify(j) };
     };
   };
-  const { d, api } = await search({ 'round-trip': true, 'my-cards': false }, { soc0: 100, setup: noPrices });
+  const { d, api } = await search({ 'round-trip': true, 'my-cards': false }, { soc0: 100, setup: noMercedesPrice(noPrices) });
   const stops = real(api).filter((s) => s.kwh > 0);
   assert.ok(stops.length && stops.every((s) => s.cost == null && !s.est), 'žádná zastávka nemá cenu ani odhad');
   const note = text(d.querySelector('#summary .summary-note'));
@@ -130,7 +142,7 @@ const ionityAs = (opName, country) => (w) => {
 };
 
 test('[R52][R53] síť s ceníkem v cizině: odhad podle něj, ne podle ČR, a řekne, která karta není zapnutá', async () => {
-  const { d, api } = await search({ 'round-trip': true }, { soc0: 100, setup: ionityAs('MOL', 'HU') });
+  const { d, api } = await search({ 'round-trip': true }, { soc0: 100, setup: noMercedesPrice(ionityAs('MOL', 'HU')) });
   const st = real(api).find((s) => s.est && s.c.s.cc === 'HU');
   assert.ok(st, 'zastávka v Maďarsku s odhadem');
   const list = api.price(st.c.s, st.at, new Set(['x-mol']));
@@ -144,10 +156,10 @@ test('[R52][R53] síť s ceníkem v cizině: odhad podle něj, ne podle ČR, a �
 });
 
 test('[R52][R53] ceník jen s paušálem: odhad to řekne; paušál IONITY Power se pro odhad nepoužije', async () => {
-  const a = await search({ 'round-trip': true }, { soc0: 100, setup: ionityAs('TotalEnergies', 'FR') });
+  const a = await search({ 'round-trip': true }, { soc0: 100, setup: noMercedesPrice(ionityAs('TotalEnergies', 'FR')) });
   const fr = real(a.api).find((s) => s.est && s.c.s.cc === 'FR');
   assert.match(fr.why.join(' '), /podle ceníku TotalEnergies ve Francii s paušálem \d+ Kč\/měs/);
-  const b = await search({ 'round-trip': true }, { soc0: 100, setup: ionityAs('IONITY', 'PL') });
+  const b = await search({ 'round-trip': true }, { soc0: 100, setup: noMercedesPrice(ionityAs('IONITY', 'PL')) });
   const pl = real(b.api).find((s) => s.est && s.c.s.cc === 'PL');
   assert.equal(pl.est.basis, 'cz');
 });

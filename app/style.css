@@ -375,3 +375,9 @@ a.btn.primary{color:var(--ev-ink)}
 /* R51 services at the pump */
 .svc{display:inline-flex;gap:4px;vertical-align:-.12em;color:var(--muted)}
 .svc .ic{margin:0}
+/* R54: which card to get for the trip */
+.cards-cmp .btn{width:100%}
+.cards-cmp td,.cards-cmp thead th{white-space:nowrap}
+.cards-out{display:flex;flex-direction:column;gap:10px}
+.cards-out:empty{display:none}
+.cards-tip{font-weight:600;margin:0}

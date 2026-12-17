@@ -16,9 +16,9 @@ const noon = new Date('2026-12-16T12:00:00');
 const py = (code) => JSON.parse(execFileSync('python3', ['-c',
   `import json, sys\nsys.path.insert(0, ${JSON.stringify(path.join(ROOT, 'build'))})\nimport foreign\n${code}`], { encoding: 'utf8' }).trim().split('\n').pop());
 
-test('[R53] ceny v cizině má 8 zemí a žádná z těch karet není vybraná sama od sebe', () => {
+test('[R53] ceny v cizině má 10 zemí a žádná z těch karet není vybraná sama od sebe', () => {
   const countries = new Set(intl.flatMap((c) => Object.keys(c.intl)));
-  assert.deepEqual([...countries].sort(), ['AT', 'DE', 'FR', 'HU', 'NL', 'PL', 'SI', 'SK']);
+  assert.deepEqual([...countries].sort(), ['AT', 'DE', 'FR', 'HR', 'HU', 'IT', 'NL', 'PL', 'SI', 'SK']);
   for (const c of intl) assert.ok(!cards.default.includes(c.id), `${c.id} je vybraná ve výchozím stavu`);
 });
 
@@ -101,7 +101,7 @@ test('[R53] zapnutá karta sítě dá cenu jen v zemi, kde platí; nevybraná ni
   assert.match(fr.label, /^0,55 €\/kWh/);
   assert.equal(api.price(st('AT', 'Fastned'), noon, only), null);
   const dflt = api.price(st('DE', 'EnBW'), noon);
-  assert.ok(!dflt || dflt.czk == null, 'bez zapnuté karty EnBW se její cena nepoužije');
+  assert.ok(!dflt || !/EnBW/.test(dflt.card), 'bez zapnuté karty EnBW se její cena nepoužije');   // D38: platí cena karty Mercedes
 });
 
 test('[R53] karta PRE na Slovensku platí dál a vyhraje levnější ze zapnutých karet', async () => {
@@ -130,7 +130,7 @@ print(json.dumps({"fr": build_db.tiles("FR"), "rest": [build_db.tiles(c) for c i
   const area = b.reduce((a, x) => a + (x[2] - x[0]) * (x[3] - x[1]), 0);
   assert.ok(Math.abs(area - (n - s) * (e - w)) < 1e-6);
   for (const x of r.rest) assert.deepEqual(x, [['', null]]);
-  assert.deepEqual([...r.all].sort(), ['AT', 'CZ', 'DE', 'FR', 'HU', 'NL', 'PL', 'SI', 'SK']);
+  assert.deepEqual([...r.all].sort(), ['AT', 'CZ', 'DE', 'FR', 'HR', 'HU', 'IT', 'NL', 'PL', 'SI', 'SK']);
 });
 
 test('[R53] když kurz ČNB nejde stáhnout, použije se poslední uložený i se svým datem', () => {

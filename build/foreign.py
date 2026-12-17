@@ -33,8 +33,23 @@ NETWORKS = {
     "SK": [("ejoin", r"^ejoin"), ("GreenWay", r"green ?way"), ("OMV", r"\bomv\b"), ("Slovnaft", r"slovnaft"),
            ("MOL", r"\bmol\b"), ("ZSE Drive", r"\bzse\b")],
     "SI": [("Gremo na elektriko", r"gremo na elektriko|elektro ljubljana"), ("MegaTel", r"mega ?tel|mega mobility"),
-           ("MOON", r"^moon\b"), ("Petrol", r"^petrol\b")],
+           ("MOON", r"^moon\b"), ("Petrol", r"^petrol\b"), ("Eleport", r"^eleport")],
+    "IT": [("Ewiva", r"^ewiva"), ("Free To X", r"^free ?to ?x"), ("iPlanet", r"^i-?planet|^ip ?lanet"), ("Plenitude", r"plenitude|^be ?charge"),
+           ("NEOGY", r"^neogy|^alperia"), ("Enel X", r"^enel ?x|^enel\b"), ("A2A", r"^a2a\b"), ("SMATRICS", r"^smatrics"), ("Electrip", r"^electrip")],
+    "HR": [("Petrol", r"^petrol\b"), ("Eleport", r"^eleport"), ("Electrip", r"^electrip"), ("GreenWay", r"green ?way"),
+           ("Qelo", r"^qelo|^enasol"), ("HEP ELEN", r"^hep\b|^elen\b")],
 }
+# R56 (D38): more networks with a Mercedes price; the first list is for every country abroad, checked after the country's own one
+NETWORKS_ANY = [("Allego", r"^allego"), ("Powerdot", r"^power ?dot"), ("Atlante", r"^atlante"), ("Electra", r"^electra\b"), ("Fastned", r"^fastned")]
+for _cc, _more in {
+    "DE": [("Pfalzwerke", r"^pfalzwerke"), ("TEAG", r"^teag\b"), ("TotalEnergies", r"^total ?energies"), ("LichtBlick", r"^lichtblick")],
+    "FR": [("Engie Vianeo", r"vianeo"), ("Izivia", r"^izivia"), ("Evzen", r"^evzen"), ("DRIVECO", r"^driveco"), ("e-Totem", r"e-?totem"),
+           ("IECharge", r"ie ?charge"), ("R3", r"^r3\b")],
+    "PL": [("Ekoen", r"^ekoen"), ("Elocity", r"^elocity"), ("ChargeIn", r"^charge ?in\b"), ("Polenergia", r"^polenergia"),
+           ("Eleport", r"^eleport"), ("Electrip", r"^electrip"), ("Enefit", r"^enefit")],
+    "AT": [("OMV", r"\bomv\b"), ("Mer", r"^mer( austria.*)?$"), ("da emobil", r"^da ?emobil"), ("Energie Steiermark", r"^energie steiermark|^e-steiermark")],
+}.items():
+    NETWORKS[_cc] += _more
 
 # sources that name another company as the operator: recognised by the station's name
 # (the E.ON map lists ZSE in Slovakia as E.ON, Aral stations in Germany belong to BP)
@@ -76,8 +91,28 @@ CARDS = [
     {"id": "x-moon", "name": "MOONcharge", "note": START_SI, "intl": {"SI": {"MOON": [(50, 0.45, START), (ANY, 0.65, START)]}}},
     {"id": "x-petrol", "name": "Petrol OneCharge", "note": "poplatek za stání po 40 min", "intl": {"SI": {"Petrol": [(50, 0.47), (ANY, 0.66)]}}},
 ]
-# a Czech card that has a known price abroad itself: IONITY Power with the Czech subscription pays 1,86 zł in Poland
-EXTRA = {"ionity-power": {"PL": {"IONITY": [(ANY, 1.86)]}}}
+# R56 (D38 = A): tariffs of the local networks shown on the page „Nabíjení v Evropě“, read at the operators 16. 12. 2026. One with a
+# monthly fee gets "plan" in cards.json: it is only compared (R54), never used to estimate a missing price (R52)
+PLANS = [
+    {"id": "x-enbw-l", "name": "EnBW Ladetarif L", "fee_orig": 11.99, "note": "aplikace EnBW mobility+, měsíčně, poplatek za stání po 4 h", "intl": {"DE": {"EnBW": [(ANY, 0.37)]}}},
+    {"id": "x-aral-extra", "name": "Aral pulse Extra", "fee_orig": 2.99, "note": "cena podle ADAC z 15. 12. 2026", "intl": {"DE": {"Aral pulse": [(ANY, 0.54)]}}},
+    {"id": "x-greenway-plus", "name": "GreenWay Energia Plus", "fee_pln": 29.99, "note": "do 10. 1. 2027 v akci za 2,04 zł, poplatek za stání po 60 min", "intl": {"PL": {"GreenWay": [(ANY, 2.40)]}}},
+    {"id": "x-engie-max", "name": "Engie Vianeo Max", "fee_orig": 9.99, "note": "aplikace Engie Vianeo", "intl": {"FR": {"Engie Vianeo": [(ANY, 0.33)]}}},
+    {"id": "x-electra-smart", "name": "Electra Smart", "fee_orig": 4.99, "note": "sleva 0,20 € z ceny, která se mění podle vytížení", "intl": {"FR": {"Electra": [(ANY, 0.44, MAX)]}}},
+    {"id": "x-smatrics-plus", "name": "SMATRICS s paušálem", "fee_orig": 8.90, "note": "jednorázově 19,90 € za kartu, poplatek za stání po 60 min", "intl": {"AT": {"SMATRICS": [(ANY, 0.55)]}}},
+    {"id": "x-omv-at", "name": "OMV eMotion Rakousko", "note": "aplikace OMV, poplatek za stání po 120 min", "intl": {"AT": {"OMV": [(ANY, 0.65)]}}},
+    {"id": "x-petrol-hr", "name": "Petrol Chorvatsko", "note": "aplikace Petrol, 0,15 € za minutu po 40 min", "intl": {"HR": {"Petrol": [(ANY, 0.66)]}}},
+    {"id": "x-eleport", "name": "Eleport", "note": "aplikace Eleport", "intl": {"HR": {"Eleport": [(ANY, 0.53)]}, "SI": {"Eleport": [(ANY, 0.53)]}}},
+    {"id": "x-freetox", "name": "Free To X platební kartou", "note": "platíš kartou u stojanu", "intl": {"IT": {"Free To X": [(ANY, 0.79)]}}},
+    {"id": "x-ewiva", "name": "Ewiva přes Enel On Your Way", "note": "aplikace Enel On Your Way", "intl": {"IT": {"Ewiva": [(ANY, 0.82)]}}},
+]
+PLANS_CHECKED = "2026-12-16"
+# IONITY with the Czech subscription pays the price of the country where it charges (ionity.eu/cz/predplatne, monthly plans, read 16. 12. 2026; it shows the same Czech prices as export_app.py)
+IONITY_POWER = {"PL": 1.86, "DE": 0.41, "AT": 0.39, "SI": 0.41, "HR": 0.42, "IT": 0.48, "FR": 0.31, "SK": 0.40, "HU": 159, "NL": 0.43}
+IONITY_MOTION = {"PL": 2.33, "DE": 0.51, "AT": 0.49, "SI": 0.52, "HR": 0.53, "IT": 0.60, "FR": 0.39, "SK": 0.50, "HU": 199, "NL": 0.54}
+EXTRA = {"ionity-power": {cc: {"IONITY": [(ANY, v)]} for cc, v in IONITY_POWER.items()},
+         "ionity-motion": {cc: {"IONITY": [(ANY, v)]} for cc, v in IONITY_MOTION.items()}}
+EXTRA_CHECKED = "2026-12-16"
 # the day WattBox checked the network's price list (shown on its page, read 16. 12. 2026); the oldest one for a card with more countries
 CHECKED_ON = {"x-ejoin": "2026-11-15", "x-enbw": "2026-12-15", "x-omv": "2026-10-29", "x-mol": "2026-10-29", "x-zse": "2026-11-12",
               "x-gremo": "2026-10-28", "x-megatel": "2026-10-28", "x-moon": "2026-10-28", "x-petrol": "2026-10-28",
@@ -92,7 +127,7 @@ def network(cc, name, station=None):
     for net, op_rx, name_rx in BY_NAME.get(cc, []):
         if re.search(op_rx, low) and re.search(name_rx, (station or "").lower()):
             return net
-    for net, rx in NETWORKS.get(cc, []):
+    for net, rx in NETWORKS.get(cc, []) + (NETWORKS_ANY if cc not in (None, "", "CZ") else []):
         if low and re.search(rx, low):
             return net
     return None
@@ -163,8 +198,41 @@ def cards(fx):
         if c.get("note"):
             row["note"] = c["note"]
         out.append(row)
+    for c in PLANS:
+        fee = c.get("fee_orig", 0) * fx["EUR"] + c.get("fee_pln", 0) * fx["PLN"]
+        out.append({"id": c["id"], "group": "V cizině", "name": c["name"], "fee": round(fee), "checked": PLANS_CHECKED,
+                    **({"plan": True} if fee else {}), "intl": _intl(c["intl"], fx), "note": c["note"]})
     return out
 
 
 def with_extra(czech_cards, fx):
-    return [{**c, "intl": _intl(EXTRA[c["id"]], fx)} if c["id"] in EXTRA else c for c in czech_cards]
+    return [{**c, "intl": _intl(EXTRA[c["id"]], fx), "checked": EXTRA_CHECKED} if c["id"] in EXTRA else c for c in czech_cards]
+
+
+def mbcharge(tariff, fx, path=os.path.join(HERE, "mbcharge.json")):
+    """Prices of one MB.CHARGE tariff (S, M, L) by country and network (R56): {cc: {network: tiers}} and their date.
+    The price of a stand up to 149 kW is separate; where only one of the two is known, the other stays unknown."""
+    with open(path, encoding="utf-8") as f:
+        d = json.load(f)
+    day, out = dt.date.fromisoformat(fx["date"]), {}
+    for cc, nets in d["prices"].items():
+        cur = None if cc == "CZ" else CURRENCY.get(cc, "EUR")
+        rate, sign = (fx[cur], SIGN[cur]) if cur else (1, "Kč")
+        out[cc] = {}
+        for net, tiers in nets.items():
+            rows = []
+            for top in (149, ANY):
+                v = (tiers.get(str(top)) or {}).get(tariff)
+                if not v:
+                    rows.append({"max": top, "day": None, "night": None, "label": "cena podle aplikace Mercedes"})
+                    continue
+                kwh, varies, per_min, free, start = v
+                czk = round(kwh * rate, 2)
+                label = f"{_num(kwh)} {sign}/kWh" + (f" kurzem ČNB z {day.day}. {day.month}." if cur else "")
+                label += (f", {MAX}" if varies else "") + (f", + za zahájení {_num(start)} {sign}, v ceně není" if start else "")
+                rows.append({"max": top, "day": czk, "night": czk, "label": label,
+                             **({"free_min": free, "czk_min": round(per_min * rate, 2)} if per_min else {})})
+            if rows[0]["day"] == rows[1]["day"] and rows[0]["label"] == rows[1]["label"]:
+                rows = rows[1:]
+            out[cc][net] = rows
+    return out, d["checked"]

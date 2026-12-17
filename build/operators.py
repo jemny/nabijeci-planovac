@@ -20,7 +20,7 @@ BBOXES = [{"latMax": 51.06, "latMin": 48.55, "longMax": 18.87, "longMin": 12.09}
           {"latMax": 49.62, "latMin": 47.73, "longMax": 22.57, "longMin": 16.83}]   # Slovakia
 COUNTRIES = {"CZ", "SK"}  # E.ON map details: only CZ/SK (DE/AT/PL would be thousands of requests)
 TESLA_CC = {"Czech Republic": "CZ", "Czechia": "CZ", "Slovakia": "SK", "Poland": "PL", "Austria": "AT", "Germany": "DE",
-            "Hungary": "HU", "Slovenia": "SI", "Netherlands": "NL", "France": "FR"}
+            "Hungary": "HU", "Slovenia": "SI", "Netherlands": "NL", "France": "FR", "Italy": "IT", "Croatia": "HR"}
 HERE = os.path.dirname(os.path.abspath(__file__))
 CACHE = os.path.join(HERE, "cache")
 

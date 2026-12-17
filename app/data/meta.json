@@ -1,6 +1,6 @@
 {
- "exported": "2026-12-16T23:10",
- "osm_base": "2026-12-16T21:35:39Z",
+ "exported": "2026-12-17T00:57",
+ "osm_base": "2026-12-16T23:10:49Z",
  "osm_countries": {
   "CZ": {
    "date": "2026-12-16",
@@ -37,12 +37,38 @@
   "FR": {
    "date": "2026-12-16",
    "fresh": true
+  },
+  "IT": {
+   "date": "2026-12-16",
+   "fresh": true
+  },
+  "HR": {
+   "date": "2026-12-16",
+   "fresh": true
   }
  },
  "ocm_export_date": "2026-04-22",
- "dc_stations": 13810,
- "fast_150": 10926,
+ "dc_stations": 29374,
+ "fast_150": 23365,
  "importers": {
+  "bnetza": {
+   "ok": true,
+   "rows": 10327,
+   "updated": 3531,
+   "added": 6796
+  },
+  "irve": {
+   "ok": true,
+   "rows": 7635,
+   "updated": 3402,
+   "added": 4233
+  },
+  "eipa": {
+   "ok": true,
+   "rows": 1655,
+   "updated": 251,
+   "added": 1404
+  },
   "eon_map": {
    "ok": true,
    "rows": 1493,
@@ -51,10 +77,10 @@
   },
   "tesla": {
    "ok": true,
-   "rows": 802,
-   "updated": 787,
-   "added": 15
+   "rows": 930,
+   "updated": 919,
+   "added": 11
   }
  },
- "license": "OSM data © OpenStreetMap contributors (ODbL); OCM data CC BY 4.0; E.ON Drive map (roaming stations); supercharge.info"
+ "license": "OSM data © OpenStreetMap contributors (ODbL); OCM data CC BY 4.0; E.ON Drive map (roaming stations); supercharge.info; Ladesäulenregister © Bundesnetzagentur (CC BY 4.0); IRVE transport.data.gouv.fr (Licence Ouverte); EIPA © Urząd Dozoru Technicznego"
 }
