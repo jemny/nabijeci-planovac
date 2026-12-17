@@ -13,7 +13,7 @@
   const MAX_TARGET = 90;         // don't plan charging above this in one stop
   const SOFT_MIN = 10;           // also show stops up to 10 min outside the window (marked)
   const FAV_DETOUR_KM = 3;       // a favourite pump this far off the route is still offered (never picked) next to a stop
-  const APP_VERSION = '2026-12-17c';
+  const APP_VERSION = '2026-12-17d';
   const PREFS_KEY = 'np.prefs.v1';
   const DEFAULT_FAVS = ['MOL', 'ORLEN'];
   const GENERIC_BRANDS = new Set(['pumpa', 'Pumpa', 'Innogy', 'CNG zemní plyn']);
@@ -487,6 +487,11 @@
     $('cons-hint').textContent = r && r.kwh_100km
       ? `Naměřeno v autě: ${fmt(r.kwh_100km, 1)} kWh/100 km (${r.days} dní)${prefs.consCustom ? ', počítám s tvou hodnotou' : ''}.`
       : 'Zimní horší případ při 130 km/h.';
+    if (r && r.kwh_100km && prefs.consCustom) $('cons-hint').append(' ', el('button', { type: 'button', class: 'linkish', text: 'Použít naměřenou', onclick: () => {
+      delete prefs.cons; prefs.consCustom = false;
+      $('cons').value = String(r.kwh_100km);
+      savePrefs(); renderConsHint(); renderPeek(); replan();
+    } }));
   }
   function renderPeek() {
     const parts = [favs.size ? `★ ${[...favs].join(', ')}` : 'bez oblíbených pump'];
