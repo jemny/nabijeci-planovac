@@ -42,7 +42,7 @@ test('[R37] elektřina z domu: řekne, že je to baterie ze startu, kolik % a kW
   assert.match(all, new RegExp(`${soc0 - end} %`), 'kolik % baterie to je');
   assert.match(all, new RegExp(`${Math.round(kwhBat)} kWh v baterii`), 'kolik kWh v baterii');
   assert.match(all, new RegExp(`${Math.round(kwhSocket)} kWh ze zásuvky`), 'kolik kWh ze zásuvky i se ztrátami');
-  assert.match(all, /6,61 Kč\/kWh/, 'cena elektřiny doma');
+  assert.match(all, /6,74 Kč\/kWh/, 'cena elektřiny doma');
   assert.ok(has(all, cmp.homeCzk), `částka za elektřinu z domu ${Math.round(cmp.homeCzk)} Kč`);
 });
 

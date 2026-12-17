@@ -51,7 +51,7 @@ Odkaz s cestou (místa a vybrané stanice v `#cesta=`, neposílá se na server),
 Na každé zastávce jen tolik, abys na další přijel s alespoň „Na zastávku přijet s alespoň“ % a do cíle (při cestě zpět i domů) s alespoň „Do cíle dojet s“ % (R42). Chybí-li ≤ 2 %, jen přestávka bez nabíjení. Když už nabíjíš, tak aspoň o 8 %, ale kvůli tomu minimu nikdy nad 80 %. Nad 80 % jen když to další úsek opravdu potřebuje, nejvýš 90 %. Zastávka navíc mimo okno jen když by jinak baterie nestačila, a je tak označená.
 
 ### R14 — Dokončit cestu a srovnání
-Po cestě zapsat baterii na konci a km. Srovnání s auty na palivo (Talisman 6,5 l a benzín 8 l, ceny se dají upravit): elektro = veřejné nabíjení + dobití doma (6,61 Kč/kWh + 10 % ztráty), čas navíc na nabíječkách.
+Po cestě zapsat baterii na konci a km. Srovnání s auty na palivo (Talisman 6,5 l a benzín 8 l, ceny se dají upravit): elektro = veřejné nabíjení + dobití doma (6,74 Kč/kWh + 10 % ztráty), čas navíc na nabíječkách.
 
 Jedno dřív srovnávané auto je vyřazené i se svými údaji (uživatel 16. 11. 2026: „odstraň odevšad … a jeho údaje“). Neukáže se ani z nastavení uloženého v telefonu: seznam aut uložený před 16. 11. 2026 se nahradí výchozím, ceny paliv zůstanou (D18).
 ### R15 — Zápis skutečného nabíjení
@@ -261,6 +261,7 @@ Volby, které padly mezi variantami. Mění se jen zadáním uživatele.
 - **D41 (17. 12. 2026, uživatel vybral A „Zapsat“: „my to chceme úplně všude“):** ceny karty IONITY Go, kterou má, podle země pro všech 10 zemí v cizině (R56). Kvůli tomu test `[R53] ceny v cizině má 10 zemí…` vynechává IONITY Go z karet, které nesmí být vybrané samy od sebe, a testy R52 pro síť bez ceny vynechávají i její zahraniční ceník.
 - **D42 (17. 12. 2026, uživatel: „vzali průměrnou spotřebu za posledních 30 dnů a tu bychom tam nastavovali“):** výchozí spotřeba v plánovači je průměr všech jízd za 30 dní z Home Assistantu, obnovuje se každou noc (R7). Nahrazuje jeho volbu B z 22. 11. 2026, že se naměřená spotřeba použije až od 300 km rychlých jízd. Těch bylo za 30 dní jen 170 km, takže appka pořád ukazovala 23,8. Rozhodl jsem k tomu sám: počítá se aspoň ze 100 km; když je dat málo, zůstane poslední naměřená hodnota.
 - **D43 (17. 12. 2026, uživatel poslal snímek, kde držela stará ruční hodnota 23,8):** v ☰ je u ruční spotřeby tlačítko „Použít naměřenou“ (R7).
+- **D44 (17. 12. 2026, uživatel: „přepiš tu elektřinu doma na 6,74 a aktualizuj ceny paliv“):** elektřina doma 6,61 → 6,74 Kč/kWh (MŮJ ČEZ, platí od 17. 9. 2026), nafta 47,99 → 40,08 a benzín 42,35 → 37,80 Kč/l (průměr ČR, CCS 15. 12. 2026, kurzy.cz) (R14). Testy se stejnými čísly se upravily. Rozhodl jsem k tomu sám: stará výchozí čísla uložená v telefonu se nahradí, vlastní zadaná zůstanou.
 
 ## Otevřené rozpory
 

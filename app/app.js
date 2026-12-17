@@ -13,7 +13,7 @@
   const MAX_TARGET = 90;         // don't plan charging above this in one stop
   const SOFT_MIN = 10;           // also show stops up to 10 min outside the window (marked)
   const FAV_DETOUR_KM = 3;       // a favourite pump this far off the route is still offered (never picked) next to a stop
-  const APP_VERSION = '2026-12-17d';
+  const APP_VERSION = '2026-12-17e';
   const PREFS_KEY = 'np.prefs.v1';
   const DEFAULT_FAVS = ['MOL', 'ORLEN'];
   const GENERIC_BRANDS = new Set(['pumpa', 'Pumpa', 'Innogy', 'CNG zemní plyn']);
@@ -51,6 +51,8 @@
     // D18: a car list stored before 16. 11. 2026 holds a car the user removed; back to the defaults, prices stay.
     // Lists saved since then carry cmpV 2 (savePrefs) and stay as they are.
     if (p.cmp && typeof p.cmp === 'object' && 'cars' in p.cmp && p.cmpV !== 2) { delete p.cmp.cars; p.cmpV = 2; cmpMigrated = true; }
+    // D44: changing one field used to store all of them; an old default price is not the user's own number
+    if (p.cmp && typeof p.cmp === 'object') for (const [k, old] of [['home', 6.61], ['diesel', 47.99], ['petrol', 42.35]]) if (p.cmp[k] === old) delete p.cmp[k];
     return p;
   }
   let cmpMigrated = false;
@@ -2180,7 +2182,7 @@
   function endReroute() { reroute = null; socLabel().textContent = 'Baterie na startu'; }
 
   // ---- finish the trip + comparison with fuel cars (same method as the ev-trip-cost skill)
-  const CMP_DEFAULT = { home: 6.61, loss: 0.10, diesel: 47.99, petrol: 42.35,
+  const CMP_DEFAULT = { home: 6.74, loss: 0.10, diesel: 40.08, petrol: 37.80,
     cars: [{ name: 'Renault Talisman diesel', fuel: 'diesel', l: 6.5 }, { name: 'Benzínové auto', fuel: 'petrol', l: 8.0 }] };
   function cmpPrefs() {
     const c = { ...CMP_DEFAULT, ...(prefs.cmp && typeof prefs.cmp === 'object' ? prefs.cmp : {}) };
