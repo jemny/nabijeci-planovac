@@ -118,10 +118,10 @@
  "car_limit": 80,
  "cons_recent": {
   "kwh_100km": 21.1,
-  "km": 836,
-  "legs": 52,
+  "km": 796,
+  "legs": 50,
   "days": 30,
-  "updated": "2026-12-17",
+  "updated": "2026-12-18",
   "source": "pokles baterie a km všech jízd z Home Assistantu"
  }
 }
