@@ -167,7 +167,7 @@ Na stránce je jen text, který je nutný (uživatel 16. 11. 2026: „snažím s
 - **Souhrn:** celá cena jednou větou (R37), vynechaná odpočívadla krátce (R18); počasí jen když varuje (R45).
 - **Karta zastávky:** vysvětlení pod „Víc o zastávce“ (R24), rada ke stojanu a placení heslovitě, bez nabíjení jen „Přijedeš s ~X %“, prázdné okno krátce.
 - **Do navigace, Dokončit cestu, Srovnání:** Mercedes jedním řádkem, bez věty nad poli dokončení, pod nadpisem srovnání jen km a baterie na konci, rozpis ceny elektra na klepnutí.
-Ponechané: krátká věta o počasí (nahrazená mlčením), věta o Waze, věty pod tabulkou srovnání. Hlídá to tests/less-text.test.mjs.
+Ponechané: krátká věta o počasí (nahrazená mlčením), věta o Waze, věty pod tabulkou srovnání. Počet znaků testy nehlídají (D45). Hlídá to tests/less-text.test.mjs.
 
 ### R48 — Stát se staršími daty
 Když se data státu při aktualizaci nepodaří stáhnout a appka používá data z dřívějšího běhu (D24, `osm_countries` v `meta.json` s `fresh: false`), ☰ → O appce u řádku Data napíše např. „DE: data z 9. 11.“. Souhrn to napíše jen tehdy, když trasa nebo zastávka vede tím státem (D25 = A). Hlídá to tests/stale-country.test.mjs.
@@ -262,6 +262,7 @@ Volby, které padly mezi variantami. Mění se jen zadáním uživatele.
 - **D42 (17. 12. 2026, uživatel: „vzali průměrnou spotřebu za posledních 30 dnů a tu bychom tam nastavovali“):** výchozí spotřeba v plánovači je průměr všech jízd za 30 dní z Home Assistantu, obnovuje se každou noc (R7). Nahrazuje jeho volbu B z 22. 11. 2026, že se naměřená spotřeba použije až od 300 km rychlých jízd. Těch bylo za 30 dní jen 170 km, takže appka pořád ukazovala 23,8. Rozhodl jsem k tomu sám: počítá se aspoň ze 100 km; když je dat málo, zůstane poslední naměřená hodnota.
 - **D43 (17. 12. 2026, uživatel poslal snímek, kde držela stará ruční hodnota 23,8):** v ☰ je u ruční spotřeby tlačítko „Použít naměřenou“ (R7).
 - **D44 (17. 12. 2026, uživatel: „přepiš tu elektřinu doma na 6,74 a aktualizuj ceny paliv“):** elektřina doma 6,61 → 6,74 Kč/kWh (MŮJ ČEZ, platí od 17. 9. 2026), nafta 47,99 → 40,08 a benzín 42,35 → 37,80 Kč/l (průměr ČR, CCS 15. 12. 2026, kurzy.cz) (R14). Testy se stejnými čísly se upravily. Rozhodl jsem k tomu sám: stará výchozí čísla uložená v telefonu se nahradí, vlastní zadaná zůstanou.
+- **D45 (21. 12. 2026, uživatel vybral E a A: „zrusit tyhle limity“):** testy nepočítají znaky textu na stránce (R47). Zrušené limity v tests/less-text.test.mjs: souhrn 160, věta v ☰ nastavení 110, prázdné okno 90. Čísla nebyla od uživatele. Limit souhrnu zastavil 21. 12. nasazení, protože souhrn prodloužila věta o starých datech (R48). Testy dál hlídají, co v textu být má a nemá. Nevybráno: A (test délky s čerstvými daty), B (kratší věta o Teslách), C (datum na vlastní řádek), D (nechat a počkat).
 
 ## Otevřené rozpory
 
