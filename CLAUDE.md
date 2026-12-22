@@ -14,7 +14,7 @@ Uživatel tento postup odsouhlasil 15. 11. 2026. Platí pro každou změnu, i dr
 1. **Zadání → požadavky.** Přepiš zadání na očíslované požadavky v REQUIREMENTS.md (nové číslo, nebo upravený existující). Ukaž je uživateli. U větší změny přidej krátký plán.
 2. **Kontrola dopadu před kódem.** Projdi REQUIREMENTS.md a testy, kterých se změna dotkne.
    - Když nový požadavek narazí na existující požadavek nebo rozhodnutí, **zastav se** a nic nedělej, dokud uživatel nerozhodne.
-   - **Varianty vždy nakreslené:** každá varianta jako malý obrázek toho, co uživatel uvidí. Pod ní 1–2 věty, co se změní, jedna je označená „doporučuju“ a u každé je tlačítko „Chci A“. V Claude appce je to inline widget se `sendPrompt("D1: chci variantu A")`. Nikdy jen text (uživatel 15. 11. 2026, stejně jako v projektu Todays Roll).
+   - **Varianty vždy nakreslené:** každá varianta jako malý obrázek toho, co uživatel uvidí. Pod ní, co se stane, když ji uživatel vybere (co udělá AI, co se změní, co se může pokazit, jak to vrátit), jedna je označená „doporučuju“ a u každé je tlačítko „Chci A“ a pole na poznámku. Vždy jako soukromý artifact, volby se ukládají do jeho databáze. Widget v chatu ani text to nenahrazují (uživatel 15. 11. 2026; 22. 12. 2026 sjednoceno s globálním pravidlem).
    - Rozhodnutí zapiš do „Rozhodnutí“, nevyřešené do „Otevřené rozpory“.
 3. **TDD.** Nejdřív testy se štítkem požadavku. Musí selhat ze správného důvodu. Teprve pak kód. Pak musí projít **celá** sada (`cd tests && npm test`).
 4. **Nahlášená chyba** dostane nejdřív test, který ji zopakuje. Až potom oprava.
