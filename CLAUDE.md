@@ -32,6 +32,12 @@ Uživatel tento postup odsouhlasil 15. 11. 2026. Platí pro každou změnu, i dr
 - Nasazeno na https://jemny.github.io/nabijeci-planovac/ a `version.json` vrací novou verzi.
 - Uživateli napsáno, co je ověřené a co ne.
 
+## Auto, se kterým se všechno počítá
+CLA 350 4MATIC Shooting Brake electric (uživatel 28. 12. 2026: „uloz, at to vsude pocitame spravne“). Údaje jiného modelu (CLA 250+) se nepoužívají.
+- střídavý proud (AC) nejvýš **22 kW**, palubní nabíječka SA-84B (`AC_MAX_KW` v app/app.js)
+- stejnosměrný (DC) nejvýš 320 kW, jen 800 V
+- využitelná baterie 85 kWh, pohotovostní hmotnost (EU) 2 150 kg (`CAR_KG` = s nákladem 2 250 kg)
+
 ## Další pravidla
 - **Testy s pevnými daty:** trasy z `tests/fixtures` (OSRM), skutečná data stanic z `app/data`. Testy kontrolují pravidla, ne konkrétní jména stanic, pokud to jde.
 - **Osobní data nikdy do repa** (veřejné na GitHubu): domácí adresa, VIN, poloha, záznamy z Home Assistantu, osobní cesty. Fixtures jsou mezi středy měst.

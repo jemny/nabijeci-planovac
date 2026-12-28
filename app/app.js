@@ -195,7 +195,7 @@
      Returns {czk|null, card, label, night, unknownKw, others:[…]} or null when no selected card works there. */
   function price(st, date, only) {
     if (!CARDS) return null;
-    const op = st.op, kw = st.kw, abroad = st.cc && st.cc !== 'CZ';
+    const op = st.op, kw = st.slow ? standKw(st) : st.kw, abroad = st.cc && st.cc !== 'CZ';
     const h = date.getHours(), [nFrom, nTo] = CARDS.night_hours;
     const night = h >= nFrom || h < nTo;
     const opts = [];
@@ -670,7 +670,9 @@
     try {
       let e = heightCache.get(url);
       if (!e) {
-        const r = await fetch(url, ctl ? { signal: ctl.signal } : {});
+        const get = () => fetch(url, ctl ? { signal: ctl.signal } : {});
+        let r = await get().catch(() => null);
+        if (!r || !r.ok) { await new Promise((ok) => setTimeout(ok, 400)); r = await get(); }   // one more try
         if (!r.ok) throw new Error(`výšky ${r.status}`);
         e = (await r.json()).elevation;
         if (!Array.isArray(e) || e.length !== list.length || !e.every(Number.isFinite)) throw new Error('výšky');
@@ -688,13 +690,46 @@
     for (let k = 1; k < H.length; k++) if (km <= H[k].km) return H[k - 1].h + (H[k].h - H[k - 1].h) * (km - H[k - 1].km) / (H[k].km - H[k - 1].km);
     return H[H.length - 1].h;
   }
-  /* Battery % for the height difference from the start. Only the difference counts: ordinary ups and downs are already in the
-     measured average consumption (R7). Up costs more than the energy itself (drive losses), down gives back only a part. */
-  const CAR_KG = 2150, UP = 1 / 0.9, DOWN = 0.8;                // 2 070 kg by the car's data sheet (EU, with a driver) + luggage
+  /* Battery % for the hills between the start and km x (there, then back). Ordinary ups and downs are already in the measured
+     average consumption (R7), so the route is split only at hills over HILL_M; inside such a stretch the small ones cancel out.
+     Up costs more than the height itself (drive losses), down gives back only a part, on the way back the other way round. */
+  const CAR_KG = 2250, UP = 1 / 0.9, DOWN = 0.8, HILL_M = 100;  // CLA 350 4MATIC: 2 150 kg by its data sheet (EU, with a driver) + luggage
+  const climbMemo = new WeakMap();
+  function climbOf(H) {                                          // metres to pay for from the start to point k, and from the end to it
+    let m = climbMemo.get(H);
+    if (m) return m;
+    const turns = [0]; let lo = 0, hi = 0, dir = 0;
+    for (let k = 1; k < H.length; k++) {
+      if (H[k].h > H[hi].h) hi = k;
+      if (H[k].h < H[lo].h) lo = k;
+      if (dir >= 0 && H[hi].h - H[k].h >= HILL_M) { if (hi > turns[turns.length - 1]) turns.push(hi); dir = -1; lo = k; hi = k; }
+      else if (dir <= 0 && H[k].h - H[lo].h >= HILL_M) { if (lo > turns[turns.length - 1]) turns.push(lo); dir = 1; hi = k; lo = k; }
+    }
+    const last = H.length - 1;
+    if (turns[turns.length - 1] !== last) turns.push(last);
+    const there = Array(H.length).fill(0), back = Array(H.length).fill(0), f = (up) => (up ? UP : DOWN);
+    for (let s = 1; s < turns.length; s++) {
+      const a = turns[s - 1], b = turns[s];
+      for (let k = a + 1; k <= b; k++) there[k] = there[a] + (H[k].h - H[a].h) * f(H[b].h > H[a].h);
+    }
+    for (let s = turns.length - 1; s > 0; s--) {
+      const a = turns[s - 1], b = turns[s];
+      for (let k = b - 1; k >= a; k--) back[k] = back[b] + (H[k].h - H[b].h) * f(H[a].h > H[b].h);
+    }
+    climbMemo.set(H, m = { there, back });
+    return m;
+  }
   function hillPct(rt, x) {
-    if (!rt.heights) return 0;
-    const dh = heightAt(rt, x) - heightAt(rt, 0);
-    return CAR_KG * 9.81 * dh * (dh > 0 ? UP : DOWN) / 3.6e6 / (CAL.battery_kwh || 85) * 100;
+    const H = rt.heights;
+    if (!H) return 0;
+    const D = rt.distance / 1000, { there, back } = climbOf(H);
+    const at = (v, km) => {
+      if (km <= H[0].km) return v[0];
+      for (let k = 1; k < H.length; k++) if (km <= H[k].km) return v[k - 1] + (v[k] - v[k - 1]) * (km - H[k - 1].km) / (H[k].km - H[k - 1].km);
+      return v[v.length - 1];
+    };
+    const m = x <= D ? at(there, x) : there[there.length - 1] + at(back, 2 * D - x);
+    return CAR_KG * 9.81 * m / 3.6e6 / (CAL.battery_kwh || 85) * 100;
   }
   function nearestOnRoute(rt, p) {
     const kx = 111320 * Math.cos(p.lat * Math.PI / 180), ky = 110540;
@@ -859,10 +894,13 @@
   const candOf = (rt, s) => { const n = nearestOnRoute(rt, s), km = 2 * n.dist / 1000; return { s, n, detourMin: km / 40 * 60, detourKm: km }; };
   // R55: a Tesla that is already in a saved trip or picked by the user stays, although candidates() leaves it out
   // R59: a slow station picked by the user (it is never among the candidates)
-  const slowAt = (rt, f) => { const s = SLOW.find((x) => stationKey(x) === stationKey(f)); return s ? candOf(rt, s) : null; };
-  // the car takes at most 11 kW from AC; unknown power of a slow stand = 11
-  const AC_MAX_KW = 11;
-  const standKw = (s) => (s.slow ? Math.min(AC_MAX_KW, s.kw || AC_MAX_KW) : s.kw || 100);
+  const slowAt = (rt, f, radius = 1) => {
+    const s = SLOW.filter((x) => Math.abs(x.lat - f.lat) < 0.003).map((x) => ({ x, d: hav(x, f) })).filter((y) => y.d <= radius).sort((a, b) => a.d - b.d)[0];
+    return s ? candOf(rt, s.x) : null;
+  };
+  // the car has the 22 kW on-board charger (SA-84B); a slow stand of unknown power is counted as 11 kW
+  const AC_MAX_KW = 22, AC_UNKNOWN_KW = 11;
+  const standKw = (s) => (s.slow ? Math.min(AC_MAX_KW, s.kw || AC_UNKNOWN_KW) : s.kw || 100);
   function savedTesla(rt, f) {
     const s = STATIONS.filter((x) => x.op === 'Tesla' && Math.abs(x.lat - f.lat) < 0.003).map((x) => ({ x, d: hav(x, f) }))
       .filter((y) => y.d < (f.op === 'Tesla' ? 150 : 30)).sort((a, b) => a.d - b.d)[0];
@@ -979,7 +1017,7 @@
       const lo = center - tol, hi = center + tol;
       if (ov && ov.key) {                                         // the user picked this station for this window
         const [lat, lon] = ov.key.split(',').map(Number);
-        const c = cands.find((x) => stationKey(x.s) === ov.key) || slowAt(rt, { lat, lon }) || savedTesla(rt, { lat, lon });
+        const c = cands.find((x) => stationKey(x.s) === ov.key) || (hiddenList().some((h) => hav(h, { lat, lon }) < 150) ? null : slowAt(rt, { lat, lon })) || savedTesla(rt, { lat, lon });
         if (c) {
           stops.push({ leg, win, c, alts: [], note: ov.note || null, lo, hi, pickWhy: ov.why || null });
           prev = measure(c, leg, rt, o);
@@ -1227,7 +1265,7 @@
       if (st.done || !(st.kwh > 0) || st.cost != null) continue;
       const abroad = st.c.s.cc && st.c.s.cc !== 'CZ';
       // D36: the network's own price list in that country first (R53), also when its card is not selected
-      const list = abroad ? price(st.c.s, st.at, new Set(CARDS.cards.filter((c) => c.intl && !c.own && !c.plan).map((c) => c.id))) : null;
+      const list = abroad && !st.c.s.slow ? price(st.c.s, st.at, new Set(CARDS.cards.filter((c) => c.intl && !c.own && !c.plan).map((c) => c.id))) : null;
       const cz = abroad && !list ? price({ ...st.c.s, cc: 'CZ' }, st.at) : null;
       const unit = list ? list.czk : cz && cz.czk != null ? cz.czk : maxUnit;
       if (unit == null) continue;
@@ -1313,7 +1351,7 @@
           const p = hillPct(rt, plan.D);
           if (Math.abs(p) < 1) return '';
           const m = Math.round((heightAt(rt, plan.D) - heightAt(rt, 0)) / 10) * 10;
-          return `Kopce: cíl je o ${fmt(Math.abs(m))} m ${m > 0 ? 'výš' : 'níž'}, tam to baterii ${p > 0 ? 'stojí' : 'ušetří'} ${fmt(Math.abs(p), 1)} %. `;
+          return `Kopce cestou tam ${p > 0 ? 'stojí' : 'ušetří'} ${fmt(Math.abs(p), 1)} % baterie${Math.abs(m) >= 50 ? ` (cíl je o ${fmt(Math.abs(m))} m ${m > 0 ? 'výš' : 'níž'})` : ''}. `;
         })() +
         (() => { const n = (lastRun.excluded || {}).hidden || 0;
           return n ? `${n} ${n === 1 ? 'skrytou stanici' : n < 5 ? 'skryté stanice' : 'skrytých stanic'} u trasy appka nenabízí (☰ → Skryté stanice). ` : ''; })() +
@@ -1726,7 +1764,7 @@
     if (st.done) return null;
     const near = slowNear(st.c.s, 5, 3);
     if (!near.length) return null;
-    return el('div', { class: 'alts slow' }, el('p', { class: 'lbl', text: `Pomalé poblíž (AC, auto bere nejvýš ${AC_MAX_KW} kW)` }),
+    return el('div', { class: 'alts slow' }, el('p', { class: 'lbl', text: 'Pomalé poblíž (AC)' }),
       near.map(({ s, km }) => el('div', { class: 'alt' },
         el('div', {}, el('b', { text: slowName(s) }), el('small', { class: 'muted', text: `${fmt(km, 1)} km odsud` })),
         el('button', { type: 'button', class: 'linkish', text: 'Vybrat', onclick: () => swapStop(idx, candOf(lastRun.rt, s)) }))));
@@ -1802,7 +1840,7 @@
   }
 
   function warn800(s) {
-    if (s.slow) return `pomalá (AC), auto bere nejvýš ${AC_MAX_KW} kW`;
+    if (s.slow) return s.kw ? 'pomalá (AC)' : `pomalá (AC), výkon neznámý, počítám ${AC_UNKNOWN_KW} kW`;
     if (s.op === 'Tesla') return 'Tesla: ověř 800 V';
     if (s.kw && s.kw < 150) return 'pod 150 kW: ověř 800 V';
     if (!s.kw) return 'výkon neznámý';
@@ -1996,7 +2034,7 @@
   // rebuild a saved plan: same stations, recomputed battery/time/price; alternatives come from a fresh search
   function planFromStops(rt, cands, o, fixed) {
     const stops = fixed.map((f) => {
-      let c = slowAt(rt, f) || (!f.op || f.op === 'Tesla' ? savedTesla(rt, f) : null) || cands.find((x) => Math.abs(x.s.lat - f.lat) < 0.003 && hav(x.s, f) < 150);
+      let c = f.slow ? slowAt(rt, f, 150) : ((!f.op || f.op === 'Tesla' ? savedTesla(rt, f) : null) || cands.find((x) => Math.abs(x.s.lat - f.lat) < 0.003 && hav(x.s, f) < 150));
       if (!c) {
         const s = { lat: f.lat, lon: f.lon, op: f.op || null, name: f.name || 'Stanice', kw: f.kw || null, fuel: f.fuel || null,
           slow: f.slow || undefined, place: f.place || null, cc: f.cc || 'CZ', ccs: f.ccs || null, fd: f.fd || null };
@@ -2031,7 +2069,7 @@
     dec: (s) => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), (ch) => ch.charCodeAt(0))),
   };
   function tripLink(t) {
-    const data = { v: 1, i: t.input, s: (t.stops || []).map((s) => (Number.isFinite(s.to) ? [s.leg, s.lat, s.lon, s.to] : [s.leg, s.lat, s.lon])) };
+    const data = { v: 1, i: t.input, s: (t.stops || []).map((s) => (s.slow ? [s.leg, s.lat, s.lon, Number.isFinite(s.to) ? s.to : null, 1] : Number.isFinite(s.to) ? [s.leg, s.lat, s.lon, s.to] : [s.leg, s.lat, s.lon])) };
     return `${location.origin}${location.pathname}#cesta=${b64u.enc(JSON.stringify(data))}`;
   }
   function tripFromHash() {
@@ -2050,7 +2088,7 @@
         intKm: +i.intKm || 130, tolKm: Number.isFinite(+i.tolKm) ? +i.tolKm : 20, detour: +i.detour || 1.5,
         atPump: i.atPump !== false, roundTrip: !!i.roundTrip, retTime: /^\d{2}:\d{2}$/.test(i.retTime) ? i.retTime : '16:00' };
       const stops = (Array.isArray(d.s) ? d.s : []).filter((s) => Array.isArray(s) && (s[0] === 'A' || s[0] === 'B') && Number.isFinite(s[1]) && Number.isFinite(s[2]))
-        .slice(0, 30).map(([leg, lat, lon, to]) => ({ leg, lat, lon, to: Number.isFinite(to) && to >= 0 && to <= 100 ? to : undefined }));
+        .slice(0, 30).map(([leg, lat, lon, to, slow]) => ({ leg, lat, lon, slow: slow === 1 ? 1 : undefined, to: Number.isFinite(to) && to >= 0 && to <= 100 ? to : undefined }));
       return { id: newTripId(), saved: false, status: 'plan', input, stops, actual: {} };
     } catch (e) { return null; }
   }
@@ -2510,7 +2548,7 @@
       const open = lastRun.plan.stops.map((st, i) => ({ st, i })).filter((x) => !x.st.empty && !x.st.done);
       const near = open.sort((a, b) => hav(a.st.c.s, c.s) - hav(b.st.c.s, c.s))[0];
       if (near) box.append(el('button', { type: 'button', class: 'linkish', text: `Dát místo zastávky ${lastRun.plan.stops.filter((x) => !x.empty).indexOf(near.st) + 1}`, onclick: () => swapStop(near.i, c) }));
-      L.circleMarker([c.s.lat, c.s.lon], { radius: 5, color: '#5B6470', weight: 1, fillColor: '#9AA3AE', fillOpacity: 0.9 }).bindPopup(box).addTo(layer);
+      L.circleMarker([c.s.lat, c.s.lon], { radius: 4, color: '#5B6470', weight: 1, fillColor: '#9AA3AE', fillOpacity: 0.9 }).bindPopup(box).addTo(layer);
     });
     let k = 0;
     lastRun.plan.stops.forEach((st) => {
@@ -2557,6 +2595,6 @@
   // Test hook: tests/harness.mjs sets window.__NP_TEST__ before loading this script. Nothing happens in the real app.
   if (window.__NP_TEST__) Object.assign(window.__NP_TEST__, { ready: dataReady, route, withTempo, candidates, makePlan,
     energize, measure, sideOk, tripX, chargeMinutes, parseChargeText, price, MAX_TARGET, WIDE_KM, rankWindow, advice,
-    comparison, nearestOnRoute, planFromStops, compareCards, bestCard, cardTip, canCompareCards, tripLink, tripFromHash, sanitizePrefs, minuteFee, isOpen, candOf, swapStop, setTarget, loadHeights, BREAK_FIRST, BREAK_NEXT, lastRun: () => lastRun, curTrip: () => curTrip,
+    comparison, nearestOnRoute, planFromStops, compareCards, bestCard, cardTip, canCompareCards, tripLink, tripFromHash, sanitizePrefs, minuteFee, isOpen, candOf, swapStop, setTarget, loadHeights, standKw, prefs: () => prefs, BREAK_FIRST, BREAK_NEXT, lastRun: () => lastRun, curTrip: () => curTrip,
     setFavs: (list) => { favs = new Set(list); }, data: () => ({ SLOW, STATIONS, CARDS, CAL }) });
 })();

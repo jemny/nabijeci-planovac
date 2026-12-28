@@ -182,8 +182,22 @@ SLOW_COUNTRIES = ("CZ", "SK")
 def export_slow(con, path):
     """AC-only stations (R59): shown near a stop and on the map, never planned by the app."""
     cols, rows = ["lat", "lon", "op", "name", "kw", "place", "cc", "n"], []
+    fast = {}                                    # the AC part of a site that is already listed as a fast one is not a separate station
+    for r in con.execute("SELECT lat, lon, operator FROM stations WHERE has_dc = '1' OR has_dc = 1"):
+        fast.setdefault((round(r["lat"], 3), round(r["lon"], 3)), []).append((r["lat"], r["lon"], r["operator"]))
+
+    def beside_fast(r):
+        y, x = round(r["lat"], 3), round(r["lon"], 3)
+        for dy in (-0.001, 0, 0.001):
+            for dx in (-0.001, 0, 0.001):
+                for lat, lon, op in fast.get((round(y + dy, 3), round(x + dx, 3)), []):
+                    d = (((lat - r["lat"]) * 111000) ** 2 + ((lon - r["lon"]) * 71000) ** 2) ** 0.5
+                    if d < 2 or (d < 50 and op == r["operator"]):
+                        return True
+        return False
+
     for r in con.execute("SELECT * FROM stations WHERE NOT (has_dc = '1' OR has_dc = 1)"):
-        if (r["cc"] or "CZ") not in SLOW_COUNTRIES:
+        if (r["cc"] or "CZ") not in SLOW_COUNTRIES or beside_fast(r):
             continue
         n = r["capacity"]
         rows.append([round(r["lat"], 5), round(r["lon"], 5), r["operator"], r["name"], round(r["ac_kw"], 1) if r["ac_kw"] else None,

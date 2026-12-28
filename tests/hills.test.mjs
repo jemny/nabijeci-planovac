@@ -21,19 +21,22 @@ test('[R60] cíl o 500 m výš spotřebuje víc, o 500 m níž míň; z kopce se
   assert.ok(down > 2 && down < up, `z kopce ${down} %`);
 });
 
-test('[R60] rovina a stejně vysoký cíl nic nemění a cesta tam a zpět se vyrovná', async () => {
-  const flat = await runWith(null, O()), hill = await runWith((f) => 300 + 400 * Math.sin(Math.PI * f), O());
-  assert.ok(Math.abs(flat.socDest - hill.socDest) < 0.01);
+test('[R60] běžné zvlnění nic nemění; velký kopec se cestou dolů nevrátí celý, ani na cestě zpět', async () => {
+  const flat = await runWith(null, O()), small = await runWith((f) => 300 + 60 * Math.sin(Math.PI * f), O()), hill = await runWith((f) => 300 + 400 * Math.sin(Math.PI * f), O());
+  assert.ok(Math.abs(flat.socDest - small.socDest) < 0.01);
+  const loss = flat.socDest - hill.socDest;
+  assert.ok(loss > 0.5 && loss < 1.5, `400 m nahoru a dolů ${loss} %`);
   const a = await runWith(null, O({ roundTrip: true, cons: 14 })), b = await runWith((f) => 200 + 500 * f, O({ roundTrip: true, cons: 14 }));
   assert.ok(b.socDest < a.socDest - 3);
-  if (!b.totalKwh && !a.totalKwh) assert.ok(Math.abs(a.socEnd - b.socEnd) < 0.01);
+  assert.equal(a.totalKwh + b.totalKwh, 0);
+  assert.ok(a.socEnd - b.socEnd > 0.5 && a.socEnd - b.socEnd < 2, `zpět chybí ${a.socEnd - b.socEnd} %`);
 });
 
 test('[R60] souhrn řekne, o kolik je cíl výš a co to stojí; body u startu a cíle se neposílají', async () => {
   let url;
   const setup = (w) => { w.__heights = (u) => { url = u; const n = new URL(u).searchParams.get('latitude').split(',').length; return { elevation: Array.from({ length: n }, (_, i) => 200 + 500 * i / (n - 1)) }; }; };
   const { w, d } = await search({ 'round-trip': false }, { setup });
-  assert.match(d.getElementById('summary').textContent, /Kopce: cíl je o 500 m výš/);
+  assert.match(d.getElementById('summary').textContent, /Kopce cestou tam stojí \d,\d % baterie \(cíl je o 500 m výš\)/);
   const q = new URL(url).searchParams, lat = q.get('latitude').split(','), lon = q.get('longitude').split(',');
   assert.ok(lat.length <= 100);
   for (const p of Object.values(ROUTES['ostrava-praha'])) for (let i = 0; i < lat.length; i++) {
