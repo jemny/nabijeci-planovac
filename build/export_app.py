@@ -120,7 +120,12 @@ MB_TARIFF = {"mbcharge": "S", "mbcharge-m": "M", "mbcharge-l": "L"}   # prices b
 # the day each price was last checked: WattBox comparison of 11. 11. 2026, others at the operator
 PRICE_CHECKED = {"innogy": "2026-12-28", "innogy-adhoc": "2026-12-28", "eon": "2026-11-14", "eon-adhoc": "2026-11-14", "shell-adhoc": "2026-11-14",
                  "lidl-plus": "2026-12-16", "lidl-noapp": "2026-12-16"}
+# price of an AC stand for registered / plain payment, only where known (R59); E.ON's tiers go by power and hold for AC too
+AC_PRICE = {"cez-basic": ("ČEZ", 9.9), "pre-start": ("PRE", 9.0), "mol": ("MOL", 8.3), "chargee": ("Chargee", 8.0),
+            "lidl-noapp": ("Lidl", 8.5), "innogy": ("innogy", 9.9), "innogy-adhoc": ("innogy", 10.9)}
 for _c in CARDS:
+    if _c["id"] in AC_PRICE:
+        _c["ac"] = dict([AC_PRICE[_c["id"]]])
     _c["checked"] = PRICE_CHECKED.get(_c["id"], "2026-11-11")
 
 # what the user has today (memory user-charging-cards) – the app's default selection
@@ -171,6 +176,23 @@ def fuel_brand(raw):
     return raw.strip()[:30]
 
 
+SLOW_COUNTRIES = ("CZ", "SK")
+
+
+def export_slow(con, path):
+    """AC-only stations (R59): shown near a stop and on the map, never planned by the app."""
+    cols, rows = ["lat", "lon", "op", "name", "kw", "place", "cc", "n"], []
+    for r in con.execute("SELECT * FROM stations WHERE NOT (has_dc = '1' OR has_dc = 1)"):
+        if (r["cc"] or "CZ") not in SLOW_COUNTRIES:
+            continue
+        n = r["capacity"]
+        rows.append([round(r["lat"], 5), round(r["lon"], 5), r["operator"], r["name"], round(r["ac_kw"], 1) if r["ac_kw"] else None,
+                     ", ".join(x for x in (r["address"], r["city"]) if x) or None, r["cc"] or "CZ", int(n) if n else None])
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump({"cols": cols, "rows": rows}, f, ensure_ascii=False, separators=(",", ":"))
+    return len(rows)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--calibration", default=DEFAULT_CAL)
@@ -196,6 +218,8 @@ def main():
                      (r["fuel_svc"] if "fuel_svc" in r.keys() else None) if r["fuel_brand"] else None])
     with open(os.path.join(APP_DATA, "stations.json"), "w", encoding="utf-8") as f:
         json.dump({"cols": cols, "rows": rows}, f, ensure_ascii=False, separators=(",", ":"))
+
+    export_slow(con, os.path.join(APP_DATA, "stations-slow.json"))
 
     with open(os.path.join(APP_DATA, "prices.json"), "w", encoding="utf-8") as f:
         json.dump(PRICES, f, ensure_ascii=False, indent=1)

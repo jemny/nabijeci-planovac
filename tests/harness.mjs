@@ -49,6 +49,10 @@ export async function loadApp({ prefs = {}, url = 'https://planovac.test/', stor
       return response(JSON.parse(readFileSync(path.join(FIX, `route-${name}.json`), 'utf8')));
     }
     if (u.startsWith('version.json')) return response({ version: 'test' });
+    if (u.includes('api.open-meteo.com/v1/elevation')) {       // R60: flat unless a test sets w.__heights
+      const n = new URL(u).searchParams.get('latitude').split(',').length;
+      return response(w.__heights ? w.__heights(u) : { elevation: Array(n).fill(200) });
+    }
     if (u.includes('api.open-meteo.com')) {                    // R45: fair weather unless a test sets w.__weather
       (w.__wxUrls = w.__wxUrls || []).push(u);
       return response((w.__weather || ((x) => weatherBody(x, () => ({}))))(u));

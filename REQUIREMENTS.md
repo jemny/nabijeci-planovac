@@ -209,6 +209,12 @@ Uživatel 16. 12. 2026 vybral „Itálie, Chorvatsko a úřední registry“ (D4
 ### R58 — innogy Charge
 Rychlé stanice innogy v ČR (innogy Energo, skupina MVM) jsou vlastní síť „innogy“, ne E.ON. V ☰ je karta **innogy Charge (registrace)** 12,90 Kč/kWh a **innogy bez registrace** 13,90 Kč/kWh, obě pro DC nad 22 kW podle ceníku od 1. 4. 2026. Zdarma je 90 minut do 149 kW a 30 minut od 150 kW, pak 2 Kč/min. Karty nejsou vybrané samy. V cizině zůstávají bývalé stanice innogy pod E.ON. (D46) Hlídá to tests/innogy.test.mjs.
 
+### R59 — Pomalé stanice
+Appka ukazuje i pomalé stanice (jen AC) v ČR a na Slovensku (`stations-slow.json`): u zastávky až 3 do 5 km pod „Pomalé poblíž“ a na mapě šedé tečky do 5 km od trasy. Sama je nikdy nevybere, vybírají se ručně. Auto bere ze střídavého proudu nejvýš 11 kW, tolik se počítá i u stanice bez známého výkonu. Cena je cena za AC; kde ji neznáme, appka odkáže na aplikaci. (D48) Hlídá to tests/slow-stations.test.mjs.
+
+### R60 — Kopce ve spotřebě
+Plán počítá s nadmořskou výškou trasy (Open-Meteo, Copernicus DEM, nejvýš 100 bodů). Počítá se rozdíl výšky proti startu, protože běžné zvlnění už je v naměřené průměrné spotřebě: hmotnost 2 150 kg (2 070 kg podle listu auta + náklad), do kopce se ztrátou 10 %, z kopce se vrátí 80 %. Souhrn to řekne, když jde o 1 % baterie a víc. Když se výšky nenačtou, počítá se rovina a souhrn to řekne. Neposílá se žádný bod blíž než 3 km od startu, cíle a míst „přes“, takže poslední 3 km se berou jako rovina. (D49) Hlídá to tests/hills.test.mjs.
+
 ## Rozpracované
 
 Schválený požadavek, na kterém se pracuje, je tady i se svým rozhodnutím, dokud nemá testy; pak se přesune do „Požadavky“ a „Rozhodnutí“.
@@ -268,6 +274,8 @@ Volby, které padly mezi variantami. Mění se jen zadáním uživatele.
 - **D45 (21. 12. 2026, uživatel vybral E a A: „zrusit tyhle limity“):** testy nepočítají znaky textu na stránce (R47). Zrušené limity v tests/less-text.test.mjs: souhrn 160, věta v ☰ nastavení 110, prázdné okno 90. Čísla nebyla od uživatele. Limit souhrnu zastavil 21. 12. nasazení, protože souhrn prodloužila věta o starých datech (R48). Testy dál hlídají, co v textu být má a nemá. Nevybráno: A (test délky s čerstvými daty), B (kratší věta o Teslách), C (datum na vlastní řádek), D (nechat a počkat).
 - **D46 (28. 12. 2026, uživatel: „V nabijeci aplikaci nevidim innogy charge“):** síť a karta innogy (R58, R35). Stanice innogy byly chybně počítané cenou E.ON. Kvůli tomu má test `[R35] cards.json: poplatek za minuty jen z ověřeného ceníku` v seznamu ověřených ceníků i innogy. Rozhodl jsem k tomu sám: karta není vybraná sama, protože nevím, jestli ji uživatel má.
 - **D47 (28. 12. 2026, oprava chyby, rozhodl jsem sám):** do průměrné spotřeby za 30 dní (R7, D42) se nepočítá úsek, ve kterém baterie přibyla o víc než 2 %, protože se při něm nabíjelo. Záznam z 21. 12. 2026 (72 → 97 %) stáhl průměr z 22,2 na 18,0 kWh/100 km a od 22. 12. kvůli tomu padaly testy R37 a nic se nenasadilo. Hlídá to test sběrače ve skillu ev-trip-cost.
+- **D48 (28. 12. 2026, uživatel: „At apliakce ukazuje i ty pomale, nikdy nevis, kdy budou potreba“, návrh potvrdil „Vse“):** pomalé stanice (R59). Rozhodl jsem k tomu sám: na mapě jen do 5 km od trasy.
+- **D49 (28. 12. 2026, uživatel vybral „Vse“, tedy i kopce):** výškový profil ve spotřebě (R60). Mění D7 = B v části o kopcích; počasí spotřebu dál nemění. Rozhodl jsem k tomu sám: účinnosti 90 % a 80 % jsou odhad, výrobce je neuvádí.
 
 ## Otevřené rozpory
 

@@ -6,6 +6,7 @@
   // ------------------------------------------------------------------ constants & prefs
   const OSRM = 'https://router.project-osrm.org/route/v1/driving/';
   const METEO = 'https://api.open-meteo.com/v1/forecast';   // R45: free, no key
+  const ELEV = 'https://api.open-meteo.com/v1/elevation';    // R60: heights of points on the route (Copernicus DEM, 90 m)
   const WX_STEP_KM = 25, WX_EDGE_KM = 3, WX_DAYS = 16;
   const PHOTON = 'https://photon.komoot.io/api/';
   const BREAK_FIRST = 10, BREAK_NEXT = 5;   // R17: first stop of the day 10 min, every further stop 5 min
@@ -13,7 +14,7 @@
   const MAX_TARGET = 90;         // don't plan charging above this in one stop
   const SOFT_MIN = 10;           // also show stops up to 10 min outside the window (marked)
   const FAV_DETOUR_KM = 3;       // a favourite pump this far off the route is still offered (never picked) next to a stop
-  const APP_VERSION = '2026-12-28a';
+  const APP_VERSION = '2026-12-28b';
   const PREFS_KEY = 'np.prefs.v1';
   const DEFAULT_FAVS = ['MOL', 'ORLEN'];
   const GENERIC_BRANDS = new Set(['pumpa', 'Pumpa', 'Innogy', 'CNG zemní plyn']);
@@ -87,11 +88,16 @@
   });
 
   // ------------------------------------------------------------------ data
+  let SLOW = [];                  // R59: AC-only stations, shown but never planned
   let STATIONS = [], CARDS = null, CAL = null, META = null;
   let selCards = new Set();
   const dataReady = Promise.all(['stations', 'cards', 'calibration', 'meta'].map((n) =>
     fetch(`data/${n}.json`, { cache: 'no-cache' }).then((r) => { if (!r.ok) throw new Error(n); return r.json(); })))
-    .then(([st, cards, cal, meta]) => {
+    .then(async ([st, cards, cal, meta]) => {
+      try {
+        const r = await fetch('data/stations-slow.json', { cache: 'no-cache' }), sl = await r.json();
+        SLOW = sl.rows.map((x) => ({ ...Object.fromEntries(sl.cols.map((c, i) => [c, x[i]])), slow: 1 }));
+      } catch (e) { SLOW = []; }     // the planner works without them
       STATIONS = st.rows.map((r) => Object.fromEntries(st.cols.map((c, i) => [c, r[i]])));
       CARDS = cards; CAL = cal; META = meta;
       const known = new Set(CARDS.cards.map((c) => c.id));
@@ -195,6 +201,15 @@
     const opts = [];
     for (const card of CARDS.cards) {
       if (only ? !only.has(card.id) : !selCards.has(card.id)) continue;
+      if (st.slow) {   // R59: the price lists above are for DC; an AC price only where it is known
+        const ac = !abroad && card.ac && card.ac[op];
+        if (ac) { opts.push({ czk: ac, card: card.name, label: 'AC, poplatek za dlouhé stání ověř v aplikaci', how: 'vlastní síť' }); continue; }
+        if (!(op === 'E.ON' && !abroad && card.own && card.own[op])) {
+          if ((card.own && card.own[op]) || (card.roam && card.roam[op]) || (card.intl && card.intl[st.cc] && card.intl[st.cc][op]) || 'anywhere' in card)
+            opts.push({ czk: null, card: card.name, label: 'cenu AC ukáže aplikace', how: 'vlastní síť' });
+          continue;
+        }
+      }
       let tiers, how = 'vlastní síť';
       if (abroad) {  // CZ price lists don't apply abroad: known roaming prices, otherwise "price in the app"
         // R53: the network's own price in this country (its card or app), CZK by the ČNB rate from the data
@@ -637,6 +652,50 @@
     routeBlocks.set(rt, out);
     return out;
   }
+  /* R60: heights along the route, at most 100 points, none closer than 3 km to the start, the destination or a "přes" place
+     (like the weather, R45), rounded to about 100 m. A failure means a plan on the flat, and the summary says so. */
+  const heightCache = new Map();
+  async function loadHeights(raw, pts) {
+    const D = raw.distance / 1000, step = Math.max(2, D / 90), list = [];
+    let i = 0;
+    for (let km = WX_EDGE_KM; km <= D - WX_EDGE_KM && list.length < 100; km += step) {
+      while (i < raw.cumD.length - 1 && raw.cumD[i] < km * 1000) i += 1;
+      const p = { lat: Math.round(raw.line[i].lat * 1000) / 1000, lon: Math.round(raw.line[i].lon * 1000) / 1000 };
+      if (pts.some((x) => hav(x, p) < WX_EDGE_KM * 1000)) continue;
+      list.push({ ...p, km });
+    }
+    if (list.length < 2) { raw.heights = null; return raw; }   // too short for hills to matter
+    const url = `${ELEV}?latitude=${list.map((p) => p.lat).join(',')}&longitude=${list.map((p) => p.lon).join(',')}`;
+    const ctl = typeof AbortController === 'function' ? new AbortController() : null, timer = setTimeout(() => ctl && ctl.abort(), 6000);
+    try {
+      let e = heightCache.get(url);
+      if (!e) {
+        const r = await fetch(url, ctl ? { signal: ctl.signal } : {});
+        if (!r.ok) throw new Error(`výšky ${r.status}`);
+        e = (await r.json()).elevation;
+        if (!Array.isArray(e) || e.length !== list.length || !e.every(Number.isFinite)) throw new Error('výšky');
+        heightCache.set(url, e);
+      }
+      // median of 3: a single point in a valley under a bridge or on a hill above a tunnel is not the road
+      const mid = (a, b, c) => Math.max(Math.min(a, b), Math.min(Math.max(a, b), c));
+      raw.heights = list.map((p, k) => ({ km: p.km, h: k && k < e.length - 1 ? mid(e[k - 1], e[k], e[k + 1]) : e[k] }));
+    } catch (err) { raw.heights = null; raw.heightsFailed = true; } finally { clearTimeout(timer); }
+    return raw;
+  }
+  function heightAt(rt, x) {                                    // m, x = km of the whole trip (there, then back)
+    const H = rt.heights, D = rt.distance / 1000, km = x <= D ? x : 2 * D - x;
+    if (km <= H[0].km) return H[0].h;
+    for (let k = 1; k < H.length; k++) if (km <= H[k].km) return H[k - 1].h + (H[k].h - H[k - 1].h) * (km - H[k - 1].km) / (H[k].km - H[k - 1].km);
+    return H[H.length - 1].h;
+  }
+  /* Battery % for the height difference from the start. Only the difference counts: ordinary ups and downs are already in the
+     measured average consumption (R7). Up costs more than the energy itself (drive losses), down gives back only a part. */
+  const CAR_KG = 2150, UP = 1 / 0.9, DOWN = 0.8;                // 2 070 kg by the car's data sheet (EU, with a driver) + luggage
+  function hillPct(rt, x) {
+    if (!rt.heights) return 0;
+    const dh = heightAt(rt, x) - heightAt(rt, 0);
+    return CAR_KG * 9.81 * dh * (dh > 0 ? UP : DOWN) / 3.6e6 / (CAL.battery_kwh || 85) * 100;
+  }
   function nearestOnRoute(rt, p) {
     const kx = 111320 * Math.cos(p.lat * Math.PI / 180), ky = 110540;
     let best = { dist: Infinity, t: 0, d: 0 };
@@ -774,7 +833,7 @@
     setStatus('Počítám trasu…'); $('btn-go').disabled = true;
     let raw;
     try {
-      raw = await route(pts);
+      raw = await loadHeights(await route(pts), pts);
     } catch (err) {
       setStatus(`Trasu se nepodařilo spočítat (${err.message}). Zkus to za chvíli, nebo uprav místa.`, true);
       $('btn-go').disabled = false; return;
@@ -799,6 +858,11 @@
   const TESLA_MIN_KW = 500;
   const candOf = (rt, s) => { const n = nearestOnRoute(rt, s), km = 2 * n.dist / 1000; return { s, n, detourMin: km / 40 * 60, detourKm: km }; };
   // R55: a Tesla that is already in a saved trip or picked by the user stays, although candidates() leaves it out
+  // R59: a slow station picked by the user (it is never among the candidates)
+  const slowAt = (rt, f) => { const s = SLOW.find((x) => stationKey(x) === stationKey(f)); return s ? candOf(rt, s) : null; };
+  // the car takes at most 11 kW from AC; unknown power of a slow stand = 11
+  const AC_MAX_KW = 11;
+  const standKw = (s) => (s.slow ? Math.min(AC_MAX_KW, s.kw || AC_MAX_KW) : s.kw || 100);
   function savedTesla(rt, f) {
     const s = STATIONS.filter((x) => x.op === 'Tesla' && Math.abs(x.lat - f.lat) < 0.003).map((x) => ({ x, d: hav(x, f) }))
       .filter((y) => y.d < (f.op === 'Tesla' ? 150 : 30)).sort((a, b) => a.d - b.d)[0];
@@ -843,12 +907,12 @@
      with about the reserve. That is exact enough to apply the charger-tier rule while picking stations. */
   function socModel(rt, o) {
     const D = rt.distance / 1000, CAP = CAL.battery_kwh || 85;
-    const pct = (km) => km * o.cons / CAP;
+    const use = (a, b) => (b - a) * o.cons / CAP + hillPct(rt, b) - hillPct(rt, a);
     const endX = o.roundTrip ? 2 * D : D;
     const stepKm = o.byKm ? o.interval : o.interval * D / (rt.duration / 60);
     return (x) => {
-      const arrive = Math.max(o.reserve, o.soc0 - pct(x));
-      const need = Math.min(MAX_TARGET, pct(Math.min(stepKm, Math.max(0, endX - x))) + o.reserve);
+      const arrive = Math.max(o.reserve, o.soc0 - use(0, x));
+      const need = Math.min(MAX_TARGET, Math.max(0, use(x, Math.min(endX, x + stepKm))) + o.reserve);
       return { arrive, add: need - arrive > 2 ? Math.max(need, Math.min(80, arrive + 8)) - arrive : 0 };
     };
   }
@@ -915,7 +979,7 @@
       const lo = center - tol, hi = center + tol;
       if (ov && ov.key) {                                         // the user picked this station for this window
         const [lat, lon] = ov.key.split(',').map(Number);
-        const c = cands.find((x) => stationKey(x.s) === ov.key) || savedTesla(rt, { lat, lon });
+        const c = cands.find((x) => stationKey(x.s) === ov.key) || slowAt(rt, { lat, lon }) || savedTesla(rt, { lat, lon });
         if (c) {
           stops.push({ leg, win, c, alts: [], note: ov.note || null, lo, hi, pickWhy: ov.why || null });
           prev = measure(c, leg, rt, o);
@@ -994,6 +1058,12 @@
   function fixRange(rt, cands, o, plan) {
     const D = rt.distance / 1000, endX = o.roundTrip ? 2 * D : D;
     const ppk = o.cons / (CAL.battery_kwh || 85);   // % of battery per km
+    const reachOf = (from, avail) => {                          // how far (km of the trip) `avail` % gets you from `from`
+      if (!rt.heights) return from + avail / ppk;
+      const base = hillPct(rt, from);
+      for (let x = from; x < endX; x += 1) if ((x - from) * ppk + hillPct(rt, x) - base > avail) return x - 1;
+      return endX + Math.max(0, avail - ((endX - from) * ppk + hillPct(rt, endX) - base)) / ppk;
+    };
     const legs = o.roundTrip ? ['A', 'B'] : ['A'];
     const useless = (s) => s.note === 'kvůli dojezdu' && !s.done && !s.userTarget && !(s.kwh > 0);
     for (let k = 0; k < 6 && plan.stops.some(useless); k++) plan = energize(rt, plan.stops.filter((s) => !useless(s)), o);
@@ -1004,19 +1074,19 @@
       for (let i = 0; i < real.length && !prob; i++) {
         const s = real[i], key = `${s.leg}:${stationKey(s.c.s)}`;
         if (skip.has(key)) continue;
-        if (s.short) { const from = tripX(s, rt); prob = { key, from, reach: from + (MAX_TARGET - o.reserve) / ppk, limit: s.needX }; }
+        if (s.short) { const from = tripX(s, rt); prob = { key, from, reach: reachOf(from, MAX_TARGET - o.reserve), limit: s.needX }; }
         else if (s.arrive < o.reserve - 3) {
           const p = real[i - 1], from = p ? tripX(p, rt) : 0;
-          prob = { key, from, reach: from + ((p ? p.target : o.soc0) - o.reserve) / ppk, limit: tripX(s, rt) };
+          prob = { key, from, reach: reachOf(from, (p ? p.target : o.soc0) - o.reserve), limit: tripX(s, rt) };
         }
       }
       if (!prob && !skip.has('dest') && o.roundTrip && plan.socDest < resDest(o) - 3) {   // R42: the destination of a round trip
         const before = real.filter((s) => s.leg === 'A'), p = before[before.length - 1], from = p ? tripX(p, rt) : 0;
-        prob = { key: 'dest', from, reach: from + ((p ? p.target : o.soc0) - o.reserve) / ppk, limit: D };
+        prob = { key: 'dest', from, reach: reachOf(from, (p ? p.target : o.soc0) - o.reserve), limit: D };
       }
       if (!prob && !skip.has('end') && (o.roundTrip ? plan.socEnd : plan.socDest) < resDest(o) - 3) {
         const p = real[real.length - 1], from = p ? tripX(p, rt) : 0;
-        prob = { key: 'end', from, reach: from + ((p ? p.target : o.soc0) - o.reserve) / ppk, limit: endX };
+        prob = { key: 'end', from, reach: reachOf(from, (p ? p.target : o.soc0) - o.reserve), limit: endX };
       }
       if (!prob) break;
       const used = new Set(real.map((s) => `${s.leg}:${stationKey(s.c.s)}`));
@@ -1060,6 +1130,8 @@
     let consF = 1, baseUsed = 0, realUsed = 0;
     const pctBase = (km) => km * o.cons / CAP;
     const pct = (km) => pctBase(km) * consF;
+    const hill = (a, b) => hillPct(rt, b) - hillPct(rt, a);     // R60
+    const leg = (a, b) => pct(b - a) + hill(a, b);
     const xOf = (st) => (st.leg === 'A' ? st.c.n.d / 1000 : D + (D - st.c.n.d / 1000));
     const endX = o.roundTrip ? 2 * D : D;
     const real = stops.filter((st) => !st.empty);
@@ -1075,26 +1147,26 @@
       if (st.pickWhy) st.why.push(st.pickWhy);
       if (st.note === 'kvůli dojezdu') st.why.push('Zastávka navíc mimo tvé okno: bez ní by baterie nestačila.');
       if (st.note === 'vybráno mimo okno') st.why.push('Tuhle stanici jsi vybral sám mimo okno.');
-      if (st.leg === 'B' && socDest == null) socDest = soc - pct(D - prevX);
-      st.planArrive = soc - pct(x - prevX) - pct(st.c.detourKm / 2);
+      if (st.leg === 'B' && socDest == null) socDest = soc - leg(prevX, D);
+      st.planArrive = soc - leg(prevX, x) - pct(st.c.detourKm / 2);
       if (act && Number.isFinite(act.socFrom)) {
-        const base = pctBase(x - prevX + st.c.detourKm / 2), used = soc - act.socFrom;
+        const base = pctBase(x - prevX + st.c.detourKm / 2), used = soc - act.socFrom - hill(prevX, x);
         if (base > 3) { baseUsed += base; realUsed += used; consF = Math.min(1.6, Math.max(0.6, realUsed / baseUsed)); }
         st.arrive = act.socFrom;
       } else st.arrive = st.planArrive;
       const nextX = next ? xOf(next) : endX;
-      st.need = pct(nextX - x) + pct(st.c.detourKm / 2) + (next ? o.reserve + pct(next.c.detourKm / 2) : resDest(o));
+      st.need = leg(x, nextX) + pct(st.c.detourKm / 2) + (next ? o.reserve + pct(next.c.detourKm / 2) : resDest(o));
       st.needX = nextX;                                        // the point this stop has to get you to
       // R42: on a round trip, the last stop before the destination also has to get you there with "Do cíle dojet s"
       if (o.roundTrip && st.leg === 'A' && (!next || next.leg === 'B')) {
-        const toDest = pct(D - x) + pct(st.c.detourKm / 2) + resDest(o);
+        const toDest = leg(x, D) + pct(st.c.detourKm / 2) + resDest(o);
         if (toDest > st.need) { st.need = toDest; st.needX = D; }
       }
       st.done = !!(act && Number.isFinite(act.socTo));
       if (st.done) {
         st.target = act.socTo;
         st.kwh = Number.isFinite(act.kwh) ? act.kwh : Math.max(0, st.target - st.arrive) * KPP;
-        st.chargeMin = Number.isFinite(act.min) ? act.min : (st.target > st.arrive ? chargeMinutes(Math.max(0, st.arrive), st.target, st.c.s.kw || 100) : 0);
+        st.chargeMin = Number.isFinite(act.min) ? act.min : (st.target > st.arrive ? chargeMinutes(Math.max(0, st.arrive), st.target, standKw(st.c.s)) : 0);
         st.short = false;
         st.nextArrive = st.target - (st.need - (next ? o.reserve : resDest(o)));   // what the logged charge leaves for the next leg
         logged += 1;
@@ -1123,7 +1195,7 @@
           st.why.push(ut > st.arrive + 0.5 ? `Plán navrhl ${fmt(st.planTarget)} %, nastavil jsi ${fmt(st.target)} %.`
             : `Plán navrhl ${fmt(st.planTarget)} %, nastavil jsi ${fmt(ut)} %, ale přijedeš už s ~${fmt(st.arrive)} %, takže se tu nenabíjí.`);
         } else st.why.push(...whyAuto);
-        const kw = st.c.s.kw || 100;
+        const kw = standKw(st.c.s);
         st.chargeMin = st.target > st.arrive ? chargeMinutes(Math.max(0, st.arrive), st.target, kw) : 0;
         st.kwh = Math.max(0, st.target - st.arrive) * KPP;
         st.nextArrive = null;
@@ -1170,8 +1242,8 @@
         : `Cenu tady neznám, odhadem ${fmt(unit, 2)} Kč/kWh jako nejdražší zastávka cesty.`);
     }
     priceUnknown = real.some((x) => x.kwh > 0 && x.cost == null);
-    if (socDest == null) socDest = soc - pct(D - prevX);
-    const socEnd = soc - pct(endX - prevX);
+    if (socDest == null) socDest = soc - leg(prevX, D);
+    const socEnd = soc - leg(prevX, endX);
     real.forEach((st, i) => {
       if (!st.done) return;
       const nx = real[i + 1];
@@ -1183,7 +1255,7 @@
     const arriveHome = o.roundTrip ? new Date(backAt().getTime() + (T + clockB) * 60000) : null;
     return { stops, D, T, socDest, socEnd, arriveDest, arriveHome, totalMin, totalCzk, totalKwh, priceUnknown, priceEstimated, short,
       retDepart: o.roundTrip ? backAt() : null, retLate: o.roundTrip && backAt().getTime() > o.retDepart.getTime() + 60000,
-      noChargeEnd: o.soc0 - pctBase(endX), logged, consReal: baseUsed > 3 ? o.cons * consF : null };
+      noChargeEnd: o.soc0 - pctBase(endX) - hill(0, endX), logged, consReal: baseUsed > 3 ? o.cons * consF : null };
   }
 
   function altStand(st) {
@@ -1236,6 +1308,13 @@
         (plan.consReal ? `Podle zapsaných nabíjení jezdíš za ~${fmt(plan.consReal, 1)} kWh/100 km (plán ${fmt(o.cons, 1)}), zbytek plánu je podle toho přepočítaný. ` : '') +
         (CAL.cons_recent && !prefs.consCustom && Math.abs(o.cons - CAL.cons_recent.kwh_100km) < 0.05
           ? `Spotřeba ${fmt(o.cons, 1)} (naměřená). ` : '') +
+        (() => {                                                // R60
+          if (rt.heightsFailed) return 'Výšky trasy se nenačetly, počítám rovinu. ';
+          const p = hillPct(rt, plan.D);
+          if (Math.abs(p) < 1) return '';
+          const m = Math.round((heightAt(rt, plan.D) - heightAt(rt, 0)) / 10) * 10;
+          return `Kopce: cíl je o ${fmt(Math.abs(m))} m ${m > 0 ? 'výš' : 'níž'}, tam to baterii ${p > 0 ? 'stojí' : 'ušetří'} ${fmt(Math.abs(p), 1)} %. `;
+        })() +
         (() => { const n = (lastRun.excluded || {}).hidden || 0;
           return n ? `${n} ${n === 1 ? 'skrytou stanici' : n < 5 ? 'skryté stanice' : 'skrytých stanic'} u trasy appka nenabízí (☰ → Skryté stanice). ` : ''; })() +
         (() => { const n = (lastRun.excluded || {}).wrongSide || 0;
@@ -1574,6 +1653,7 @@
         el('dt', { text: 'Zastávka' }), el('dd', { text: `${fmt(st.stopMin)} min (přestávka ${st.breakMin} min)` })),
       alts,
       nearList(st, idx),
+      slowList(st, idx),
       el('button', { type: 'button', class: 'link-btn hide-btn', text: 'Tuhle nechci (už nenabízet)', onclick: () => hideStation(s) }));
     return el('article', { class: `stop-card${charge ? ' charge' : ''}${st.done ? ' done' : ''}` },
       el('div', { class: 'stop-head' },
@@ -1632,6 +1712,24 @@
         el('div', {}, el('b', { text: `${c.s.fuel || 'Stanice'} ${townOf(c.s)} · ${c.s.op || '?'}${c.s.kw ? ` ${c.s.kw} kW` : ''}` }),
           el('small', { class: 'muted', text: `${fmt(km, 1)} km odsud` })),
         el('button', { type: 'button', class: 'linkish', text: 'Vybrat', onclick: () => swapStop(idx, c) }))));
+  }
+
+  // R59: up to 3 nearest slow (AC) stations within 5 km, apart from the fast ones
+  const slowName = (s) => `${s.op || s.name || 'Pomalá nabíječka'}${townOf(s) ? ` ${townOf(s)}` : ''} · ${s.kw ? `${fmt(s.kw)} kW` : 'výkon neznámý'}`;
+  function slowNear(p, km, max) {
+    const hidden = hiddenList();
+    return SLOW.filter((s) => Math.abs(s.lat - p.lat) < km / 100 && Math.abs(s.lon - p.lon) < km / 60)
+      .map((s) => ({ s, km: hav(p, s) / 1000 })).filter((x) => x.km > 0.01 && x.km <= km && !hidden.some((h) => hav(h, x.s) < 150))
+      .sort((a, b) => a.km - b.km).slice(0, max);
+  }
+  function slowList(st, idx) {
+    if (st.done) return null;
+    const near = slowNear(st.c.s, 5, 3);
+    if (!near.length) return null;
+    return el('div', { class: 'alts slow' }, el('p', { class: 'lbl', text: `Pomalé poblíž (AC, auto bere nejvýš ${AC_MAX_KW} kW)` }),
+      near.map(({ s, km }) => el('div', { class: 'alt' },
+        el('div', {}, el('b', { text: slowName(s) }), el('small', { class: 'muted', text: `${fmt(km, 1)} km odsud` })),
+        el('button', { type: 'button', class: 'linkish', text: 'Vybrat', onclick: () => swapStop(idx, candOf(lastRun.rt, s)) }))));
   }
 
   // R46 (D9 = B): the pump's shop is closed when you arrive → say so and offer pumps in the window that are open; never swap by itself
@@ -1704,6 +1802,7 @@
   }
 
   function warn800(s) {
+    if (s.slow) return `pomalá (AC), auto bere nejvýš ${AC_MAX_KW} kW`;
     if (s.op === 'Tesla') return 'Tesla: ověř 800 V';
     if (s.kw && s.kw < 150) return 'pod 150 kW: ověř 800 V';
     if (!s.kw) return 'výkon neznámý';
@@ -1815,7 +1914,7 @@
       detour: o.detourKm, atPump: o.atPump, roundTrip: o.roundTrip, retTime: $('ret-time').value };
   }
   const tripStops = (plan) => plan.stops.filter((s) => !s.empty).map((s) => ({ leg: s.leg, lat: r5(s.c.s.lat), lon: r5(s.c.s.lon),
-    op: s.c.s.op, kw: s.c.s.kw, fuel: s.c.s.fuel, name: s.c.s.name, place: s.c.s.place, cc: s.c.s.cc, ccs: s.c.s.ccs, fd: s.c.s.fd,
+    op: s.c.s.op, kw: s.c.s.kw, fuel: s.c.s.fuel, name: s.c.s.name, place: s.c.s.place, cc: s.c.s.cc, ccs: s.c.s.ccs, fd: s.c.s.fd, slow: s.c.s.slow,
     to: Number.isFinite(targets[stopKey(s)]) ? targets[stopKey(s)] : undefined }));
   function tripName(inp) {
     const a = (inp.places[0].label || 'Start').split(',')[0], b = (inp.places[inp.places.length - 1].label || 'Cíl').split(',')[0];
@@ -1888,7 +1987,7 @@
     setStatus('Počítám trasu…');
     const pts = places.filter((p) => p.lat != null);
     let raw;
-    try { raw = await route(pts); } catch (err) { setStatus(`Trasu se nepodařilo spočítat (${err.message}). Zkus to za chvíli.`, true); return; }
+    try { raw = await loadHeights(await route(pts), pts); } catch (err) { setStatus(`Trasu se nepodařilo spočítat (${err.message}). Zkus to za chvíli.`, true); return; }
     setStatus(fromLink ? 'Cesta z odkazu. Ulož si ji tlačítkem „Uložit cestu“, ať ji máš v telefonu i bez odkazu.' : '');
     runPlan(raw, pts, readOptions(), t.stops);
     setFormCollapsed(true);
@@ -1897,10 +1996,10 @@
   // rebuild a saved plan: same stations, recomputed battery/time/price; alternatives come from a fresh search
   function planFromStops(rt, cands, o, fixed) {
     const stops = fixed.map((f) => {
-      let c = (!f.op || f.op === 'Tesla' ? savedTesla(rt, f) : null) || cands.find((x) => Math.abs(x.s.lat - f.lat) < 0.003 && hav(x.s, f) < 150);
+      let c = slowAt(rt, f) || (!f.op || f.op === 'Tesla' ? savedTesla(rt, f) : null) || cands.find((x) => Math.abs(x.s.lat - f.lat) < 0.003 && hav(x.s, f) < 150);
       if (!c) {
         const s = { lat: f.lat, lon: f.lon, op: f.op || null, name: f.name || 'Stanice', kw: f.kw || null, fuel: f.fuel || null,
-          place: f.place || null, cc: f.cc || 'CZ', ccs: f.ccs || null, fd: f.fd || null };
+          slow: f.slow || undefined, place: f.place || null, cc: f.cc || 'CZ', ccs: f.ccs || null, fd: f.fd || null };
         const n = nearestOnRoute(rt, s);
         c = { s, n, detourMin: (2 * n.dist / 1000) / 40 * 60, detourKm: 2 * n.dist / 1000 };
       }
@@ -2389,6 +2488,11 @@
     });
     return leafletLoading;
   }
+  const SLOW_MAP_KM = 5;
+  function slowOnRoute(rt) {
+    const { cells } = memoOf(rt), hidden = hiddenList();
+    return SLOW.filter((s) => cells.has(cellOf(s.lat, s.lon)) && stationOnRoute(rt, s).dist <= SLOW_MAP_KM * 1000 && !hidden.some((h) => hav(h, s) < 150)).map((s) => candOf(rt, s));
+  }
   async function drawMap() {
     if (!lastRun) return;
     await loadLeaflet();
@@ -2401,6 +2505,13 @@
     const line = L.polyline(lastRun.rt.line.map((p) => [p.lat, p.lon]), { color: '#005EA8', weight: 5, opacity: 0.85 }).addTo(layer);
     lastRun.pts.forEach((p, i) => L.circleMarker([p.lat, p.lon], { radius: 7, color: '#1B1F24', fillColor: i === lastRun.pts.length - 1 ? '#005EA8' : '#fff', fillOpacity: 1 })
       .bindTooltip(p.label || '').addTo(layer));
+    slowOnRoute(lastRun.rt).forEach((c) => {                 // R59: grey dots, picked only by hand
+      const box = el('div', {}, el('b', { text: slowName(c.s) }), el('p', { text: `pomalá (AC), ${fmt(c.n.dist / 1000, 1)} km od trasy` }));
+      const open = lastRun.plan.stops.map((st, i) => ({ st, i })).filter((x) => !x.st.empty && !x.st.done);
+      const near = open.sort((a, b) => hav(a.st.c.s, c.s) - hav(b.st.c.s, c.s))[0];
+      if (near) box.append(el('button', { type: 'button', class: 'linkish', text: `Dát místo zastávky ${lastRun.plan.stops.filter((x) => !x.empty).indexOf(near.st) + 1}`, onclick: () => swapStop(near.i, c) }));
+      L.circleMarker([c.s.lat, c.s.lon], { radius: 5, color: '#5B6470', weight: 1, fillColor: '#9AA3AE', fillOpacity: 0.9 }).bindPopup(box).addTo(layer);
+    });
     let k = 0;
     lastRun.plan.stops.forEach((st) => {
       if (st.empty) return;
@@ -2446,6 +2557,6 @@
   // Test hook: tests/harness.mjs sets window.__NP_TEST__ before loading this script. Nothing happens in the real app.
   if (window.__NP_TEST__) Object.assign(window.__NP_TEST__, { ready: dataReady, route, withTempo, candidates, makePlan,
     energize, measure, sideOk, tripX, chargeMinutes, parseChargeText, price, MAX_TARGET, WIDE_KM, rankWindow, advice,
-    comparison, nearestOnRoute, planFromStops, compareCards, bestCard, cardTip, canCompareCards, tripLink, tripFromHash, sanitizePrefs, minuteFee, isOpen, BREAK_FIRST, BREAK_NEXT, lastRun: () => lastRun, curTrip: () => curTrip,
-    setFavs: (list) => { favs = new Set(list); }, data: () => ({ STATIONS, CARDS, CAL }) });
+    comparison, nearestOnRoute, planFromStops, compareCards, bestCard, cardTip, canCompareCards, tripLink, tripFromHash, sanitizePrefs, minuteFee, isOpen, candOf, swapStop, setTarget, loadHeights, BREAK_FIRST, BREAK_NEXT, lastRun: () => lastRun, curTrip: () => curTrip,
+    setFavs: (list) => { favs = new Set(list); }, data: () => ({ SLOW, STATIONS, CARDS, CAL }) });
 })();
