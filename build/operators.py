@@ -95,7 +95,7 @@ def eon_map(near_cz, canon_operator, log=print, max_stale=300, pause=0.25):
         op_raw = d.get("operatorName") or ("E.ON" if d.get("isEon") else None)
         out.append({
             "id": f"eon:{d['id']}", "osm_id": None, "ocm_id": None, "name": d.get("name"),
-            "operator": canon_operator(op_raw, d.get("name")), "operator_raw": op_raw,
+            "operator": "innogy" if d.get("country") == "CZ" and "innogy" in (op_raw or "").lower() else canon_operator(op_raw, d.get("name")), "operator_raw": op_raw,
             "lat": float(d["latitude"]), "lon": float(d["longitude"]),
             "address": d.get("address"), "city": d.get("city"), "has_dc": 1, "dc_kw": dc_kw,
             "ccs_count": ccs, "chademo_count": chademo, "ac_kw": None, "capacity": len(d.get("evses") or []) or None,

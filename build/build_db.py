@@ -356,7 +356,8 @@ def count(value):
 OPERATORS = [  # (canonical, regex on operator/network/brand/name, lower-case)
     ("PRE", r"pražsk[áa] energetika|\bpre\b|pre point"),
     ("ČEZ", r"\bčez\b|\bcez\b|futurego"),
-    ("E.ON", r"e\.on|\beon\b|innogy"),
+    ("E.ON", r"e\.on|\beon\b"),
+    ("innogy", r"innogy"),  # Czechia only (innogy Energo, MVM group); abroad innogy went to E.ON (R58)
     ("Tesla", r"tesla"),
     ("IONITY", r"ionity"),
     ("ORLEN", r"orlen|unipetrol|benzina"),
@@ -379,11 +380,11 @@ OPERATORS = [  # (canonical, regex on operator/network/brand/name, lower-case)
 ]
 
 
-def canon_operator(*texts):
+def canon_operator(*texts, cc=None):
     blob = " | ".join(t for t in texts if t).lower()
     for name, rx in OPERATORS:
         if re.search(rx, blob):
-            return name
+            return "E.ON" if name == "innogy" and cc != "CZ" else name
     for t in texts:
         if t and not t.startswith("("):
             return t.strip()
@@ -400,6 +401,8 @@ def card_price(op, dc_kw, has_dc):
         if kw <= 200:
             return 13.0, 10.0, "E.ON Drive", "pásmo 101–200 kW"
         return 16.9, 12.0, "E.ON Drive", "pásmo 201–400 kW"
+    if op == "innogy":  # price list from 1. 4. 2026
+        return (12.9, 12.9, "innogy Charge", "DC nad 22 kW") if has_dc else (9.9, 9.9, "innogy Charge", "AC")
     if op == "ČEZ":
         if not has_dc:
             return 9.9, 9.9, "ČEZ Basic", "AC"
@@ -478,7 +481,7 @@ def parse_osm(elements, cc="CZ"):
         dc_kw = max(filter(None, [ccs_kw, cha_kw, parse_kw(t.get("socket:tesla_supercharger_ccs:output"))]),
                     default=None)
         op = canon_operator(t.get("operator"), t.get("network"), t.get("brand"), t.get("name"),
-                            t.get("operator:short"))
+                            t.get("operator:short"), cc=cc)
         street = " ".join(x for x in (t.get("addr:street") or t.get("addr:place"), t.get("addr:housenumber")) if x)
         out.append({
             "id": f"osm:{e['type']}/{e['id']}", "osm_id": f"{e['type']}/{e['id']}", "ocm_id": None,
@@ -522,7 +525,7 @@ def parse_ocm(path):
         out.append({
             "id": f"ocm:{p['ID']}", "osm_id": None, "ocm_id": p["ID"],
             "name": (a.get("Title") or "").strip() or None,
-            "operator": canon_operator(op_raw, a.get("Title")), "operator_raw": op_raw,
+            "operator": canon_operator(op_raw, a.get("Title"), cc=cc), "operator_raw": op_raw,
             "lat": a.get("Latitude"), "lon": a.get("Longitude"),
             "address": a.get("AddressLine1"), "city": a.get("Town"),
             "has_dc": int(has_dc), "dc_kw": dc_kw, "ccs_count": ccs, "chademo_count": cha, "ac_kw": ac_kw,

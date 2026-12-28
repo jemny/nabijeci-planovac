@@ -1449,6 +1449,60 @@
    "checked": "2026-11-11"
   },
   {
+   "id": "innogy",
+   "group": "innogy",
+   "name": "innogy Charge (registrace)",
+   "fee": 0,
+   "own": {
+    "innogy": [
+     {
+      "max": 149,
+      "day": 12.9,
+      "night": 12.9,
+      "label": "DC do 149 kW",
+      "free_min": 90,
+      "czk_min": 2
+     },
+     {
+      "max": 9999,
+      "day": 12.9,
+      "night": 12.9,
+      "label": "UFC od 150 kW",
+      "free_min": 30,
+      "czk_min": 2
+     }
+    ]
+   },
+   "checked": "2026-12-28"
+  },
+  {
+   "id": "innogy-adhoc",
+   "group": "innogy",
+   "name": "innogy bez registrace (QR/web)",
+   "fee": 0,
+   "own": {
+    "innogy": [
+     {
+      "max": 149,
+      "day": 13.9,
+      "night": 13.9,
+      "label": "DC do 149 kW",
+      "free_min": 90,
+      "czk_min": 2
+     },
+     {
+      "max": 9999,
+      "day": 13.9,
+      "night": 13.9,
+      "label": "UFC od 150 kW",
+      "free_min": 30,
+      "czk_min": 2
+     }
+    ]
+   },
+   "checked": "2026-12-28"
+  },
+  {
    "id": "lidl-plus",
    "group": "Lidl",
    "name": "Lidl Plus",
@@ -9813,5 +9867,5 @@
    "note": "aplikace Enel On Your Way"
   }
  ],
- "source": "WattBox srovnání karet (11. 11. 2026), Lidl ověřený u Lidlu 16. 12. 2026, E.ON ceník od 1. 4. 2026, PRE roaming od 1. 7. 2026, shell.cz; poplatky za minuty: E.ON ceník od 18. 6. 2026, ČEZ ceník od 1. 11. 2026, PRE POINT ceník od 1. 12. 2025 a PRE roaming od 1. 7. 2026 (ověřeno 16. 11. 2026); MB.CHARGE veřejná mapa a ceník Mercedesu; cizina: WattBox, Karty v cizině (ceníky ověřené 27. 10. až 15. 12. 2026, opsáno 16. 12. 2026), tarify místních sítí u nich 16. 12. 2026"
+ "source": "WattBox srovnání karet (11. 11. 2026), Lidl ověřený u Lidlu 16. 12. 2026, E.ON ceník od 1. 4. 2026, innogy ceník od 1. 4. 2026, PRE roaming od 1. 7. 2026, shell.cz; poplatky za minuty: E.ON ceník od 18. 6. 2026, ČEZ ceník od 1. 11. 2026, PRE POINT ceník od 1. 12. 2025 a PRE roaming od 1. 7. 2026 (ověřeno 16. 11. 2026); MB.CHARGE veřejná mapa a ceník Mercedesu; cizina: WattBox, Karty v cizině (ceníky ověřené 27. 10. až 15. 12. 2026, opsáno 16. 12. 2026), tarify místních sítí u nich 16. 12. 2026"
 }

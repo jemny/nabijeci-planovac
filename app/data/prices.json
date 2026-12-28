@@ -110,6 +110,27 @@
     }
    ]
   },
+  "innogy": {
+   "card": "innogy Charge",
+   "tiers": [
+    {
+     "max": 149,
+     "day": 12.9,
+     "night": 12.9,
+     "label": "DC do 149 kW",
+     "free_min": 90,
+     "czk_min": 2
+    },
+    {
+     "max": 9999,
+     "day": 12.9,
+     "night": 12.9,
+     "label": "UFC od 150 kW",
+     "free_min": 30,
+     "czk_min": 2
+    }
+   ]
+  },
   "ORLEN": {
    "card": "ORLEN",
    "tiers": [

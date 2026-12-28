@@ -206,6 +206,9 @@ Uživatel 16. 12. 2026 vybral „Mercedes i místní paušály“ (D38). Karta M
 ### R57 — Stanice z úředních registrů
 Uživatel 16. 12. 2026 vybral „Itálie, Chorvatsko a úřední registry“ (D40). Rychlé stanice (CCS od 100 kW) v Německu, Francii a Polsku se doplní z úředních registrů: Ladesäulenregister (Bundesnetzagentur), IRVE (transport.data.gouv.fr) a EIPA (UDT). Registr určuje výkon a počet stojanů. Když stanici stejné sítě už známe, jen se doplní, aby nebyla dvakrát. Nedostupný, neúplný nebo podezřele krátký registr (míň než polovina minulého) aktualizaci nezastaví: zůstanou jeho stanice z minula a zapíše se to do `meta.json`. Itálie a Chorvatsko jsou z OSM, OCM a Tesly jako ostatní země. Hlídá to tests/registers.test.mjs.
 
+### R58 — innogy Charge
+Rychlé stanice innogy v ČR (innogy Energo, skupina MVM) jsou vlastní síť „innogy“, ne E.ON. V ☰ je karta **innogy Charge (registrace)** 12,90 Kč/kWh a **innogy bez registrace** 13,90 Kč/kWh, obě pro DC nad 22 kW podle ceníku od 1. 4. 2026. Zdarma je 90 minut do 149 kW a 30 minut od 150 kW, pak 2 Kč/min. Karty nejsou vybrané samy. V cizině zůstávají bývalé stanice innogy pod E.ON. (D46) Hlídá to tests/innogy.test.mjs.
+
 ## Rozpracované
 
 Schválený požadavek, na kterém se pracuje, je tady i se svým rozhodnutím, dokud nemá testy; pak se přesune do „Požadavky“ a „Rozhodnutí“.
@@ -263,6 +266,7 @@ Volby, které padly mezi variantami. Mění se jen zadáním uživatele.
 - **D43 (17. 12. 2026, uživatel poslal snímek, kde držela stará ruční hodnota 23,8):** v ☰ je u ruční spotřeby tlačítko „Použít naměřenou“ (R7).
 - **D44 (17. 12. 2026, uživatel: „přepiš tu elektřinu doma na 6,74 a aktualizuj ceny paliv“):** elektřina doma 6,61 → 6,74 Kč/kWh (MŮJ ČEZ, platí od 17. 9. 2026), nafta 47,99 → 40,08 a benzín 42,35 → 37,80 Kč/l (průměr ČR, CCS 15. 12. 2026, kurzy.cz) (R14). Testy se stejnými čísly se upravily. Rozhodl jsem k tomu sám: stará výchozí čísla uložená v telefonu se nahradí, vlastní zadaná zůstanou.
 - **D45 (21. 12. 2026, uživatel vybral E a A: „zrusit tyhle limity“):** testy nepočítají znaky textu na stránce (R47). Zrušené limity v tests/less-text.test.mjs: souhrn 160, věta v ☰ nastavení 110, prázdné okno 90. Čísla nebyla od uživatele. Limit souhrnu zastavil 21. 12. nasazení, protože souhrn prodloužila věta o starých datech (R48). Testy dál hlídají, co v textu být má a nemá. Nevybráno: A (test délky s čerstvými daty), B (kratší věta o Teslách), C (datum na vlastní řádek), D (nechat a počkat).
+- **D46 (28. 12. 2026, uživatel: „V nabijeci aplikaci nevidim innogy charge“):** síť a karta innogy (R58, R35). Stanice innogy byly chybně počítané cenou E.ON. Kvůli tomu má test `[R35] cards.json: poplatek za minuty jen z ověřeného ceníku` v seznamu ověřených ceníků i innogy. Rozhodl jsem k tomu sám: karta není vybraná sama, protože nevím, jestli ji uživatel má.
 
 ## Otevřené rozpory
 

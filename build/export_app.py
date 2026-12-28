@@ -57,6 +57,8 @@ def _fee(tiers, *fees):
 
 # time fees: E.ON Drive ceník od 18. 6. 2026 (eon-drive.cz): 120 / 60 / 30 free minutes, then 2 Kč/min; up to 100 kW free at night
 EON_FEES = ((120, 2, 0), (60, 2), (30, 2))
+# innogy eMobilita ceník od 1. 4. 2026 (emobilita.innogy.cz): 90 free minutes up to 149 kW, 30 from 150 kW, then 2 Kč/min (R58)
+INNOGY_FEES = ((90, 2), (30, 2))
 EON_REG = _fee(_t((100, 9.5, 8.0, "pásmo do 100 kW"), (200, 13.0, 10.0, "pásmo 101–200 kW"), (400, 16.9, 12.0, "pásmo 201–400 kW")), *EON_FEES)
 EON_ADHOC = _fee(_t((100, 10.5, 8.5, "pásmo do 100 kW"), (200, 14.5, 11.0, "pásmo 101–200 kW"), (400, 20.0, 14.0, "pásmo 201–400 kW")), *EON_FEES)
 # ČEZ ceník od 1. 11. 2026 (all tariffs): DC do 149 kW from the 91st minute, UFC from the 46th, 2 Kč/min
@@ -101,6 +103,8 @@ CARDS = [
      "own": {"Tesla": _t((9999, 14.0, 9.9, "špička 13,10–14,90 / mimo 6,30–13,40, podle stanice"))}},
     {"id": "chargee", "group": "Chargee", "name": "Chargee (registrace)", "fee": 0,
      "own": {"Chargee": DC_UFC(9, 14), "Teplárny Brno": DC_UFC(9, 14)}},
+    {"id": "innogy", "group": "innogy", "name": "innogy Charge (registrace)", "fee": 0, "own": {"innogy": _fee(DC_UFC(12.9, 12.9), *INNOGY_FEES)}},
+    {"id": "innogy-adhoc", "group": "innogy", "name": "innogy bez registrace (QR/web)", "fee": 0, "own": {"innogy": _fee(DC_UFC(13.9, 13.9), *INNOGY_FEES)}},
     {"id": "lidl-plus", "group": "Lidl", "name": "Lidl Plus", "fee": 0, "own": {"Lidl": FLAT(10, "DC")}},
     {"id": "lidl-noapp", "group": "Lidl", "name": "Lidl bez aplikace", "fee": 0, "own": {"Lidl": FLAT(11, "DC")}},
     {"id": "elli-premium", "group": "Škoda Powerpass / Elli", "name": "Powerpass Charge Premium", "fee": 429,
@@ -114,7 +118,7 @@ CARDS = [
 ]
 MB_TARIFF = {"mbcharge": "S", "mbcharge-m": "M", "mbcharge-l": "L"}   # prices by country: build/mbcharge.json (R56)
 # the day each price was last checked: WattBox comparison of 11. 11. 2026, others at the operator
-PRICE_CHECKED = {"eon": "2026-11-14", "eon-adhoc": "2026-11-14", "shell-adhoc": "2026-11-14",
+PRICE_CHECKED = {"innogy": "2026-12-28", "innogy-adhoc": "2026-12-28", "eon": "2026-11-14", "eon-adhoc": "2026-11-14", "shell-adhoc": "2026-11-14",
                  "lidl-plus": "2026-12-16", "lidl-noapp": "2026-12-16"}
 for _c in CARDS:
     _c["checked"] = PRICE_CHECKED.get(_c["id"], "2026-11-11")
@@ -139,6 +143,7 @@ PRICES = {  # legacy single-card table (CLI / query.py); the app uses CARDS
         "Chargee": {"card": "Chargee", "tiers": [
             {"max": 149, "day": 9.0, "night": 9.0, "label": "DC (hranice pásma neověřena)"},
             {"max": 9999, "day": 14.0, "night": 14.0, "label": "UFC (hranice pásma neověřena)"}]},
+        "innogy": {"card": "innogy Charge", "tiers": _fee(DC_UFC(12.9, 12.9), *INNOGY_FEES)},
         "ORLEN": {"card": "ORLEN", "tiers": [{"max": 9999, "day": 11.0, "night": 11.0, "label": "jedna cena"}]},
         "Shell": {"card": "platební karta u stojanu", "tiers": [
             {"max": 9999, "day": 15.0, "night": 15.0, "label": "ad hoc, bez karty"}]},
@@ -201,7 +206,7 @@ def main():
     with open(os.path.join(APP_DATA, "cards.json"), "w", encoding="utf-8") as f:
         json.dump({"night_hours": [20, 8], "default": DEFAULT_CARDS, "fx": fx,
                    "cards": foreign.with_extra(CARDS, fx) + foreign.cards(fx),
-                   "source": "WattBox srovnání karet (11. 11. 2026), Lidl ověřený u Lidlu 16. 12. 2026, E.ON ceník od 1. 4. 2026, PRE roaming od 1. 7. 2026, shell.cz; "
+                   "source": "WattBox srovnání karet (11. 11. 2026), Lidl ověřený u Lidlu 16. 12. 2026, E.ON ceník od 1. 4. 2026, innogy ceník od 1. 4. 2026, PRE roaming od 1. 7. 2026, shell.cz; "
                              "poplatky za minuty: E.ON ceník od 18. 6. 2026, ČEZ ceník od 1. 11. 2026, PRE POINT ceník od 1. 12. 2025 a PRE roaming od 1. 7. 2026 (ověřeno 16. 11. 2026); MB.CHARGE veřejná mapa a ceník Mercedesu; cizina: " + foreign.CHECKED + ", tarify místních sítí u nich 16. 12. 2026"},
                   f, ensure_ascii=False, indent=1)
 

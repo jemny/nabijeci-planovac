@@ -93,7 +93,8 @@ test('[R35] cards.json: poplatek za minuty ČEZ (od 1. 11. 2026) a PRE (od 1. 12
 });
 
 test('[R35] cards.json: poplatek za minuty jen z ověřeného ceníku, free_min a czk_min vždy spolu', () => {
-  const verified = new Set(['eon', 'eon-adhoc', 'cez-basic', 'cez-standard', 'cez-premium', 'pre-start', 'pre-silver', 'pre-gold', 'pre-platinum']);
+  const verified = new Set(['eon', 'eon-adhoc', 'cez-basic', 'cez-standard', 'cez-premium', 'pre-start', 'pre-silver', 'pre-gold', 'pre-platinum',
+    'innogy', 'innogy-adhoc']);   // D46: innogy ceník od 1. 4. 2026
   for (const c of data('cards.json').cards) {
     for (const where of ['own', 'roam', 'abroad', 'anywhere']) {
       const v = c[where];
