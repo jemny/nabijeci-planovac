@@ -96,3 +96,10 @@ test('[R59] auto uživatele: ze střídavého proudu bere 22 kW (palubní nabíj
   assert.equal(api.standKw({ slow: 1, kw: 22 }), 22);
   assert.equal(api.standKw({ slow: 1, kw: 11 }), 11);
 });
+
+test('[R59] u pomalé stanice není rada o rychlém stojanu', async () => {
+  const { api } = await search(first.prefs, { soc0: 60 });
+  const st = { short: false, kwh: 20, target: 50, arrive: 20, cost: 200, pr: null, c: { s: { slow: 1, kw: 22, op: 'ČEZ' } } };
+  assert.ok(!/stojan/.test((api.advice(st) || {}).text || ''));
+  assert.match(api.advice({ ...st, c: { s: { kw: 300, op: 'ČEZ' } } }).text, /Nejrychlejší volný stojan/);
+});

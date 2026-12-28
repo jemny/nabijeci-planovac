@@ -1856,7 +1856,7 @@
     if (st.arrive < 5) { parts.push('Sem dojedeš skoro na nulu, zkrať interval nebo zastav dřív.'); warn = true; }
     // R47: the routine advice in short phrases; warnings above stay sentences
     const tips = [];
-    if (st.kwh > 0) tips.push(st.arrive >= 50 ? 'Stačí 150kW stojan' : 'Nejrychlejší volný stojan');
+    if (st.kwh > 0 && !st.c.s.slow) tips.push(st.arrive >= 50 ? 'Stačí 150kW stojan' : 'Nejrychlejší volný stojan');
     // R49: the car warms the battery only when its own navigation leads to a charger (temperování akumulátoru AUTO)
     if (st.kwh > 0 && st.arrive < 50 && (st.c.s.kw || 0) >= 100) tips.push('naviguj sem v autě, předehřeje baterii');
     if (st.alt && st.alt.kind === 'cheaper') {
