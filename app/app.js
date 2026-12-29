@@ -14,7 +14,7 @@
   const MAX_TARGET = 90;         // don't plan charging above this in one stop
   const SOFT_MIN = 10;           // also show stops up to 10 min outside the window (marked)
   const FAV_DETOUR_KM = 3;       // a favourite pump this far off the route is still offered (never picked) next to a stop
-  const APP_VERSION = '2026-12-28b';
+  const APP_VERSION = '2026-12-29';
   const PREFS_KEY = 'np.prefs.v1';
   const DEFAULT_FAVS = ['MOL', 'ORLEN'];
   const GENERIC_BRANDS = new Set(['pumpa', 'Pumpa', 'Innogy', 'CNG zemní plyn']);
@@ -731,6 +731,30 @@
     const m = x <= D ? at(there, x) : there[there.length - 1] + at(back, 2 * D - x);
     return CAR_KG * 9.81 * m / 3.6e6 / (CAL.battery_kwh || 85) * 100;
   }
+  /* R61 (D50): consumption by the outdoor temperature. The curve is what the car itself shows (MBUX, photographed by the user
+     28. 12. 2026): kWh/100 km against the then current 5–5.5 °C on its reference route. The 30-day average (R7) is moved from
+     the temperature it was driven at (cons_recent.temp_c) to the one on the route, so winter is not counted twice. */
+  const TEMP_CURVE = [[-30, 13.3], [-25, 11.9], [-20, 9.9], [-15, 7.5], [-10, 5.2], [-5, 3.1], [0, 1.4], [5, 0.2], [10, -0.7], [15, -1.2],
+    [20, -1.6], [25, -1.9], [30, -2.4], [35, -2.6], [40, -2.6], [45, -2.3], [50, -1.3]];
+  const TEMP_MIN_PCT = 0.5;                                      // a smaller change of the battery anywhere on the trip is not worth a new plan
+  function lerp(pts, x) {                                        // [[x, y], …] sorted by x; outside it the end value holds
+    if (x <= pts[0][0]) return pts[0][1];
+    for (let k = 1; k < pts.length; k++) if (x <= pts[k][0]) return pts[k - 1][1] + (pts[k][1] - pts[k - 1][1]) * (x - pts[k - 1][0]) / (pts[k][0] - pts[k - 1][0]);
+    return pts[pts.length - 1][1];
+  }
+  const tempOn = () => !prefs.consCustom && !!CAL.cons_recent && Number.isFinite(CAL.cons_recent.temp_c);
+  // kWh/100 km to add at km x of the trip (there, then back); temps = [[km, °C], …]
+  const tempShift = (temps, x) => (temps && tempOn() ? lerp(TEMP_CURVE, lerp(temps, x)) - lerp(TEMP_CURVE, CAL.cons_recent.temp_c) : 0);
+  const tempMemo = new WeakMap();
+  function tempPct(temps, x) {                                   // battery % for the temperature between the start and km x
+    if (!temps || !tempOn()) return 0;
+    let m = tempMemo.get(temps);
+    if (!m) tempMemo.set(temps, m = [0]);                        // m[k] = sum over the first k km
+    const whole = Math.max(0, Math.floor(x));
+    for (let k = m.length; k <= whole; k++) m.push(m[k - 1] + tempShift(temps, k - 0.5));
+    return (m[whole] + (x - whole) * tempShift(temps, (whole + x) / 2)) / (CAL.battery_kwh || 85);
+  }
+  const extraPct = (rt, x) => hillPct(rt, x) + tempPct(rt.temps, x);   // what the average consumption does not know: hills, temperature
   function nearestOnRoute(rt, p) {
     const kx = 111320 * Math.cos(p.lat * Math.PI / 180), ky = 110540;
     let best = { dist: Infinity, t: 0, d: 0 };
@@ -945,7 +969,7 @@
      with about the reserve. That is exact enough to apply the charger-tier rule while picking stations. */
   function socModel(rt, o) {
     const D = rt.distance / 1000, CAP = CAL.battery_kwh || 85;
-    const use = (a, b) => (b - a) * o.cons / CAP + hillPct(rt, b) - hillPct(rt, a);
+    const use = (a, b) => (b - a) * o.cons / CAP + extraPct(rt, b) - extraPct(rt, a);
     const endX = o.roundTrip ? 2 * D : D;
     const stepKm = o.byKm ? o.interval : o.interval * D / (rt.duration / 60);
     return (x) => {
@@ -1097,10 +1121,10 @@
     const D = rt.distance / 1000, endX = o.roundTrip ? 2 * D : D;
     const ppk = o.cons / (CAL.battery_kwh || 85);   // % of battery per km
     const reachOf = (from, avail) => {                          // how far (km of the trip) `avail` % gets you from `from`
-      if (!rt.heights) return from + avail / ppk;
-      const base = hillPct(rt, from);
-      for (let x = from; x < endX; x += 1) if ((x - from) * ppk + hillPct(rt, x) - base > avail) return x - 1;
-      return endX + Math.max(0, avail - ((endX - from) * ppk + hillPct(rt, endX) - base)) / ppk;
+      if (!rt.heights && !rt.temps) return from + avail / ppk;
+      const base = extraPct(rt, from);
+      for (let x = from; x < endX; x += 1) if ((x - from) * ppk + extraPct(rt, x) - base > avail) return x - 1;
+      return endX + Math.max(0, avail - ((endX - from) * ppk + extraPct(rt, endX) - base)) / ppk;
     };
     const legs = o.roundTrip ? ['A', 'B'] : ['A'];
     const useless = (s) => s.note === 'kvůli dojezdu' && !s.done && !s.userTarget && !(s.kwh > 0);
@@ -1165,11 +1189,13 @@
     const CAP = CAL.battery_kwh || 85, D = rt.distance / 1000, T = rt.duration / 60, KPP = CAL.kwh_per_pct || 0.98;
     const acts = (curTrip && curTrip.actual) || {};
     const histStops = curTrip && Array.isArray(curTrip.history) ? curTrip.history.reduce((a, h) => a + (h.stops || []).length, 0) : 0;
-    let consF = 1, baseUsed = 0, realUsed = 0;
-    const pctBase = (km) => km * o.cons / CAP;
-    const pct = (km) => pctBase(km) * consF;
+    let consF = 1, baseUsed = 0, realUsed = 0, kmUsed = 0;
+    // planned consumption incl. the temperature (R61): between two points of the trip, and for a detour of `km` at point x
+    const pctBase = (a, b) => (b - a) * o.cons / CAP + tempPct(rt.temps, b) - tempPct(rt.temps, a);
+    const offBase = (km, x) => km * (o.cons + tempShift(rt.temps, x)) / CAP;
+    const off = (km, x) => offBase(km, x) * consF;
     const hill = (a, b) => hillPct(rt, b) - hillPct(rt, a);     // R60
-    const leg = (a, b) => pct(b - a) + hill(a, b);
+    const leg = (a, b) => pctBase(a, b) * consF + hill(a, b);
     const xOf = (st) => (st.leg === 'A' ? st.c.n.d / 1000 : D + (D - st.c.n.d / 1000));
     const endX = o.roundTrip ? 2 * D : D;
     const real = stops.filter((st) => !st.empty);
@@ -1186,18 +1212,18 @@
       if (st.note === 'kvůli dojezdu') st.why.push('Zastávka navíc mimo tvé okno: bez ní by baterie nestačila.');
       if (st.note === 'vybráno mimo okno') st.why.push('Tuhle stanici jsi vybral sám mimo okno.');
       if (st.leg === 'B' && socDest == null) socDest = soc - leg(prevX, D);
-      st.planArrive = soc - leg(prevX, x) - pct(st.c.detourKm / 2);
+      st.planArrive = soc - leg(prevX, x) - off(st.c.detourKm / 2, x);
       if (act && Number.isFinite(act.socFrom)) {
-        const base = pctBase(x - prevX + st.c.detourKm / 2), used = soc - act.socFrom - hill(prevX, x);
-        if (base > 3) { baseUsed += base; realUsed += used; consF = Math.min(1.6, Math.max(0.6, realUsed / baseUsed)); }
+        const base = pctBase(prevX, x) + offBase(st.c.detourKm / 2, x), used = soc - act.socFrom - hill(prevX, x);
+        if (base > 3) { baseUsed += base; realUsed += used; kmUsed += x - prevX + st.c.detourKm / 2; consF = Math.min(1.6, Math.max(0.6, realUsed / baseUsed)); }
         st.arrive = act.socFrom;
       } else st.arrive = st.planArrive;
       const nextX = next ? xOf(next) : endX;
-      st.need = leg(x, nextX) + pct(st.c.detourKm / 2) + (next ? o.reserve + pct(next.c.detourKm / 2) : resDest(o));
+      st.need = leg(x, nextX) + off(st.c.detourKm / 2, x) + (next ? o.reserve + off(next.c.detourKm / 2, nextX) : resDest(o));
       st.needX = nextX;                                        // the point this stop has to get you to
       // R42: on a round trip, the last stop before the destination also has to get you there with "Do cíle dojet s"
       if (o.roundTrip && st.leg === 'A' && (!next || next.leg === 'B')) {
-        const toDest = leg(x, D) + pct(st.c.detourKm / 2) + resDest(o);
+        const toDest = leg(x, D) + off(st.c.detourKm / 2, x) + resDest(o);
         if (toDest > st.need) { st.need = toDest; st.needX = D; }
       }
       st.done = !!(act && Number.isFinite(act.socTo));
@@ -1293,7 +1319,8 @@
     const arriveHome = o.roundTrip ? new Date(backAt().getTime() + (T + clockB) * 60000) : null;
     return { stops, D, T, socDest, socEnd, arriveDest, arriveHome, totalMin, totalCzk, totalKwh, priceUnknown, priceEstimated, short,
       retDepart: o.roundTrip ? backAt() : null, retLate: o.roundTrip && backAt().getTime() > o.retDepart.getTime() + 60000,
-      noChargeEnd: o.soc0 - pctBase(endX) - hill(0, endX), logged, consReal: baseUsed > 3 ? o.cons * consF : null };
+      noChargeEnd: o.soc0 - pctBase(0, endX) - hill(0, endX), logged,
+      consPlan: baseUsed > 3 ? baseUsed * CAP / kmUsed : null, consReal: baseUsed > 3 ? baseUsed * CAP / kmUsed * consF : null };
   }
 
   function altStand(st) {
@@ -1312,6 +1339,18 @@
     const { rt, o, plan } = lastRun;
     renderSummary(rt, o, plan);
     renderPlan(o, plan);
+  }
+
+  function redraw() {                                            // the plan changed by itself (R61): focus and map stay
+    const a = document.activeElement, key = a && a.classList && a.classList.contains('charge-to') ? a.dataset.key : null;
+    const open = () => [...document.querySelectorAll('#results details')], was = open().map((x) => x.open);
+    const cards = document.querySelector('#results .cards-out'), again = cards && cards.childNodes.length;
+    render();
+    const now = open();
+    if (now.length === was.length) now.forEach((x, i) => { x.open = was[i]; });
+    if (again) { const b = document.querySelector('#results .cards-cmp button'); if (b) b.click(); }   // the comparison was started: count it again
+    if (key) focusTarget(key);
+    if (!$('map-wrap').hidden) drawMap();
   }
 
   // ---- results in the "Palubní deska" layout (design 1): tiles + battery strip, timeline with time column, stop cards
@@ -1343,9 +1382,10 @@
         (plan.short ? 'Pozor: některý úsek je na jedno nabití moc dlouhý, zkrať interval. ' : '') +
         (() => { const n = plan.stops.filter((s) => !s.empty && !s.done && s.kwh > 0 && s.target > effLimit(o)).length;
           return n ? `Na ${n} ${n === 1 ? 'zastávce' : 'zastávkách'} nabíjíš nad limit v autě ${fmt(effLimit(o))} %, před nabíjením ho zvedni. ` : ''; })() +
-        (plan.consReal ? `Podle zapsaných nabíjení jezdíš za ~${fmt(plan.consReal, 1)} kWh/100 km (plán ${fmt(o.cons, 1)}), zbytek plánu je podle toho přepočítaný. ` : '') +
+        (plan.consReal ? `Podle zapsaných nabíjení jezdíš za ~${fmt(plan.consReal, 1)} kWh/100 km (plán ${fmt(plan.consPlan, 1)}), zbytek plánu je podle toho přepočítaný. ` : '') +
         (CAL.cons_recent && !prefs.consCustom && Math.abs(o.cons - CAL.cons_recent.kwh_100km) < 0.05
           ? `Spotřeba ${fmt(o.cons, 1)} (naměřená). ` : '') +
+        tempNote(rt, o, plan) +
         (() => {                                                // R60
           if (rt.heightsFailed) return 'Výšky trasy se nenačetly, počítám rovinu. ';
           const p = hillPct(rt, plan.D);
@@ -1369,7 +1409,40 @@
     );
   }
 
-  // ---- R45 (D7 = B): weather warnings on the route. Only warnings: the plan's consumption stays as it is.
+  // R61: the average temperature on the trip (there and back apart when they differ) and what it does to the consumption
+  function tempNote(rt, o, plan) {
+    if (!rt.temps || !tempOn()) return '';
+    const D = plan.D, endX = o.roundTrip ? 2 * D : D, d = tempPct(rt.temps, endX) * (CAL.battery_kwh || 85) / endX;
+    const mean = (a, b) => { let sum = 0; for (let k = 0; k < 200; k++) sum += lerp(rt.temps, a + (b - a) * (k + 0.5) / 200); return sum / 200; };
+    const deg = (v) => `${String(Math.round(v) || 0).replace('-', '−')} °C`, there = deg(mean(0, D)), back = o.roundTrip ? deg(mean(D, 2 * D)) : there;
+    if (there === back && Math.abs(d) < 0.05) return '';
+    return `Na trase bude ${there === back ? there : `tam ${there} a zpět ${back}`}, ` +
+      `${Math.abs(d) < 0.05 ? 'za celou cestu to vychází na tvůj průměr' : `počítám o ${fmt(Math.abs(d), 1)} kWh/100 km ${d > 0 ? 'víc' : 'míň'} než tvůj průměr`}. `;
+  }
+  /* The forecast needs the times of the plan and the plan needs the forecast: the first plan uses the average, then it is made
+     once more with the temperatures. The few minutes the times move by do not change the forecast enough to go round again. */
+  function useTemps(run, temps) {
+    const was = run.rt.temps || null, endX = run.o.roundTrip ? 2 * run.plan.D : run.plan.D;
+    let most = 0;
+    for (let x = 0; x <= endX; x += 5) most = Math.max(most, Math.abs(tempPct(temps, x) - tempPct(was, x)));
+    if (most < TEMP_MIN_PCT) return false;
+    run.raw.temps = run.rt.temps = temps;                        // on raw as well: a change of settings plans the same route again
+    const { rt, o, plan } = run;
+    if (run.fixed) { run.plan = energize(rt, plan.stops, o); return true; }                      // a saved trip keeps its stations
+    // stations are picked again only in a plan nobody has touched: not in a saved one, nor after "Nabít do", a swap or a logged charge
+    const keep = run.swapped || Object.keys(targets).length || (curTrip && (curTrip.saved || hasActuals(curTrip)));
+    run.plan = keep ? fixRange(rt, run.cands, o, energize(rt, plan.stops, o)) : makePlan(rt, run.cands, o, run.overrides);
+    if (curTrip) { curTrip.stops = tripStops(run.plan); if (curTrip.saved) persistTrip(true); }
+    return true;
+  }
+  // something is typed or being moved in the results (charging log, "Nabít do", finish): a late forecast must not draw them again
+  const writing = () => !!document.querySelector('#results details.actual-box[open]') || !!(document.activeElement || document.body).closest('#results input:not([type=range]), #results textarea') ||
+    [...document.querySelectorAll('#results input, #results textarea')].some((i) => i.type !== 'file' && i.value !== i.defaultValue);
+  const wxResume = () => setTimeout(() => { if (lastRun && lastRun.wxWait && !writing()) { lastRun.wxWait = false; loadWeather(lastRun); } }, 0);
+  $('results').addEventListener('toggle', wxResume, true);
+  $('results').addEventListener('focusout', wxResume);
+
+  // ---- R45 (D7 = B): weather warnings on the route. Fog, snow and ice are only warnings, the temperature is counted with (R61).
   // Points every 25 km, none closer than 3 km (straight line) to the start, the destination or a "přes" place, rounded to
   // 0.01° (≈ 1 km), so no home address leaves the phone.
   const r2 = (v) => Math.round(v * 100) / 100;
@@ -1398,7 +1471,7 @@
     return null;
   }
   const wxCache = new Map();          // the same request (places and days) is answered from memory, e.g. after "Nabít do"
-  async function loadWeather(run) {
+  async function loadWeather(run, again = false) {
     const { rt, o, plan } = run;
     const seq = run.wxSeq = (run.wxSeq || 0) + 1;    // only the newest lookup for the newest plan may write the note
     const done = (wx) => { if (lastRun !== run || run.wxSeq !== seq) return; run.wx = wx; const n = $('wx-note'); if (n) n.replaceWith(wxNote(wx)); };
@@ -1434,7 +1507,7 @@
       }
       const list = Array.isArray(j) ? j : [j];
       const byKey = new Map(uniq.map((x, i) => [`${x.lat},${x.lon}`, list[i]]));
-      const hits = [];
+      const hits = [], temps = [];
       for (const x of samples) {
         const h = (byKey.get(`${x.lat},${x.lon}`) || {}).hourly;
         if (!h || !h.time) continue;
@@ -1442,21 +1515,30 @@
         let best = -1;
         h.time.forEach((v, i) => { if (Math.abs(v - t) <= 5400 && (best < 0 || Math.abs(v - t) < Math.abs(h.time[best] - t))) best = i; });
         if (best < 0) continue;
+        if (Number.isFinite(h.temperature_2m[best])) temps.push([x.km, h.temperature_2m[best]]);
         const hz = wxHazard(h.weather_code[best], h.temperature_2m[best], h.precipitation[best]);
         if (!hz) continue;
         const prev = hits[hits.length - 1];
         if (prev && prev.hz === hz && prev.back === !!x.back && x.km - prev.to <= WX_STEP_KM + 1) { prev.to = x.km; prev.temp = Math.min(prev.temp, h.temperature_2m[best]); }
         else hits.push({ hz, from: x.km, to: x.km, at: x.at, back: !!x.back, temp: h.temperature_2m[best] });
       }
-      done({ state: 'ok', hits });
+      const partial = temps.length < samples.length;             // a hole in the forecast: the average is safer than a guess
+      if (!again && !partial && lastRun === run && run.wxSeq === seq) run.wxWait = writing();
+      if (!again && !partial && lastRun === run && run.wxSeq === seq && !run.wxWait && useTemps(run, temps)) {
+        run.wx = { state: 'ok', hits };
+        redraw();
+        return loadWeather(run, true);                           // the warnings by the times of the new plan (answered from memory)
+      }
+      done({ state: 'ok', hits, partial, wait: run.wxWait });
     } catch (e) { done({ state: 'error' }); }
   }
   function wxNote(wx) {
     const w = wx || { state: 'loading' };
     let t = '', warn = false;
+    const avg = tempOn() && !(lastRun && lastRun.rt.temps) ? 'počítám s průměrnou spotřebou' : '';   // R61
     if (w.state === 'loading') t = 'Načítám předpověď počasí na trase…';
-    else if (w.state === 'far') t = `Předpověď počasí na trase bude až ${WX_DAYS} dní před cestou.`;
-    else if (w.state === 'error') t = 'Předpověď počasí na trase se nepodařilo načíst.';
+    else if (w.state === 'far') t = `Předpověď počasí na trase bude až ${WX_DAYS} dní před cestou${avg ? `, do té doby ${avg}` : ''}.`;
+    else if (w.state === 'error') t = `Předpověď počasí na trase se nepodařilo načíst${avg ? `, ${avg}` : ''}.`;
     else if (w.state === 'none') t = '';
     else if (!w.hits.length) t = '';                    // R47 / D23: fine weather → the summary stays silent
     else {
@@ -1468,8 +1550,10 @@
         return `${h.hz}${h.hz === 'náledí' ? ` (${fmt(h.temp)} °C a srážky)` : ''} ` +
           `${Math.round(a) === Math.round(b) ? `u ${fmt(a)}. km${leg}` : `mezi ${fmt(a)}. a ${fmt(b)}. km${leg}`} kolem ${clock(h.at)}`;
       };
-      t = `Počasí na trase (předpověď Open-Meteo): ${w.hits.map(part).join('; ')}. Spotřebu to nemění, jen upozorňuje.`;
+      t = `Počasí na trase (předpověď Open-Meteo): ${w.hits.map(part).join('; ')}. Spotřebu to nemění, ${tempOn() ? 'tu mění jen teplota' : 'jen upozorňuje'}.`;
     }
+    if (avg && w.partial) t = `Teplotu na celé trase předpověď nemá, ${avg}. ${t}`.trim();
+    else if (avg && w.wait) t = `Máš tu něco rozepsaného, počítám zatím s průměrnou spotřebou. ${t}`.trim();
     return el('p', { class: `summary-note wx-note${warn ? ' warn' : ''}`, id: 'wx-note', text: t, hidden: !t });
   }
 
@@ -1808,11 +1892,15 @@
     lastRun.plan = fixRange(rt, lastRun.cands, o, energize(rt, lastRun.plan.stops, o));
     if (curTrip) { curTrip.stops = tripStops(lastRun.plan); if (curTrip.saved) persistTrip(true); }
     render();
-    // keep the keyboard / VoiceOver focus on the same slider after the cards were drawn again
-    const again = [...document.querySelectorAll('input.charge-to')].find((x) => x.dataset.key === key);
-    if (again) again.focus();
+    focusTarget(key);
     if (!$('map-wrap').hidden) drawMap();
     loadWeather(lastRun);                              // R45: the times moved a little
+  }
+
+  // keep the keyboard / VoiceOver focus on the same slider after the cards were drawn again
+  function focusTarget(key) {
+    const again = [...document.querySelectorAll('input.charge-to')].find((x) => x.dataset.key === key);
+    if (again) again.focus();
   }
 
   function swapStop(idx, alt) {
@@ -1821,6 +1909,7 @@
     if (st.win != null) { changeStop(st, { key: stationKey(alt.s), why: 'Tuhle stanici jsi vybral ze seznamu v okně.' }); return; }
     delete targets[stopKey(st)];
     st.alts = [st.c, ...st.alts.filter((a) => a !== alt)];
+    lastRun.swapped = true;
     st.c = alt; st.note = null; st.pickWhy = 'Tuhle stanici jsi vybral ze seznamu v okně.';
     plan.stops.sort((a, b) => tripX(a, rt) - tripX(b, rt));
     lastRun.plan = fixRange(rt, lastRun.cands, o, energize(rt, plan.stops, o));
@@ -2594,7 +2683,7 @@
 
   // Test hook: tests/harness.mjs sets window.__NP_TEST__ before loading this script. Nothing happens in the real app.
   if (window.__NP_TEST__) Object.assign(window.__NP_TEST__, { ready: dataReady, route, withTempo, candidates, makePlan,
-    energize, measure, sideOk, tripX, chargeMinutes, parseChargeText, price, MAX_TARGET, WIDE_KM, rankWindow, advice,
+    energize, useTemps, stopKey, measure, sideOk, tripX, chargeMinutes, parseChargeText, price, MAX_TARGET, WIDE_KM, rankWindow, advice,
     comparison, nearestOnRoute, planFromStops, compareCards, bestCard, cardTip, canCompareCards, tripLink, tripFromHash, sanitizePrefs, minuteFee, isOpen, candOf, swapStop, setTarget, loadHeights, standKw, prefs: () => prefs, BREAK_FIRST, BREAK_NEXT, lastRun: () => lastRun, curTrip: () => curTrip,
     setFavs: (list) => { favs = new Set(list); }, data: () => ({ SLOW, STATIONS, CARDS, CAL }) });
 })();

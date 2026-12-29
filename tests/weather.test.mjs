@@ -1,5 +1,5 @@
 // R45 Varování před počasím na trase (D7 = B, uživatel 16. 11. 2026): mlha, sníh, mrznoucí déšť a náledí podle
-// předpovědi Open-Meteo v čase, kdy tam pojedeš. Spotřebu nemění. Body zaokrouhlené na 0,01°, bez prvních
+// předpovědi Open-Meteo v čase, kdy tam pojedeš. Mlha, sníh ani náledí spotřebu nemění (teplota ano, R61). Body zaokrouhlené na 0,01°, bez prvních
 // a posledních 3 km trasy (adresa domova se neposílá).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -43,7 +43,8 @@ test('[R45] bez mlhy, sněhu a náledí souhrn o počasí mlčí', async () => {
 });
 
 test('[R45] mlha a náledí: souhrn řekne co, kde (km) a kdy; plán se nezmění', async () => {
-  const clear = await search({ 'round-trip': true });
+  // D50: teplota spotřebu mění (R61), mlha ani náledí ne: srovnává se cesta se stejnou teplotou, jen bez mlhy a srážek
+  const clear = await search({ 'round-trip': true }, { setup: (w) => { w.__weather = (u) => weatherBody(u, (i) => (i === 3 ? { temp: -2 } : {})); } });
   await settled(clear.d);
   const setup = (w) => {
     w.__weather = (u) => weatherBody(u, (i) => (i === 1 ? { code: 45 } : i === 3 ? { temp: -2, prec: 0.4, code: 61 } : {}));

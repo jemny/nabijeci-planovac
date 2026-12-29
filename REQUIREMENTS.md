@@ -152,7 +152,7 @@ Jezdec každého posuvníku (i „Nabít do“ u zastávky, R39) jede přes celo
 V kartě zastávky jsou u údajů ikony: výkon bleskem, počet stojanů zástrčkou, doba nabíjení hodinami, baterie při příjezdu baterií. Text u nich zůstává. Na mapě se nic nemění. (D13 = B)
 
 ### R45 — Varování před počasím na trase
-Appka zjistí předpověď na trase v čase, kdy tam pojedeš (Open-Meteo, zdarma, bez klíče): mlha, sníh, mrznoucí déšť a náledí (teplota do 1 °C se srážkami). Spotřebu nemění. Varování je v souhrnu s místem a časem. Když je počasí v pořádku, souhrn o něm mlčí (D23). Body na trase jsou zaokrouhlené na 0,01° a žádný není blíž než 3 km vzdušnou čarou od startu, cíle a míst „přes“, aby se neposílala adresa domova. Na cestě zpět se km počítají od cíle, stejně jako v kartách zastávek. Když předpověď nejde načíst (nebo nepřijde do 10 s) nebo je cesta dál než 16 dní, souhrn to řekne. (D7 = B)
+Appka zjistí předpověď na trase v čase, kdy tam pojedeš (Open-Meteo, zdarma, bez klíče): mlha, sníh, mrznoucí déšť a náledí (teplota do 1 °C se srážkami). Mlha, sníh ani náledí spotřebu nemění, tu mění jen teplota (R61). Varování je v souhrnu s místem a časem. Když je počasí v pořádku, souhrn o něm mlčí (D23). Body na trase jsou zaokrouhlené na 0,01° a žádný není blíž než 3 km vzdušnou čarou od startu, cíle a míst „přes“, aby se neposílala adresa domova. Na cestě zpět se km počítají od cíle, stejně jako v kartách zastávek. Když předpověď nejde načíst (nebo nepřijde do 10 s) nebo je cesta dál než 16 dní, souhrn to řekne. (D7 = B)
 
 ### R44 — Poplatek za minuty na stojanu
 Když síť účtuje poplatek za čas nad volné minuty (údaj v ceníku `prices.json`) a nabíjení podle plánu trvá déle, cena zastávky ho započítá a karta napíše, kolik to je a za kolik minut. Bez údaje v ceníku jen cena energie. (D10 = A)
@@ -215,6 +215,9 @@ Appka ukazuje i pomalé stanice (jen AC) v ČR a na Slovensku (`stations-slow.js
 ### R60 — Kopce ve spotřebě
 Plán počítá s nadmořskou výškou trasy (Open-Meteo, Copernicus DEM, nejvýš 100 bodů). Počítají se jen kopce nad 100 m, protože běžné zvlnění už je v naměřené průměrné spotřebě: hmotnost 2 250 kg (CLA 350 4MATIC 2 150 kg podle konfigurace + náklad), do kopce se ztrátou 10 %, z kopce se vrátí 80 %, na cestě zpět obráceně. Souhrn to řekne, když jde o 1 % baterie a víc. Když se výšky nenačtou, počítá se rovina a souhrn to řekne. Neposílá se žádný bod blíž než 3 km od startu, cíle a míst „přes“, takže poslední 3 km se berou jako rovina. (D49) Hlídá to tests/hills.test.mjs.
 
+### R61 — Teplota ve spotřebě
+Plán počítá se spotřebou podle teploty na trase v čase, kdy tam pojedeš (předpověď Open-Meteo z R45, žádný dotaz navíc). Použije se křivka z displeje auta (uživatel ji vyfotil 28. 12. 2026, −30 až 50 °C). Průměr za 30 dní (R7) se posune o rozdíl mezi teplotou na trase a průměrnou teplotou, při které těch 30 dní vzniklo (`cons_recent.temp_c`, zapisuje noční sběrač), aby se zima nepočítala dvakrát. Mění se tím zastávky, doba nabíjení, cena i baterie v cíli. Souhrn řekne teplotu na trase a o kolik kWh/100 km počítá víc nebo míň. Ručně zadaná spotřeba se nemění. Když předpověď není (víc než 16 dní dopředu, výpadek) nebo nemá teplotu na celé trase, počítá se s průměrem a souhrn to řekne. Když u průměru chybí jeho teplota, počítá se s průměrem jako dřív. Pozdě načtená předpověď nevymění stanice v uložené cestě ani ty, kde jsi něco změnil, a nepřepíše rozepsaná čísla. (D50) Hlídá to tests/temperature.test.mjs.
+
 ## Rozpracované
 
 Schválený požadavek, na kterém se pracuje, je tady i se svým rozhodnutím, dokud nemá testy; pak se přesune do „Požadavky“ a „Rozhodnutí“.
@@ -276,6 +279,7 @@ Volby, které padly mezi variantami. Mění se jen zadáním uživatele.
 - **D47 (28. 12. 2026, oprava chyby, rozhodl jsem sám):** do průměrné spotřeby za 30 dní (R7, D42) se nepočítá úsek, ve kterém baterie přibyla o víc než 2 %, protože se při něm nabíjelo. Záznam z 21. 12. 2026 (72 → 97 %) stáhl průměr z 22,2 na 18,0 kWh/100 km a od 22. 12. kvůli tomu padaly testy R37 a nic se nenasadilo. Hlídá to test sběrače ve skillu ev-trip-cost.
 - **D48 (28. 12. 2026, uživatel: „At apliakce ukazuje i ty pomale, nikdy nevis, kdy budou potreba“, návrh potvrdil „Vse“):** pomalé stanice (R59). Rozhodl jsem k tomu sám: na mapě jen do 5 km od trasy.
 - **D49 (28. 12. 2026, uživatel vybral „Vse“, tedy i kopce):** výškový profil ve spotřebě (R60). Mění D7 = B v části o kopcích; počasí spotřebu dál nemění. Rozhodl jsem k tomu sám: účinnosti 90 % a 80 % jsou odhad, výrobce je neuvádí.
+- **D50 (29. 12. 2026, uživatel vybral A „Počítat s ní“ na stránce Teplota a spotřeba, T1):** spotřeba podle teploty na trase (R61). Mění D7 = B v části o teplotě, varování před mlhou, sněhem a náledím zůstává. Nevybráno: B jen upozornit, C nechat. Rozhodl jsem k tomu sám: plán se kvůli teplotě přepočítá, jen když to někde na trase udělá aspoň 0,5 % baterie, a mimo −30 až 50 °C platí krajní hodnota křivky. Kvůli tomu se upravil test `[R45] mlha a náledí…`: srovnává cestu se stejnou teplotou, jen bez mlhy a srážek, protože sama teplota teď spotřebu mění.
 
 ## Otevřené rozpory
 
