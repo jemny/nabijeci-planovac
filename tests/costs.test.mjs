@@ -12,7 +12,8 @@ const amounts = (s) => [...s.matchAll(/(\d{1,3}(?:[\s  ]\d{3})*)\s*Kč(?!\/)/
 const has = (s, n) => amounts(s).some((a) => Math.abs(a - n) <= 1);
 
 async function plan() {
-  const r = await search({ 'round-trip': false }, { soc0: 100 });
+  // D51: pevná spotřeba, naměřený průměr se každou noc mění a s 20,7 kWh/100 km se do Prahy dojede bez nabíjení
+  const r = await search({ 'round-trip': false, cons: 23.8, consCustom: true }, { soc0: 100 });
   const { d, api } = r;
   const charging = [...d.querySelectorAll('.stop-card')].filter((c) => c.querySelector('.tiles3'))
     .map((c) => ({ name: c.querySelector('h3').firstChild.textContent.trim(), czk: amounts(text(c.querySelector('.tiles3 .tile:nth-child(2) b')))[0] }));

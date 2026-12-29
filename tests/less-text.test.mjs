@@ -40,7 +40,8 @@ test('[R47] souhrn: celá cena jednou větou, odpočívadla krátce, bez opakov�
   assert.match(note, /v protisměru/);});
 
 test('[R47][R45] souhrn o počasí mlčí, když je v pořádku', async () => {
-  const { d } = await search({ 'round-trip': false });
+  // D51: pevné „dnes“, předpověď má jen dny od dneška − 92 do dneška + 15
+  const { d } = await search({ 'round-trip': false }, { setup: (w) => { w.Date.now = () => new Date('2026-11-15T10:00:00').getTime(); } });
   for (let i = 0; i < 100 && /Načítám/.test(text(d.getElementById('wx-note'))); i++) await wait(20);
   const n = d.getElementById('wx-note');
   assert.ok(!n || n.hidden || !text(n), `U3: „${text(n)}“`);

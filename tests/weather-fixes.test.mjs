@@ -3,7 +3,11 @@
 // (9) varování na cestě zpět počítalo km od startu celé cesty, karty zastávek zpět je počítají od cíle.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { search, weatherBody, ROUTES, wait } from './harness.mjs';
+import { search as searchNow, weatherBody, ROUTES, wait } from './harness.mjs';
+
+// D51: pevné „dnes“, předpověď má jen dny od dneška − 92 do dneška + 15 a cesta v testech je 16. 11. 2026
+const TODAY = new Date('2026-11-15T10:00:00').getTime();
+const search = (prefs, o = {}) => searchNow(prefs, { ...o, setup: (w) => { w.Date.now = () => TODAY; if (o.setup) o.setup(w); } });
 
 const text = (el) => (el ? el.textContent.replace(/\s+/g, ' ').trim() : '');
 async function settled(d) {
@@ -19,7 +23,7 @@ const km = (a, b) => {
 };
 
 test('[R45] cesta za 15 dní: dotaz nechce den za hranicí předpovědi (nejvýš dnes + 15)', async () => {
-  const day = new Date(Date.now() + 15 * 864e5);
+  const day = new Date(TODAY + 15 * 864e5);
   const { w, d } = await search({ 'round-trip': false }, { depart: `${ymd(day)}T06:00` });
   await settled(d);
   const urls = w.__wxUrls || [];

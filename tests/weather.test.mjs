@@ -3,7 +3,11 @@
 // a posledních 3 km trasy (adresa domova se neposílá).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { search, weatherBody, ROUTES, wait } from './harness.mjs';
+import { search as searchNow, weatherBody, ROUTES, wait } from './harness.mjs';
+
+// D51: pevné „dnes“, předpověď má jen dny od dneška − 92 do dneška + 15 a cesta v testech je 16. 11. 2026
+const TODAY = new Date('2026-11-15T10:00:00').getTime();
+const search = (prefs, o = {}) => searchNow(prefs, { ...o, setup: (w) => { w.Date.now = () => TODAY; if (o.setup) o.setup(w); } });
 
 const text = (el) => (el ? el.textContent.replace(/\s+/g, ' ').trim() : '');
 const note = (d) => d.getElementById('wx-note');
@@ -70,7 +74,7 @@ test('[R45] předpověď nejde načíst: souhrn to řekne', async () => {
 });
 
 test('[R45] cesta za víc než 16 dní: předpověď ještě není, souhrn to řekne a nic se neposílá', async () => {
-  const later = new Date(Date.now() + 20 * 864e5);
+  const later = new Date(TODAY + 20 * 864e5);
   const pad = (n) => String(n).padStart(2, '0');
   const depart = `${later.getFullYear()}-${pad(later.getMonth() + 1)}-${pad(later.getDate())}T08:00`;
   const { w, d } = await search({ 'round-trip': false }, { depart });

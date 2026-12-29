@@ -280,6 +280,7 @@ Volby, které padly mezi variantami. Mění se jen zadáním uživatele.
 - **D48 (28. 12. 2026, uživatel: „At apliakce ukazuje i ty pomale, nikdy nevis, kdy budou potreba“, návrh potvrdil „Vse“):** pomalé stanice (R59). Rozhodl jsem k tomu sám: na mapě jen do 5 km od trasy.
 - **D49 (28. 12. 2026, uživatel vybral „Vse“, tedy i kopce):** výškový profil ve spotřebě (R60). Mění D7 = B v části o kopcích; počasí spotřebu dál nemění. Rozhodl jsem k tomu sám: účinnosti 90 % a 80 % jsou odhad, výrobce je neuvádí.
 - **D50 (29. 12. 2026, uživatel vybral A „Počítat s ní“ na stránce Teplota a spotřeba, T1):** spotřeba podle teploty na trase (R61). Mění D7 = B v části o teplotě, varování před mlhou, sněhem a náledím zůstává. Nevybráno: B jen upozornit, C nechat. Rozhodl jsem k tomu sám: plán se kvůli teplotě přepočítá, jen když to někde na trase udělá aspoň 0,5 % baterie, a mimo −30 až 50 °C platí krajní hodnota křivky. Kvůli tomu se upravil test `[R45] mlha a náledí…`: srovnává cestu se stejnou teplotou, jen bez mlhy a srážek, protože sama teplota teď spotřebu mění.
+- **D51 (29. 12. 2026, uživatel vybral A „Opravit a nasadit“ na stránce Teplota a spotřeba, T2):** testy nesmí záviset na nočním průměru spotřeby ani na dnešním datu. Tři testy R37 v tests/costs.test.mjs počítají s pevnou spotřebou 23,8 kWh/100 km (s naměřenými 20,7 se do Prahy dojede bez nabíjení a nic se nenasadilo), testy počasí R45 mají pevné „dnes“ 15. 11. 2026 (od února 2027 by dotaz na předpověď pro 16. 11. 2026 nešel). Co testy kontrolují, se nezměnilo.
 
 ## Otevřené rozpory
 
