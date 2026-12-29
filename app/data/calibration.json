@@ -1,6 +1,6 @@
 {
  "k_median": 0.7535,
- "updated": "2026-12-27T07:03",
+ "updated": "2026-12-28T08:03",
  "n": 3,
  "bands": [
   {
@@ -117,11 +117,11 @@
  "source": "fdrive.cz test CLA 250+ 85 kWh × k z vlastních nabíjení",
  "car_limit": 100,
  "cons_recent": {
-  "kwh_100km": 22.1,
-  "km": 574,
-  "legs": 44,
+  "kwh_100km": 20.7,
+  "km": 685,
+  "legs": 47,
   "days": 30,
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "source": "pokles baterie a km všech jízd z Home Assistantu"
  }
 }
