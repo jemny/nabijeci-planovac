@@ -1,6 +1,6 @@
 {
  "k_median": 0.7535,
- "updated": "2026-12-28T08:03",
+ "updated": "2026-12-29T07:03",
  "n": 3,
  "bands": [
   {
@@ -121,7 +121,7 @@
   "km": 685,
   "legs": 47,
   "days": 30,
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "source": "pokles baterie a km všech jízd z Home Assistantu",
   "temp_c": 3.2
  }
